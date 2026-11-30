@@ -42,6 +42,8 @@ describe('UpdateService', () => {
     } as any;
 
     const langSvcStub: Partial<LangService> = {
+      getCurrentLang: () => null,
+      getFallbackLang: () => null,
       instant: (key: string) => key,
     } as any;
 

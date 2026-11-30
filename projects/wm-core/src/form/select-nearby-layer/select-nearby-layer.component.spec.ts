@@ -38,6 +38,8 @@ describe('WmSelectNearbyLayerComponent', () => {
         {
           provide: LangService,
           useValue: {
+            getCurrentLang: () => null,
+            getFallbackLang: () => null,
             instant: (k: any) => (typeof k === 'string' ? k : k['it'] ?? ''),
             onLangChange: new Subject<void>().asObservable(),
           },

@@ -1,7 +1,9 @@
+import {TestBed} from '@angular/core/testing';
 import {Store} from '@ngrx/store';
 import {of} from 'rxjs';
 import {LangService} from '@wm-core/localization/lang.service';
 import {ILAYER} from '@wm-core/types/config';
+import {ActiveRouteService} from '@wm-core/diaries/active-route.service';
 import {LayerFavoriteService} from '../../services/layer-favorite.service';
 import {WmHomeLayerBaseComponent} from './home-layer-base.component';
 
@@ -44,12 +46,23 @@ export function describeHomeLayerFavoriteBehavior(
       favoriteSvcSpy.isFavorite$.and.returnValue(of(false));
       favoriteSvcSpy.toggleWithFeedback.and.resolveTo();
 
-      return new ComponentCtor(storeSpy, langSvcSpy, {markForCheck: () => {}} as any, favoriteSvcSpy);
+      // Le varianti possono prendere dipendenze con inject() nei campi (la camminiditalia prende
+      // ActiveRouteService, oc:8169): il costruttore va chiamato in un injection context.
+      return TestBed.runInInjectionContext(
+        () => new ComponentCtor(storeSpy, langSvcSpy, {markForCheck: () => {}} as any, favoriteSvcSpy),
+      );
     }
 
     beforeEach(() => {
+      // Jasmine randomizza l'ordine dei file: reset preventivo del TestBed (spec-e-testbed).
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({
+        providers: [{provide: ActiveRouteService, useValue: {}}],
+      });
       component = createComponent();
     });
+
+    afterEach(() => TestBed.resetTestingModule());
 
     it('chiama toggleWithFeedback con il layer corrente e stopPropagation sul tap', async () => {
       const event = jasmine.createSpyObj('Event', ['stopPropagation']);

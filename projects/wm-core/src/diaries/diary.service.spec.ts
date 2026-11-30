@@ -89,6 +89,8 @@ describe('DiaryService (oc:8169)', () => {
   }
 
   beforeEach(() => {
+    // Jasmine randomizza l'ordine dei file: reset preventivo del TestBed (spec-e-testbed).
+    TestBed.resetTestingModule();
     created = [];
     logged$ = new BehaviorSubject<boolean>(true);
     user$ = new BehaviorSubject<{id: number} | undefined>({id: 1});
@@ -120,6 +122,7 @@ describe('DiaryService (oc:8169)', () => {
       created.map(svc => (svc as unknown as {_cacheQueue: Promise<void>})._cacheQueue),
     );
     localStorage.removeItem(DIARIES_CACHE_MARKER);
+    TestBed.resetTestingModule();
   });
 
   it('nessuna GET finché nessuno si sottoscrive', () => {
