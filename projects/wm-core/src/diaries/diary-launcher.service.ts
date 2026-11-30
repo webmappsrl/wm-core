@@ -1,5 +1,5 @@
 import {Injectable, Type} from '@angular/core';
-import {AlertController, IonNav, ModalController, Platform} from '@ionic/angular';
+import {AlertController, IonNav, ModalController, Platform} from '@ionic/angular/lazy';
 import {Store} from '@ngrx/store';
 import {firstValueFrom} from 'rxjs';
 import {isLogged} from '@wm-core/store/auth/auth.selectors';

@@ -1,15 +1,20 @@
-<ng-container *ngIf="properties != null">
-  <ng-container *ngIf="properties.taxonomies as taxonomies">
-    <div class="wm-tab-howto-content">
-      <div class="webmapp-title">{{'Attività'|wmtrans}}</div>
-      <div class="webmapp-walkability" *ngIf="taxonomies.activity as activity">
-        <ng-container *ngFor="let item of activity">
-          <div class="webmapp-walkability-box">
-            <wm-icon *ngIf="hasIcon(item)" [iconData]="item"></wm-icon>
-            <span class="webmapp-walkability-label">{{item?.name|wmtrans}}</span>
-          </div>
-        </ng-container>
-      </div>
+@if (properties != null) { @if (properties.taxonomies; as taxonomies) {
+<div class="wm-tab-howto-content">
+  <div class="webmapp-title">{{'Attività'|wmtrans}}</div>
+  @if (taxonomies.activity; as activity) {
+  <div class="webmapp-walkability">
+    @for (item of activity; track item) {
+    <div class="webmapp-walkability-box">
+      @if (hasIcon(item)) {
+      <wm-icon [iconData]="item"></wm-icon>
+      }
+      <span
+        class="webmapp-walkability-label"
+        >{{$safeNavigationMigration(item?.name)|wmtrans}}</span
+      >
     </div>
-  </ng-container>
-</ng-container>
+    }
+  </div>
+  }
+</div>
+} }

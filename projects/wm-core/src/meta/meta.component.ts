@@ -1,5 +1,5 @@
 import {DOCUMENT} from '@angular/common';
-import {Component, Inject, Renderer2} from '@angular/core';
+import {Component, Inject, Renderer2, ChangeDetectionStrategy} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {EnvironmentService} from '@wm-core/services/environment.service';
 import {confAPP, confWEBAPP} from '@wm-core/store/conf/conf.selector';
@@ -9,6 +9,7 @@ import {filter, take} from 'rxjs/operators';
 @Component({
   standalone: false,
   selector: 'webmapp-meta',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <meta charset="utf-8" />
     <title>{{(APP$|async).name}}</title>
@@ -44,7 +45,7 @@ export class MetaComponent {
   ) {
     const shardName = this._environmentSvc.shardName;
     const appId = this._environmentSvc.appId;
-    if(appId && shardName) {
+    if (appId && shardName) {
       const styleLink: any = this._renderer.createElement('link') as HTMLLinkElement;
       this._renderer.setProperty(styleLink, 'rel', 'stylesheet');
       this._renderer.setProperty(styleLink, 'href', `theme/${shardName}/${appId}.css`);

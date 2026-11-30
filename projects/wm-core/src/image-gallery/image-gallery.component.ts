@@ -8,7 +8,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import {WmSwiperComponent} from '@wm-core/swiper/swiper.component';
-import {IonModal, ModalController} from '@ionic/angular';
+import {IonModal, ModalController} from '@ionic/angular/lazy';
 import {Store} from '@ngrx/store';
 import {ModalImageComponent} from '@wm-core/modal-image/modal-image.component';
 import {confIsMobile} from '@wm-core/store/conf/conf.selector';

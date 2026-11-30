@@ -4,6 +4,12 @@ describe('wmTranslate (oc:8703)', () => {
   const lang = {
     currentLang: 'en',
     defaultLang: 'it',
+    getCurrentLang() {
+      return this.currentLang;
+    },
+    getFallbackLang() {
+      return this.defaultLang;
+    },
     instant: (key: string, params?: Record<string, unknown>) =>
       `T(${key})${params ? JSON.stringify(params) : ''}`,
   };

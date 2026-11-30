@@ -9,7 +9,9 @@ describe('WmPassportDetailComponent (oc:8166)', () => {
   function create(
     progress: any,
     certification: any,
-    lang: any = {currentLang: 'it', onLangChange: new Subject<any>(), instant: (k: string, p?: any) => k.replace('{{date}}', p?.date ?? '')},
+    lang: any = {currentLang: 'it', getCurrentLang() {
+      return this.currentLang;
+    }, onLangChange: new Subject<any>(), instant: (k: string, p?: any) => k.replace('{{date}}', p?.date ?? '')},
   ) {
     const resume$ = new Subject<void>();
     const svc = {
@@ -112,7 +114,7 @@ describe('WmPassportDetailComponent (oc:8166)', () => {
 
   it('la lingua «pr» del repo si formatta come portoghese', () => {
     const svc = {progress$: () => of(partial), getCertification: () => of({status: 'none'})} as any;
-    const cmp = new WmPassportDetailComponent(svc, {currentLang: 'pr'} as any);
+    const cmp = new WmPassportDetailComponent(svc, {getCurrentLang: () => 'pr'} as any);
 
     expect(cmp.shortDate('2026-05-12')).toBe(new Intl.DateTimeFormat('pt', {day: 'numeric', month: 'short'}).format(new Date('2026-05-12')));
   });

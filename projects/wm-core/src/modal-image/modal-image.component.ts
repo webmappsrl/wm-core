@@ -3,7 +3,7 @@ import {
   Component,
   ViewEncapsulation,
 } from '@angular/core';
-import {ModalController} from '@ionic/angular';
+import {ModalController} from '@ionic/angular/lazy';
 import {UrlHandlerService} from '@wm-core/services/url-handler.service';
 @Component({
   standalone: false,

@@ -1,7 +1,7 @@
 import {HttpErrorResponse} from '@angular/common/http';
 import {NO_ERRORS_SCHEMA} from '@angular/core';
 import {ComponentFixture, TestBed} from '@angular/core/testing';
-import {AlertController, ToastController} from '@ionic/angular';
+import {AlertController, ToastController} from '@ionic/angular/lazy';
 import {MockStore, provideMockStore} from '@ngrx/store/testing';
 import {BehaviorSubject, Subject, of, throwError} from 'rxjs';
 import {LangService} from '@wm-core/localization/lang.service';

@@ -443,7 +443,7 @@ export class PassportService {
    * @returns Le opzioni con `Accept-Language`, vuote se la lingua non è ancora impostata.
    */
   private _languageOptions(): {headers?: HttpHeaders} {
-    const lang = this._langSvc.currentLang;
+    const lang = this._langSvc.getCurrentLang();
     return lang ? {headers: new HttpHeaders({'Accept-Language': lang})} : {};
   }
 

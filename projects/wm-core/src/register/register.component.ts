@@ -7,7 +7,7 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
-import {LoadingController, ModalController, NavController, PopoverController} from '@ionic/angular';
+import {LoadingController, ModalController, NavController, PopoverController} from '@ionic/angular/lazy';
 import {select, Store} from '@ngrx/store';
 import {BehaviorSubject, from, Observable, of} from 'rxjs';
 import {filter, map, switchMap, take} from 'rxjs/operators';

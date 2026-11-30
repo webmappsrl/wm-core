@@ -1,123 +1,111 @@
 <ng-content></ng-content>
-<ng-container *ngIf="track != null">
-  <ion-header class="ion-no-border">
-    <ion-toolbar>
-      <span
-        *ngIf="track"
-        [innerHtml]="track?.properties?.name | wmtrans"
-        class="wm-ugc-track-details-header"
-      ></span>
-      <ion-buttons slot="end">
-        <ion-button (click)="triggerDismiss()">
-          <ion-icon name="close"></ion-icon>
-        </ion-button>
-      </ion-buttons>
-    </ion-toolbar>
-  </ion-header>
-  <div #content id="wm-ugc-track-details-content">
-    <ng-container *ngIf="isEditing$|async; else viewData">
-      <wm-form
-        [confPOIFORMS]="confTRACKFORMS$|async"
-        [init]="track?.properties?.form"
-        (formGroupEvt)="fg = $event"
-      ></wm-form>
-      <wm-image-picker
-        [synchronizedPhotos]="track?.properties?.media ?? []"
-        (photosChanged)="photosChanged($event)"
-      ></wm-image-picker>
-    </ng-container>
-    <ng-template #viewData>
-      <wm-slope-chart
-        *ngIf="track != null"
-        [currentTrack]="track"
-        (hover)="onLocationHover($event)"
-      ></wm-slope-chart>
-      <wm-ugc-track-data [track]="track"></wm-ugc-track-data>
-      <ng-container *ngIf="track?.properties as ugcProperties">
-        <ng-container *ngIf="ugcProperties?.form as form">
-          <wm-form
-            class="wm-ugc-track-form-readonly"
-            [disabled]="true"
-            [confPOIFORMS]="confTRACKFORMS$|async"
-            [init]="form"
-            (formGroupEvt)="fg = $event"
-          ></wm-form>
-        </ng-container>
-        <wm-txn-where [taxonomyWheres]="ugcProperties?.taxonomy_where"></wm-txn-where>
-      </ng-container>
-      <wm-ugc-medias [showArrows]="true" class="wm-ugc-track-media-content"></wm-ugc-medias>
-      <wm-feature-useful-urls [track]="track"></wm-feature-useful-urls>
-      <wm-diaries-section
-        *ngIf="showDiaries && track?.properties?.id != null"
-        class="wm-diaries-feature wm-diaries-feature--divided"
-        layout="list"
-        title="Diari collegati"
-        [ugcTrackId]="track.properties.id"
-        [hideWhenEmpty]="true"
-        [showCreate]="false"
-      ></wm-diaries-section>
-    </ng-template>
-    <ng-container *ngIf="!(isEditing$|async); else editingButtons">
-      <ion-grid class="ion-margin-top">
-        <ion-row>
-          <ion-col>
-            <ion-button
-              expand="block"
-              (click)="this.isEditing$.next(true)"
-              >{{'edit'|wmtrans}}</ion-button
-            >
-          </ion-col>
-          <ion-col>
-            <ion-button
-              expand="block"
-              color="danger"
-              (click)="deleteTrack()"
-              >{{'delete'|wmtrans}}</ion-button
-            >
-          </ion-col>
-        </ion-row>
-      </ion-grid>
-      <ng-container *ngIf="(confOPTIONS$|async)?.ugcTrackShareEnabled">
-        <ng-container *ngIf="shareState$|async as shareState">
-          <div class="wm-ugc-track-share-section">
-            <ion-button
-              class="wm-ugc-track-share-button"
-              expand="block"
-              fill="clear"
-              [disabled]="shareState === EUgcTrackShareState.GENERATING || !(isTrackSynced$|async)"
-              (click)="triggerShare()"
-            >
-              <ion-spinner
-                *ngIf="shareState === EUgcTrackShareState.GENERATING"
-                name="crescent"
-                slot="start"
-              ></ion-spinner>
-              <ion-icon
-                *ngIf="shareState !== EUgcTrackShareState.GENERATING"
-                name="share-social-outline"
-                slot="start"
-              ></ion-icon>
-              {{ (shareState === EUgcTrackShareState.GENERATING ? 'Condivisione in corso' : 'Condividi') | wmtrans }}
-            </ion-button>
-          </div>
-        </ng-container>
-      </ng-container>
-    </ng-container>
-    <ng-template #editingButtons>
-      <ion-grid class="ion-margin-top">
-        <ion-row>
-          <ion-col>
-            <ion-button expand="block" (click)="updateTrack()">{{'save'|wmtrans}}</ion-button>
-          </ion-col>
-          <ion-col>
-            <ion-button
-              expand="block"
-              (click)="this.isEditing$.next(false)"
-              >{{'cancel'|wmtrans}}</ion-button
-            >
-          </ion-col>
-        </ion-row>
-      </ion-grid>
-    </ng-template>
+@if (track != null) {
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    @if (track) {
+    <span
+      [innerHtml]="$safeNavigationMigration(track?.properties?.name) | wmtrans"
+      class="wm-ugc-track-details-header"
+    ></span>
+    }
+    <ion-buttons slot="end">
+      <ion-button (click)="triggerDismiss()">
+        <ion-icon name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<div #content id="wm-ugc-track-details-content">
+  @if (isEditing$|async) {
+  <wm-form
+    [confPOIFORMS]="confTRACKFORMS$|async"
+    [init]="$safeNavigationMigration(track?.properties?.form)"
+    (formGroupEvt)="fg = $event"
+  ></wm-form>
+  <wm-image-picker
+    [synchronizedPhotos]="track?.properties?.media ?? []"
+    (photosChanged)="photosChanged($event)"
+  ></wm-image-picker>
+  } @else { @if (track != null) {
+  <wm-slope-chart [currentTrack]="track" (hover)="onLocationHover($event)"></wm-slope-chart>
+  }
+  <wm-ugc-track-data [track]="track"></wm-ugc-track-data>
+  @if (track?.properties; as ugcProperties) { @if (ugcProperties?.form; as form) {
+  <wm-form
+    class="wm-ugc-track-form-readonly"
+    [disabled]="true"
+    [confPOIFORMS]="confTRACKFORMS$|async"
+    [init]="form"
+    (formGroupEvt)="fg = $event"
+  ></wm-form>
+  }
+  <wm-txn-where
+    [taxonomyWheres]="$safeNavigationMigration(ugcProperties?.taxonomy_where)"
+  ></wm-txn-where>
+  }
+  <wm-ugc-medias [showArrows]="true" class="wm-ugc-track-media-content"></wm-ugc-medias>
+  <wm-feature-useful-urls [track]="track"></wm-feature-useful-urls>
+  @if (showDiaries && track?.properties?.id != null) {
+  <wm-diaries-section
+    class="wm-diaries-feature wm-diaries-feature--divided"
+    layout="list"
+    title="Diari collegati"
+    [ugcTrackId]="track.properties.id"
+    [hideWhenEmpty]="true"
+    [showCreate]="false"
+  ></wm-diaries-section>
+  } } @if (!(isEditing$|async)) {
+  <ion-grid class="ion-margin-top">
+    <ion-row>
+      <ion-col>
+        <ion-button
+          expand="block"
+          (click)="this.isEditing$.next(true)"
+          >{{'edit'|wmtrans}}</ion-button
+        >
+      </ion-col>
+      <ion-col>
+        <ion-button
+          expand="block"
+          color="danger"
+          (click)="deleteTrack()"
+          >{{'delete'|wmtrans}}</ion-button
+        >
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  @if ((confOPTIONS$|async)?.ugcTrackShareEnabled) { @if (shareState$|async; as shareState) {
+  <div class="wm-ugc-track-share-section">
+    <ion-button
+      class="wm-ugc-track-share-button"
+      expand="block"
+      fill="clear"
+      [disabled]="shareState === EUgcTrackShareState.GENERATING || !(isTrackSynced$|async)"
+      (click)="triggerShare()"
+    >
+      @if (shareState === EUgcTrackShareState.GENERATING) {
+      <ion-spinner name="crescent" slot="start"></ion-spinner>
+      } @if (shareState !== EUgcTrackShareState.GENERATING) {
+      <ion-icon name="share-social-outline" slot="start"></ion-icon>
+      }
+      {{ (shareState === EUgcTrackShareState.GENERATING ? 'Condivisione in corso' : 'Condividi') | wmtrans }}
+    </ion-button>
   </div>
-</ng-container>
+  } } } @else {
+  <ion-grid class="ion-margin-top">
+    <ion-row>
+      <ion-col>
+        <ion-button expand="block" (click)="updateTrack()">{{'save'|wmtrans}}</ion-button>
+      </ion-col>
+      <ion-col>
+        <ion-button
+          expand="block"
+          (click)="this.isEditing$.next(false)"
+          >{{'cancel'|wmtrans}}</ion-button
+        >
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  }
+</div>
+}

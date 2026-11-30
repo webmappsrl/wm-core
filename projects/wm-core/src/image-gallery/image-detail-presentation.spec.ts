@@ -1,4 +1,4 @@
-import {ModalController} from '@ionic/angular';
+import {ModalController} from '@ionic/angular/lazy';
 
 import {ImageGalleryComponent} from './image-gallery.component';
 import {ModalImageComponent} from '@wm-core/modal-image/modal-image.component';

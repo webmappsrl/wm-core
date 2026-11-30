@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import {Photo} from '@capacitor/camera';
 import {Capacitor} from '@capacitor/core';
-import {AlertController, ToastController} from '@ionic/angular';
+import {AlertController, ToastController} from '@ionic/angular/lazy';
 import {Subscription, firstValueFrom} from 'rxjs';
 import {Media} from '@wm-types/feature';
 import {LangService} from '@wm-core/localization/lang.service';
@@ -192,7 +192,7 @@ export class WmDiaryFormComponent implements OnInit, OnDestroy, PassportLeaveGua
 
   /** @returns l'ultima percorrenza per esteso, per l'avviso */
   get knownWalkLabel(): string {
-    return formatDateRange(this.knownWalk, intlLocale(this._langSvc.currentLang));
+    return formatDateRange(this.knownWalk, intlLocale(this._langSvc.getCurrentLang()));
   }
 
   /**

@@ -43,7 +43,8 @@ export class FakeTransPipe implements PipeTransform {
 
 /** `LangService` finto: lingua corrente `it`, `instant()` traduce come `FakeTransPipe`. */
 export interface FakeLangService {
-  currentLang: string;
+  getCurrentLang: () => string;
+  getFallbackLang: () => string;
   instant: (key: string, params?: Record<string, unknown>) => string;
 }
 
@@ -53,5 +54,5 @@ export interface FakeLangService {
  * @returns Il servizio finto.
  */
 export function fakeLangService(): FakeLangService {
-  return {currentLang: 'it', instant: (key, params) => fakeTranslate(key, params)};
+  return {getCurrentLang: () => 'it', getFallbackLang: () => 'it', instant: (key, params) => fakeTranslate(key, params)};
 }

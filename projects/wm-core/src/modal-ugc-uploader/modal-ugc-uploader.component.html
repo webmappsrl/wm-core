@@ -10,70 +10,68 @@
 </ion-header>
 
 <ion-content>
-  <ng-container *ngIf="selectedFile$ | async as selectedFile; else noFileSelected">
-    <ion-item lines="none">
-      <ion-icon name="document" slot="start"></ion-icon>
-      <ion-label>
-        <h3>{{'File selezionato'|wmtrans}}:</h3>
-        <p>{{selectedFile.name}}</p>
-      </ion-label>
-      <ion-button (click)="removeFile()" size="small" fill="clear" color="danger" slot="end">
-        <ion-icon name="trash"></ion-icon>
-      </ion-button>
-    </ion-item>
-    <ng-container *ngIf="(ugcFeature$|async) as ugcFeature">
-      <wm-map
-        [wmMapConf]="confMap$|async"
-        [wmMapOnly]="true"
-        [wmMapPadding]="[20, 20, 20, 20]"
-        [wmMapGeojson]="ugcFeature$|async"
-      ></wm-map>
-      <wm-form
-        [confPOIFORMS]="confFORMS$|async"
-        [init]="ugcFeature.properties?.form"
-        (formGroupEvt)="setForm($event)"
-        (isInvalidEvt)="isIvalidForm$.next($event)"
-      >
-        <wm-image-picker
-          (startAddPhotos)="startAddPhotos()"
-          (endAddPhotos)="endAddPhotos()"
-          (photosChanged)="photosChanged($event)"
-        ></wm-image-picker>
-      </wm-form>
-    </ng-container>
-  </ng-container>
-  <ng-template #noFileSelected>
-    <ion-grid>
-      <ion-row>
-        <ion-col>
-          <ion-card
-            (dragover)="onDragOver($event)"
-            (dragleave)="onDragLeave($event)"
-            (drop)="onDrop($event)"
-            [class.ion-activated]="isDragging$|async"
-            (click)="fileInput.click()"
-            class="ion-text-center ion-padding"
-          >
-            <ion-card-content>
-              <ion-icon name="cloud-upload" size="large"></ion-icon>
-              <ion-text>
-                <h2>{{'Trascina qui il tuo file o clicca per selezionare'|wmtrans}}</h2>
-                <p>{{'Accetta i seguenti formati'|wmtrans}}: {{'GPX, KML, GeoJSON'}}</p>
-              </ion-text>
-            </ion-card-content>
-          </ion-card>
-          <input
-            #fileInput
-            type="file"
-            (change)="onFileSelected($event)"
-            [accept]="acceptedFileTypes"
-            [multiple]="false"
-            hidden
-          />
-        </ion-col>
-      </ion-row>
-    </ion-grid>
-  </ng-template>
+  @if (selectedFile$ | async; as selectedFile) {
+  <ion-item lines="none">
+    <ion-icon name="document" slot="start"></ion-icon>
+    <ion-label>
+      <h3>{{'File selezionato'|wmtrans}}:</h3>
+      <p>{{selectedFile.name}}</p>
+    </ion-label>
+    <ion-button (click)="removeFile()" size="small" fill="clear" color="danger" slot="end">
+      <ion-icon name="trash"></ion-icon>
+    </ion-button>
+  </ion-item>
+  @if ((ugcFeature$|async); as ugcFeature) {
+  <wm-map
+    [wmMapConf]="confMap$|async"
+    [wmMapOnly]="true"
+    [wmMapPadding]="[20, 20, 20, 20]"
+    [wmMapGeojson]="ugcFeature$|async"
+  ></wm-map>
+  <wm-form
+    [confPOIFORMS]="confFORMS$|async"
+    [init]="$safeNavigationMigration(ugcFeature.properties?.form)"
+    (formGroupEvt)="setForm($event)"
+    (isInvalidEvt)="isIvalidForm$.next($event)"
+  >
+    <wm-image-picker
+      (startAddPhotos)="startAddPhotos()"
+      (endAddPhotos)="endAddPhotos()"
+      (photosChanged)="photosChanged($event)"
+    ></wm-image-picker>
+  </wm-form>
+  } } @else {
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <ion-card
+          (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave($event)"
+          (drop)="onDrop($event)"
+          [class.ion-activated]="isDragging$|async"
+          (click)="fileInput.click()"
+          class="ion-text-center ion-padding"
+        >
+          <ion-card-content>
+            <ion-icon name="cloud-upload" size="large"></ion-icon>
+            <ion-text>
+              <h2>{{'Trascina qui il tuo file o clicca per selezionare'|wmtrans}}</h2>
+              <p>{{'Accetta i seguenti formati'|wmtrans}}: {{'GPX, KML, GeoJSON'}}</p>
+            </ion-text>
+          </ion-card-content>
+        </ion-card>
+        <input
+          #fileInput
+          type="file"
+          (change)="onFileSelected($event)"
+          [accept]="acceptedFileTypes"
+          [multiple]="false"
+          hidden
+        />
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  }
 </ion-content>
 
 <ion-footer>

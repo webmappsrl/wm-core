@@ -1,5 +1,5 @@
 import {ChangeDetectionStrategy, Component, ViewEncapsulation} from '@angular/core';
-import {AlertController} from '@ionic/angular';
+import {AlertController} from '@ionic/angular/lazy';
 import {LangService} from '@wm-core/localization/lang.service';
 import {from} from 'rxjs';
 import {take} from 'rxjs/operators';

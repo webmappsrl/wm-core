@@ -7,7 +7,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import {UntypedFormBuilder, UntypedFormGroup, Validators} from '@angular/forms';
-import {AlertController, ModalController} from '@ionic/angular';
+import {AlertController, ModalController} from '@ionic/angular/lazy';
 import {Store} from '@ngrx/store';
 import {Actions, ofType} from '@ngrx/effects';
 import {Photo} from '@capacitor/camera';

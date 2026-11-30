@@ -1,4 +1,4 @@
-import {Component, Host, Input, ViewEncapsulation} from '@angular/core';
+import {Component, Host, Input, ViewEncapsulation, ChangeDetectionStrategy} from '@angular/core';
 import {FiltersComponent} from '../filters.component';
 import {SelectFilter, SelectFilterOption} from '../../types/config';
 
@@ -7,6 +7,7 @@ import {SelectFilter, SelectFilterOption} from '../../types/config';
   selector: 'wm-select-filter',
   templateUrl: './select-filter.component.html',
   styleUrls: ['./select-filter.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 export class SelectFilterComponent {

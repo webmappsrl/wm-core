@@ -3,9 +3,10 @@ import {
   ElementRef,
   ViewChild,
   ViewEncapsulation,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import {UntypedFormGroup} from '@angular/forms';
-import {AlertController, ModalController} from '@ionic/angular';
+import {AlertController, ModalController} from '@ionic/angular/lazy';
 import {Store} from '@ngrx/store';
 import {
   confGeohubId,
@@ -33,6 +34,7 @@ import {buildUgcImportInfo, UgcImportInfo} from '@wm-core/utils/ugc-import-info'
   selector: 'wm-modal-ugc-uploader',
   templateUrl: './modal-ugc-uploader.component.html',
   styleUrls: ['./modal-ugc-uploader.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None, //TODO do not use change detection strategy
 })
 export class ModalUgcUploaderComponent {

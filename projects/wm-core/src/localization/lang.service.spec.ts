@@ -1,6 +1,6 @@
 import {TestBed} from '@angular/core/testing';
 import {Store} from '@ngrx/store';
-import {TranslateModule} from '@ngx-translate/core';
+import {provideTranslateService} from '@ngx-translate/core';
 import {NEVER, of} from 'rxjs';
 import {APP_TRANSLATION} from '@wm-core/store/conf/conf.token';
 import {DeviceService} from '@wm-core/services/device.service';
@@ -12,8 +12,8 @@ describe('LangService.instant — interpolazione (oc:8166)', () => {
   beforeEach(() => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot()],
       providers: [
+        provideTranslateService(),
         LangService,
         {provide: APP_TRANSLATION, useValue: {}},
         {provide: DeviceService, useValue: {getLanguageCode$: () => of('it')}},

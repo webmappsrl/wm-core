@@ -36,7 +36,7 @@ export class WmTrackAudioComponent {
   langs$: BehaviorSubject<string[]> = new BehaviorSubject<string[]>(['it']);
 
   constructor(private _translateSvc: LangService) {
-    this.currentLang$.next(this._translateSvc.currentLang);
+    this.currentLang$.next(this._translateSvc.getCurrentLang());
     this.audio$ = this.currentLang$.pipe(
       map(lang => {
         const audio = this._audio$.value;

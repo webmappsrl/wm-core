@@ -1,5 +1,14 @@
-import {Component, Host, Inject, Input, OnDestroy, Optional, ViewEncapsulation} from '@angular/core';
-import {RangeCustomEvent} from '@ionic/angular';
+import {
+  Component,
+  Host,
+  Inject,
+  Input,
+  OnDestroy,
+  Optional,
+  ViewEncapsulation,
+  ChangeDetectionStrategy,
+} from '@angular/core';
+import {RangeCustomEvent} from '@ionic/angular/lazy';
 import {Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {FiltersComponent} from '../filters.component';
@@ -20,6 +29,7 @@ export declare type RangeValue =
   selector: 'wm-slider-filter',
   templateUrl: './slider-filter.component.html',
   styleUrls: ['./slider-filter.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 export class SliderFilterComponent implements OnDestroy {
@@ -44,9 +54,7 @@ export class SliderFilterComponent implements OnDestroy {
   onIonChange(ev: Event): void {
     const value = (ev as RangeCustomEvent).detail.value as RangeValue;
     this.currentValue =
-      typeof value === 'number'
-        ? {...this.filter, min: value}
-        : {...this.filter, ...value};
+      typeof value === 'number' ? {...this.filter, min: value} : {...this.filter, ...value};
 
     this._posthogClient?.capture('filterUsed', {
       filter_type: 'tracks',

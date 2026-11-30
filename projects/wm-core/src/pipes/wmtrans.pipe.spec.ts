@@ -31,12 +31,8 @@ describe('WmTransPipe', () => {
 
     langSvcMock = {
       instant: jasmine.createSpy('instant').and.callFake((key: string) => `tr:${key}`),
-      get currentLang() {
-        return 'it';
-      },
-      get defaultLang() {
-        return 'en';
-      },
+      getCurrentLang: () => 'it',
+      getFallbackLang: () => 'en',
       onLangChange: langChange$.asObservable() as any,
     };
 

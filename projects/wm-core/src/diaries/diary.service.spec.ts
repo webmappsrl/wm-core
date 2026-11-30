@@ -1,4 +1,4 @@
-import {provideHttpClient} from '@angular/common/http';
+import {provideHttpClient, withXhr} from '@angular/common/http';
 import {HttpTestingController, provideHttpClientTesting} from '@angular/common/http/testing';
 import {TestBed} from '@angular/core/testing';
 import {Store} from '@ngrx/store';
@@ -35,7 +35,9 @@ describe('DiaryService (oc:8169)', () => {
   const fakeStore = () => ({
     select: (sel: (state: unknown) => unknown) =>
       combineLatest([logged$, user$, online$]).pipe(
-        map(([logged, current, net]) => sel({auth: {isLogged: logged, user: current}, network: {online: net}})),
+        map(([logged, current, net]) =>
+          sel({auth: {isLogged: logged, user: current}, network: {online: net}}),
+        ),
         distinctUntilChanged(),
       ),
   });
@@ -73,7 +75,7 @@ describe('DiaryService (oc:8169)', () => {
   function create(extraProviders: unknown[] = []): DiaryService {
     TestBed.configureTestingModule({
       providers: [
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         {provide: Store, useValue: fakeStore()},
         {provide: EnvironmentService, useValue: {origin: ORIGIN}},
@@ -114,7 +116,9 @@ describe('DiaryService (oc:8169)', () => {
   afterEach(async () => {
     // Le operazioni ancora in coda partirebbero dopo il test, senza più gli spy: sul localForage
     // vero, lente, e toglierebbero il marcatore mentre gira il test successivo.
-    await Promise.all(created.map(svc => (svc as unknown as {_cacheQueue: Promise<void>})._cacheQueue));
+    await Promise.all(
+      created.map(svc => (svc as unknown as {_cacheQueue: Promise<void>})._cacheQueue),
+    );
     localStorage.removeItem(DIARIES_CACHE_MARKER);
   });
 
@@ -132,7 +136,7 @@ describe('DiaryService (oc:8169)', () => {
     const env = {origin: ORIGIN, shardName: 'geohub'};
     TestBed.configureTestingModule({
       providers: [
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         {provide: Store, useValue: fakeStore()},
         {provide: EnvironmentService, useValue: env},
@@ -238,7 +242,13 @@ describe('DiaryService (oc:8169)', () => {
     svc.diaries$({}).subscribe();
     httpMock.expectOne(URL).flush({data: []});
     svc
-      .create({uuid: 'u1', layerId: 3, ecTrackId: 9, description: 'x', newPhotos: [new Blob(['a'], {type: 'image/jpeg'})]})
+      .create({
+        uuid: 'u1',
+        layerId: 3,
+        ecTrackId: 9,
+        description: 'x',
+        newPhotos: [new Blob(['a'], {type: 'image/jpeg'})],
+      })
       .subscribe();
     const req = httpMock.expectOne({method: 'POST', url: URL});
     const body = req.request.body as FormData;
@@ -255,7 +265,9 @@ describe('DiaryService (oc:8169)', () => {
     const svc = create();
     svc.diaries$({}).subscribe();
     httpMock.expectOne(URL).flush({data: []});
-    svc.create({uuid: 'u1', layerId: 3, description: 'x', newPhotos: [], publicationConsent: true}).subscribe();
+    svc
+      .create({uuid: 'u1', layerId: 3, description: 'x', newPhotos: [], publicationConsent: true})
+      .subscribe();
     const req = httpMock.expectOne({method: 'POST', url: URL});
     expect((req.request.body as FormData).get('publication_consent')).toBe('1');
     req.flush(item(1, 3, null), {status: 201, statusText: 'Created'});
@@ -271,7 +283,15 @@ describe('DiaryService (oc:8169)', () => {
     const svc = create();
     svc.diaries$({}).subscribe();
     httpMock.expectOne(URL).flush({data: []});
-    svc.create({uuid: 'u1', layerId: 3, description: 'x', newPhotos: [], ratings: {route: 5, hospitality: null}}).subscribe();
+    svc
+      .create({
+        uuid: 'u1',
+        layerId: 3,
+        description: 'x',
+        newPhotos: [],
+        ratings: {route: 5, hospitality: null},
+      })
+      .subscribe();
     const req = httpMock.expectOne({method: 'POST', url: URL});
     const body = req.request.body as FormData;
     expect(body.get('rating_route')).toBe('5');
@@ -303,7 +323,14 @@ describe('DiaryService (oc:8169)', () => {
     const svc = create();
     let list: Diary[] = [];
     svc.diaries$({}).subscribe(l => (list = l));
-    httpMock.expectOne(URL).flush({data: [{...item(1, 3, null), walk_start_date: '2026-05-10', walk_end_date: null}, item(2, 3, null)]});
+    httpMock
+      .expectOne(URL)
+      .flush({
+        data: [
+          {...item(1, 3, null), walk_start_date: '2026-05-10', walk_end_date: null},
+          item(2, 3, null),
+        ],
+      });
     expect(list[0].walkDates).toEqual({start: '2026-05-10', end: '2026-05-10'});
     expect(list[1].walkDates).toBeNull();
   });
@@ -312,7 +339,11 @@ describe('DiaryService (oc:8169)', () => {
     const svc = create();
     let list: Diary[] = [];
     svc.diaries$({}).subscribe(l => (list = l));
-    httpMock.expectOne(URL).flush({data: [{...item(1, 3, null), rating_route: 4, rating_difficulty: 2}, item(2, 3, null)]});
+    httpMock
+      .expectOne(URL)
+      .flush({
+        data: [{...item(1, 3, null), rating_route: 4, rating_difficulty: 2}, item(2, 3, null)],
+      });
     expect(list[0].ratings).toEqual({route: 4, hospitality: null, difficulty: 2});
     expect(list[1].ratings).toEqual({route: null, hospitality: null, difficulty: null});
   });
@@ -321,7 +352,9 @@ describe('DiaryService (oc:8169)', () => {
     const svc = create();
     let list: Diary[] = [];
     svc.diaries$({}).subscribe(l => (list = l));
-    httpMock.expectOne(URL).flush({data: [{...item(1, 3, null), publication_consent: true}, item(2, 3, null)]});
+    httpMock
+      .expectOne(URL)
+      .flush({data: [{...item(1, 3, null), publication_consent: true}, item(2, 3, null)]});
     expect(list.map(d => d.publicationConsent)).toEqual([true, false]);
   });
 
@@ -331,7 +364,9 @@ describe('DiaryService (oc:8169)', () => {
     httpMock.expectOne(URL).flush({data: [item(1, 3, null)]});
     let done = false;
     svc.remove(1).subscribe(() => (done = true));
-    httpMock.expectOne({method: 'DELETE', url: `${URL}/1`}).flush(null, {status: 204, statusText: 'No Content'});
+    httpMock
+      .expectOne({method: 'DELETE', url: `${URL}/1`})
+      .flush(null, {status: 204, statusText: 'No Content'});
     expect(done).toBeTrue();
     httpMock.expectOne({method: 'GET', url: URL}).flush({data: []});
   });
@@ -420,7 +455,7 @@ describe('DiaryService (oc:8169)', () => {
       expect(saved).toBeFalse();
     });
 
-    it('la GET riuscita salva la lista mine sotto la chiave dell\'utente', async () => {
+    it("la GET riuscita salva la lista mine sotto la chiave dell'utente", async () => {
       const svc = create();
       svc.status$().subscribe();
       httpMock.expectOne(URL).flush({data: [item(1, 3, null)]});
@@ -439,7 +474,7 @@ describe('DiaryService (oc:8169)', () => {
       expect(synchronizedDiaries.setItem).not.toHaveBeenCalled();
     });
 
-    it('logout e cambio d\'utente svuotano la copia salvata', async () => {
+    it("logout e cambio d'utente svuotano la copia salvata", async () => {
       const svc = create();
       svc.status$().subscribe();
       httpMock.expectOne(URL).flush({data: [item(1, 3, null)]});
@@ -521,7 +556,10 @@ describe('DiaryService (oc:8169)', () => {
 
     it('utente cambiato mentre la copia si scrive: la chiave scritta si toglie', async () => {
       let release!: () => void;
-      (synchronizedDiaries.setItem as jasmine.Spy).and.callFake((async (key: string, value: unknown) => {
+      (synchronizedDiaries.setItem as jasmine.Spy).and.callFake((async (
+        key: string,
+        value: unknown,
+      ) => {
         await new Promise<void>(resolve => (release = resolve));
         cache.set(key, value);
         return value;
@@ -553,14 +591,16 @@ describe('DiaryService (oc:8169)', () => {
       reload.flush({data: [{...item(1, 3, null), description: 'nuova'}, item(2, 3, null)]});
       await settle();
       svc.remove(2).subscribe();
-      httpMock.expectOne({method: 'DELETE', url: `${URL}/2`}).flush(null, {status: 204, statusText: 'No Content'});
+      httpMock
+        .expectOne({method: 'DELETE', url: `${URL}/2`})
+        .flush(null, {status: 204, statusText: 'No Content'});
       const reload2 = httpMock.expectOne({method: 'GET', url: URL});
       await settle();
       expect((cache.get('mine:1') as Diary[]).map(e => e.id)).toEqual([1]);
       reload2.flush({data: [item(1, 3, null)]});
     });
 
-    it('la creazione aggiunge subito l\'esperienza alla copia', async () => {
+    it("la creazione aggiunge subito l'esperienza alla copia", async () => {
       const svc = create();
       svc.status$().subscribe();
       httpMock.expectOne(URL).flush({data: [item(1, 3, null)]});
@@ -586,8 +626,7 @@ describe('DiaryService (oc:8169)', () => {
         expect(found.length).withContext('tentativo atteso').toBe(1);
         return found[0];
       };
-      const fail = async () =>
-        (await nextRequest()).flush({}, {status: 500, statusText: 'Err'});
+      const fail = async () => (await nextRequest()).flush({}, {status: 500, statusText: 'Err'});
       await fail();
       // tre tentativi automatici (dopo 40, 80 e 160 ms): nessuno parte subito
       for (let i = 0; i < 3; i++) {

@@ -1,7 +1,6 @@
 <ion-grid>
   <ion-row>
-    <ion-col>
-    </ion-col>
+    <ion-col> </ion-col>
     <ion-col size="auto">
       <ion-chip
         [outline]="true"
@@ -12,31 +11,32 @@
     </ion-col>
     <ion-row>
       <ion-col class="chip-list">
-        <ion-chip outline="true" *ngIf="layer$|async as layer" (click)="removeLayer(layer)">
-          <ion-label *ngIf="layer?.title as layerTitle"> {{layerTitle|wmtrans}}</ion-label>
+        @if (layer$|async; as layer) {
+        <ion-chip outline="true" (click)="removeLayer(layer)">
+          @if (layer?.title; as layerTitle) {
+          <ion-label> {{layerTitle|wmtrans}}</ion-label>
+          }
           <ion-icon name="close"></ion-icon>
         </ion-chip>
-        <ng-container *ngFor="let f of trackFilters$|async">
-          <ion-chip (click)="removeTrackFilter(f)">
-            <ng-container *ngIf="(f.icon_name != null) || (f.icon != null)">
-              <wm-icon [iconData]="f"></wm-icon>
-            </ng-container>
-            <ion-label>{{f.name|wmtrans}} {{f|wmUnits}}</ion-label>
-            <ion-icon name="close"></ion-icon>
-          </ion-chip>
-        </ng-container>
-        <ng-container *ngFor="let f of poiFilters$|async">
-          <ion-chip (click)="removePoiFilter(f.identifier)">
-            <ng-container *ngIf="(f.icon_name != null) || (f.icon != null);else imgT">
-              <wm-icon [iconData]="f"></wm-icon>
-            </ng-container>
-            <ng-template #imgT>
-              <img [src]="f.identifier" />
-            </ng-template>
-            <ion-label>{{f.name|wmtrans}}</ion-label>
-            <ion-icon name="close"></ion-icon>
-          </ion-chip>
-        </ng-container>
+        } @for (f of trackFilters$|async; track f) {
+        <ion-chip (click)="removeTrackFilter(f)">
+          @if ((f.icon_name != null) || (f.icon != null)) {
+          <wm-icon [iconData]="f"></wm-icon>
+          }
+          <ion-label>{{f.name|wmtrans}} {{f|wmUnits}}</ion-label>
+          <ion-icon name="close"></ion-icon>
+        </ion-chip>
+        } @for (f of poiFilters$|async; track f) {
+        <ion-chip (click)="removePoiFilter(f.identifier)">
+          @if ((f.icon_name != null) || (f.icon != null)) {
+          <wm-icon [iconData]="f"></wm-icon>
+          } @else {
+          <img [src]="f.identifier" />
+          }
+          <ion-label>{{f.name|wmtrans}}</ion-label>
+          <ion-icon name="close"></ion-icon>
+        </ion-chip>
+        }
       </ion-col>
     </ion-row>
   </ion-row>

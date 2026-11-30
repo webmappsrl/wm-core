@@ -1,152 +1,146 @@
-<ng-container *ngIf="(downaloadOpened$|async) === true;else noDownload">
-  <wm-downloads-ec-track-box></wm-downloads-ec-track-box>
-  <ion-segment>
-    <ion-segment-button value="tracks">
+@if ((downaloadOpened$|async) === true) {
+<wm-downloads-ec-track-box></wm-downloads-ec-track-box>
+<ion-segment>
+  <ion-segment-button value="tracks">
+    {{'Sentieri'|wmtrans}}
+  </ion-segment-button>
+</ion-segment>
+<div class="wm-home-content">
+  @if (tracks$|async; as tracks) { @if (tracks.length > 0) { @for (card of
+  tracks|wmSort:'properties.updatedAt':false|slice:0:200; track card) {
+  <wm-search-box [data]="card" (clickEVT)="setTrack(card.id)">
+    <ng-container top-right>
+      <ion-button (click)="removeDownloads($event,card.id)">{{'elimina'|wmtrans}}</ion-button>
+    </ng-container>
+  </wm-search-box>
+  } } }
+</div>
+} @else { @if ((showResultTabSelected$|async) && !(emptyState$|async)) {
+<ion-segment [value]="showResultTabSelected$|async" (ionChange)="changeResultType($event)">
+  @if (countLayers$|async; as countLayers) { @if (countLayers > 0 && !(currentLayer$|async)) {
+  <ion-segment-button
+    value="layers"
+    [attr.aria-label]="('layers'|wmtrans) + ', ' + countLayers + ' risultati'"
+    e2e-home-result-layers-tab
+  >
+    <ion-label aria-live="polite">
+      {{'layers'|wmtrans}}
+      <span>{{countLayers}}</span>
+    </ion-label>
+  </ion-segment-button>
+  } } @if (tracks$|async; as tracks) { @if (tracks.length > 0 && (tracksTabVisible$|async)) {
+  <ion-segment-button value="tracks" e2e-home-result-tracks-tab>
+    <ion-label>
       {{'Sentieri'|wmtrans}}
-    </ion-segment-button>
-  </ion-segment>
-  <div class="wm-home-content">
-    <ng-container *ngIf="tracks$|async as tracks">
-      <ng-container *ngIf="tracks.length > 0">
-        <wm-search-box
-          *ngFor="let card of tracks|wmSort:'properties.updatedAt':false|slice:0:200"
-          [data]="card"
-          (clickEVT)="setTrack(card.id)"
-        >
-          <ng-container top-right>
-            <ion-button (click)="removeDownloads($event,card.id)">{{'elimina'|wmtrans}}</ion-button>
-          </ng-container>
-        </wm-search-box>
-      </ng-container>
-    </ng-container>
-  </div>
-</ng-container>
-<ng-template #noDownload>
-  <ng-container *ngIf="(showResultTabSelected$|async) && !(emptyState$|async)">
-    <ion-segment [value]="showResultTabSelected$|async" (ionChange)="changeResultType($event)">
-      <ng-container *ngIf="countLayers$|async as countLayers">
-        <ion-segment-button
-          value="layers"
-          *ngIf="countLayers > 0 && !(currentLayer$|async)"
-          [attr.aria-label]="('layers'|wmtrans) + ', ' + countLayers + ' risultati'"
-          e2e-home-result-layers-tab
-        >
-          <ion-label aria-live="polite">
-            {{'layers'|wmtrans}}
-            <span>{{countLayers}}</span>
-          </ion-label>
-        </ion-segment-button>
-      </ng-container>
-      <ng-container *ngIf="tracks$|async as tracks">
-        <ion-segment-button
-          value="tracks"
-          *ngIf="tracks.length > 0 && (tracksTabVisible$|async)"
-          e2e-home-result-tracks-tab
-        >
-          <ion-label>
-            {{'Sentieri'|wmtrans}}
-            <ng-container *ngIf="tracksLoading$|async;else count">
-              <ion-spinner name="dots"></ion-spinner>
-            </ng-container>
-            <ng-template #count>
-              <span *ngIf="countTracks$|async as countTracks;">
-                {{countTracks}}
-              </span>
-            </ng-template>
-          </ion-label>
-        </ion-segment-button>
-      </ng-container>
-      <ng-container *ngIf="countPois$|async as countPois">
-        <ion-segment-button value="pois" *ngIf="countPois > 0 && (poisTabVisible$|async)" e2e-home-result-pois-tab>
-          <ion-label>
-            {{'Punti di interesse'|wmtrans}}
-            <span>
-              {{countPois}}
-            </span>
-          </ion-label>
-        </ion-segment-button>
-      </ng-container>
-    </ion-segment>
-  </ng-container>
-
-  <div class="wm-home-content">
-    <ng-container *ngIf="showResultTabSelected$|async as showResultTabSelected;">
-      <ng-container *ngIf="showResultTabSelected === 'tracks'|| showResultTabSelected == null">
-        <ng-container *ngIf="tracksLoading$|async">
-          <ion-list *ngFor="let idx of [1,1,1,1,1,1,1]">
-            <ion-list-header>
-              <ion-skeleton-text [animated]="true" style="width: 80px"></ion-skeleton-text>
-            </ion-list-header>
-            <ion-item>
-              <ion-thumbnail slot="start">
-                <ion-skeleton-text [animated]="true"></ion-skeleton-text>
-              </ion-thumbnail>
-              <ion-label>
-                <h3>
-                  <ion-skeleton-text [animated]="true" style="width: 80%;"></ion-skeleton-text>
-                </h3>
-                <p>
-                  <ion-skeleton-text [animated]="true" style="width: 60%;"></ion-skeleton-text>
-                </p>
-                <p>
-                  <ion-skeleton-text [animated]="true" style="width: 30%;"></ion-skeleton-text>
-                </p>
-              </ion-label>
-            </ion-item>
-          </ion-list>
-        </ng-container>
-        <ng-container *ngIf="tracks$|async as tracks">
-          <ng-container *ngIf="tracks.length > 0">
-            <wm-search-box
-              *ngFor="let card of tracks|wmSort:'properties.updatedAt':false|slice:0:200"
-              [data]="card"
-              (clickEVT)="setTrack(card.id)"
-            >
-              <ng-container top-right *ngIf="ugcOpened$|async">
-                <wm-ugc-synchronized-badge
-                  [properties]="card?.properties"
-                ></wm-ugc-synchronized-badge>
-              </ng-container>
-            </wm-search-box>
-          </ng-container>
-        </ng-container>
-      </ng-container>
-      <div class="layers" *ngIf="showResultTabSelected === 'layers' && !(currentLayer$|async)">
-        <wm-layer-box
-          *ngFor="let layer of filteredLayers$|async"
-          [data]="{box_type: 'layer', layer: layer, title: layer.title}"
-          [useTotal]="true"
-          [favoriteInteractive]="true"
-          (clickEVT)="setLayer(layer)"
-        ></wm-layer-box>
-      </div>
-      <div class="pois" *ngIf="showResultTabSelected === 'pois'">
-        <wm-poi-box
-          *ngFor="let c of pois$|async|wmSort:'properties.updatedAt':false"
-          [data]="c"
-          (clickEVT)="setPoi(c)"
-        >
-          <ng-container top-right *ngIf="ugcOpened$|async">
-            <wm-ugc-synchronized-badge [properties]="c?.properties"></wm-ugc-synchronized-badge>
-          </ng-container>
-        </wm-poi-box>
-      </div>
-    </ng-container>
-    <div class="wm-home-result-status" role="status">
-      <div class="wm-home-result-empty" *ngIf="emptyState$|async as emptyState">
-        <svg class="wm-home-result-empty-illustration" width="170" height="120" viewBox="0 0 170 120" aria-hidden="true">
-          <ellipse class="wm-home-result-empty-shadow" cx="85" cy="108" rx="74" ry="9" />
-          <path class="wm-home-result-empty-map" d="M22 40 58 28 98 40 134 28 V90 L98 102 58 90 22 102 Z" />
-          <path class="wm-home-result-empty-fold" d="M58 28V90M98 40v62" />
-          <path class="wm-home-result-empty-trail" d="M30 86 C44 76 40 64 54 60" />
-          <circle class="wm-home-result-empty-lens" cx="96" cy="56" r="27" />
-          <path class="wm-home-result-empty-handle" d="M116 76 140 100" />
-          <text class="wm-home-result-empty-question" x="96" y="64" text-anchor="middle">?</text>
-        </svg>
-        <p class="wm-home-result-empty-text">
-          {{emptyMessages[emptyState]|wmtrans}}
+      @if (tracksLoading$|async) {
+      <ion-spinner name="dots"></ion-spinner>
+      } @else { @if (countTracks$|async; as countTracks;) {
+      <span>
+        {{countTracks}}
+      </span>
+      } }
+    </ion-label>
+  </ion-segment-button>
+  } } @if (countPois$|async; as countPois) { @if (countPois > 0 && (poisTabVisible$|async)) {
+  <ion-segment-button value="pois" e2e-home-result-pois-tab>
+    <ion-label>
+      {{'Punti di interesse'|wmtrans}}
+      <span>
+        {{countPois}}
+      </span>
+    </ion-label>
+  </ion-segment-button>
+  } }
+</ion-segment>
+}
+<div class="wm-home-content">
+  @if (showResultTabSelected$|async; as showResultTabSelected;) { @if (showResultTabSelected ===
+  'tracks'|| showResultTabSelected == null) { @if (tracksLoading$|async) { @for (idx of
+  [1,1,1,1,1,1,1]; track idx) {
+  <ion-list>
+    <ion-list-header>
+      <ion-skeleton-text [animated]="true" style="width: 80px"></ion-skeleton-text>
+    </ion-list-header>
+    <ion-item>
+      <ion-thumbnail slot="start">
+        <ion-skeleton-text [animated]="true"></ion-skeleton-text>
+      </ion-thumbnail>
+      <ion-label>
+        <h3>
+          <ion-skeleton-text [animated]="true" style="width: 80%;"></ion-skeleton-text>
+        </h3>
+        <p>
+          <ion-skeleton-text [animated]="true" style="width: 60%;"></ion-skeleton-text>
         </p>
-      </div>
-    </div>
+        <p>
+          <ion-skeleton-text [animated]="true" style="width: 30%;"></ion-skeleton-text>
+        </p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+  } } @if (tracks$|async; as tracks) { @if (tracks.length > 0) { @for (card of
+  tracks|wmSort:'properties.updatedAt':false|slice:0:200; track card) {
+  <wm-search-box [data]="card" (clickEVT)="setTrack(card.id)">
+    @if (ugcOpened$|async) {
+    <ng-container top-right>
+      <wm-ugc-synchronized-badge
+        [properties]="$safeNavigationMigration(card?.properties)"
+      ></wm-ugc-synchronized-badge>
+    </ng-container>
+    }
+  </wm-search-box>
+  } } } } @if (showResultTabSelected === 'layers' && !(currentLayer$|async)) {
+  <div class="layers">
+    @for (layer of filteredLayers$|async; track layer) {
+    <wm-layer-box
+      [data]="{box_type: 'layer', layer: layer, title: layer.title}"
+      [useTotal]="true"
+      [favoriteInteractive]="true"
+      (clickEVT)="setLayer(layer)"
+    ></wm-layer-box>
+    }
   </div>
-</ng-template>
+  } @if (showResultTabSelected === 'pois') {
+  <div class="pois">
+    @for (c of pois$|async|wmSort:'properties.updatedAt':false; track c) {
+    <wm-poi-box [data]="c" (clickEVT)="setPoi(c)">
+      @if (ugcOpened$|async) {
+      <ng-container top-right>
+        <wm-ugc-synchronized-badge
+          [properties]="$safeNavigationMigration(c?.properties)"
+        ></wm-ugc-synchronized-badge>
+      </ng-container>
+      }
+    </wm-poi-box>
+    }
+  </div>
+  } }
+  <div class="wm-home-result-status" role="status">
+    @if (emptyState$|async; as emptyState) {
+    <div class="wm-home-result-empty">
+      <svg
+        class="wm-home-result-empty-illustration"
+        width="170"
+        height="120"
+        viewBox="0 0 170 120"
+        aria-hidden="true"
+      >
+        <ellipse class="wm-home-result-empty-shadow" cx="85" cy="108" rx="74" ry="9" />
+        <path
+          class="wm-home-result-empty-map"
+          d="M22 40 58 28 98 40 134 28 V90 L98 102 58 90 22 102 Z"
+        />
+        <path class="wm-home-result-empty-fold" d="M58 28V90M98 40v62" />
+        <path class="wm-home-result-empty-trail" d="M30 86 C44 76 40 64 54 60" />
+        <circle class="wm-home-result-empty-lens" cx="96" cy="56" r="27" />
+        <path class="wm-home-result-empty-handle" d="M116 76 140 100" />
+        <text class="wm-home-result-empty-question" x="96" y="64" text-anchor="middle">?</text>
+      </svg>
+      <p class="wm-home-result-empty-text">
+        {{emptyMessages[emptyState]|wmtrans}}
+      </p>
+    </div>
+    }
+  </div>
+</div>
+}

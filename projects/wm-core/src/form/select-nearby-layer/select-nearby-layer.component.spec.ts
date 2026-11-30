@@ -6,7 +6,7 @@ import {WmSelectNearbyLayerComponent} from './select-nearby-layer.component';
 import {LangService} from '../../localization/lang.service';
 import {confHOMELayers} from '../../store/conf/conf.selector';
 import {ILAYER} from '@wm-core/types/config';
-import {IonicModule} from '@ionic/angular';
+import {IonicModule} from '@ionic/angular/lazy';
 import {CommonModule} from '@angular/common';
 import {WmPipeModule} from '../../pipes/pipe.module';
 import {currentEcLayer, nearbyLayerId} from '../../store/user-activity/user-activity.selector';

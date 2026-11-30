@@ -65,6 +65,6 @@ export class SearchBoxComponent extends SearchBoxBaseComponent implements OnChan
    * @returns La data formattata.
    */
   chipDate(iso: string): string {
-    return passportShortDate(iso, this._langSvc.currentLang);
+    return passportShortDate(iso, this._langSvc.getCurrentLang());
   }
 }

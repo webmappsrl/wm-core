@@ -5,7 +5,7 @@ import {
   ChangeDetectorRef,
   OnDestroy,
 } from '@angular/core';
-import {AlertController} from '@ionic/angular';
+import {AlertController} from '@ionic/angular/lazy';
 import {UntypedFormBuilder, UntypedFormGroup} from '@angular/forms';
 import {Store} from '@ngrx/store';
 import {LangService} from '@wm-core/localization/lang.service';
@@ -34,7 +34,7 @@ export class WmLangSelectorComponent implements OnDestroy {
     private _alertCtrl: AlertController,
     private _cdr: ChangeDetectorRef,
   ) {
-    const lang = this._langSvc.useSavedLang() || this._langSvc.defaultLang;
+    const lang = this._langSvc.useSavedLang() || this._langSvc.getFallbackLang();
     this.langForm = this._fb.group({
       lang,
     });
@@ -45,7 +45,7 @@ export class WmLangSelectorComponent implements OnDestroy {
         take(1),
       )
       .subscribe(() => {
-        const lang = this._langSvc.useSavedLang() || this._langSvc.defaultLang;
+        const lang = this._langSvc.useSavedLang() || this._langSvc.getFallbackLang();
         this.langForm.setValue({lang});
         this._cdr.markForCheck();
       });

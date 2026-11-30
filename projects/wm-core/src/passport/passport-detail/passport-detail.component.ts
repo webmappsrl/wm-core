@@ -10,7 +10,7 @@ import {BehaviorSubject, combineLatest, defer, Observable, of, Subscription} fro
 import {catchError, map, startWith, switchMap, tap} from 'rxjs/operators';
 import {PassportCertification, PassportProgress, PassportStage} from '@wm-types/passport';
 import {LangService} from '@wm-core/localization/lang.service';
-import {IonNav} from '@ionic/angular';
+import {IonNav} from '@ionic/angular/lazy';
 import {PassportService} from '../passport.service';
 import {PassportLeaveGuard} from '../passport-leave-guard';
 import {
@@ -151,7 +151,7 @@ export class WmPassportDetailComponent implements OnInit, OnDestroy {
         const outcome = !completed && (status === 'approved' || status === 'rejected') ? status : null;
         return {
           progress,
-          stages: sortStages(stages, this._langSvc.currentLang),
+          stages: sortStages(stages, this._langSvc.getCurrentLang()),
           certification,
           showCta: notDone && status === 'none',
           showRetry: outcome === 'rejected' || (outcome === 'approved' && notDone),
@@ -206,7 +206,7 @@ export class WmPassportDetailComponent implements OnInit, OnDestroy {
    * @returns Nome e stato della tappa.
    */
   rowAriaLabel(stage: PassportStage): string {
-    const lang = this._langSvc?.currentLang;
+    const lang = this._langSvc?.getCurrentLang();
     let status: string;
     if (stage.status === 'completed') {
       status = this._langSvc.instant('percorsa il {{date}}', {date: passportShortDate(stage.completedAt, lang)});
@@ -246,7 +246,7 @@ export class WmPassportDetailComponent implements OnInit, OnDestroy {
    * @returns La data formattata, vuota se assente.
    */
   shortDate(iso: string | undefined): string {
-    return passportShortDate(iso, this._langSvc?.currentLang);
+    return passportShortDate(iso, this._langSvc?.getCurrentLang());
   }
 
   /**
@@ -256,7 +256,7 @@ export class WmPassportDetailComponent implements OnInit, OnDestroy {
    * @returns La data formattata, vuota se assente.
    */
   longDate(iso: string | null | undefined): string {
-    return passportLongDate(iso ?? undefined, this._langSvc?.currentLang);
+    return passportLongDate(iso ?? undefined, this._langSvc?.getCurrentLang());
   }
 
   /**
@@ -266,7 +266,7 @@ export class WmPassportDetailComponent implements OnInit, OnDestroy {
    * @returns I km formattati.
    */
   km(value: number): string {
-    return passportKm(value, this._langSvc?.currentLang);
+    return passportKm(value, this._langSvc?.getCurrentLang());
   }
 
   /** Lista delle tappe aperta, nello stato completato (oc:8703). */
@@ -295,7 +295,7 @@ export class WmPassportDetailComponent implements OnInit, OnDestroy {
    * @returns Il nome, vuoto se manca.
    */
   stageLabel(stage: PassportStage): string {
-    return stageName(stage, this._langSvc?.currentLang);
+    return stageName(stage, this._langSvc?.getCurrentLang());
   }
 
   /**

@@ -322,9 +322,12 @@ export class WmSlopeChartComponent implements OnInit, OnDestroy {
               grid: {
                 drawOnChartArea: true,
                 drawTicks: false,
-                drawBorder: false,
-                borderDash: [10, 10],
                 color: '#D2D2D2',
+              },
+              // chart.js 4: drawBorder e borderDash sono passati da grid a border (oc:9073).
+              border: {
+                display: false,
+                dash: [10, 10],
               },
             },
             x: {
@@ -349,8 +352,10 @@ export class WmSlopeChartComponent implements OnInit, OnDestroy {
                 color: '#D2D2D2',
                 drawOnChartArea: false,
                 drawTicks: true,
-                drawBorder: true,
                 tickLength: 10,
+              },
+              border: {
+                display: true,
               },
             },
           },
@@ -358,7 +363,7 @@ export class WmSlopeChartComponent implements OnInit, OnDestroy {
         plugins: [
           {
             id: 'webmappTooltipPlugin',
-            beforeTooltipDraw: chart => {
+            beforeTooltipDraw: (chart: Chart<'line'>) => {
               let tooltip: TooltipModel<'line'> = chart.tooltip;
 
               if (

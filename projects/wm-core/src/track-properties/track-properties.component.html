@@ -1,100 +1,93 @@
 <ng-content></ng-content>
-<ng-container *ngIf="ecTrackProperties$|async as ecTrackProperties">
-  <ion-header class="ion-no-border">
-    <ion-toolbar class="webmapp-track-details-toolbar">
-      <span
-        *ngIf="ecTrackProperties?.name"
-        [innerHtml]="ecTrackProperties?.name | wmtrans"
-        class="wm-track-details-header"
-      ></span>
-      <ion-buttons slot="end">
-        <ion-button class="webmapp-track-details-dismiss" (click)="close()">
-          <ion-icon name="close"></ion-icon>
-        </ion-button>
-      </ion-buttons>
-    </ion-toolbar>
-  </ion-header>
-  <wm-track-alert
-    *ngIf="ecTrackProperties?.not_accessible != null && ecTrackProperties?.not_accessible === true"
-    [alert]="ecTrackProperties?.not_accessible_message"
-  ></wm-track-alert>
-  <wm-inner-component-html
-    [enableDismiss]="false"
-    *ngIf="ecTrackProperties?.excerpt as excerpt"
-    [html]="excerpt|wmtrans"
+@if (ecTrackProperties$|async; as ecTrackProperties) {
+<ion-header class="ion-no-border">
+  <ion-toolbar class="webmapp-track-details-toolbar">
+    @if (ecTrackProperties?.name) {
+    <span
+      [innerHtml]="$safeNavigationMigration(ecTrackProperties?.name) | wmtrans"
+      class="wm-track-details-header"
+    ></span>
+    }
+    <ion-buttons slot="end">
+      <ion-button class="webmapp-track-details-dismiss" (click)="close()">
+        <ion-icon name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+@if (ecTrackProperties?.not_accessible != null && ecTrackProperties?.not_accessible === true) {
+<wm-track-alert
+  [alert]="$safeNavigationMigration(ecTrackProperties?.not_accessible_message)"
+></wm-track-alert>
+} @if (ecTrackProperties?.excerpt; as excerpt) {
+<wm-inner-component-html [enableDismiss]="false" [html]="excerpt|wmtrans">
+</wm-inner-component-html>
+}
+<wm-track-edges [properties]="ecTrackProperties" [conf]="currentLayer$|async"></wm-track-edges>
+<wm-travel-mode></wm-travel-mode>
+@if (flowLineQuoteShow$|async) {
+<div class="wm-flowline">
+  @if (flowLineQuoteHtml$|async; as flowLineQuoteHtml) {
+  <ion-label [innerHTML]="flowLineQuoteHtml"></ion-label>
+  }
+</div>
+}
+<wm-slope-chart
+  (hover)="onLocationHover($event)"
+  [currentTrack]="ecTrack$|async"
+  [trackProgress]="trackProgress$|async"
+  id="webmapp-track-details-elevation-chart"
+>
+</wm-slope-chart>
+<wm-get-directions></wm-get-directions>
+<wm-tab-detail class="webmapp-route-tab" [properties]="ecTrackProperties"></wm-tab-detail>
+@if (ecTrackProperties?.taxonomies?.where?.length) {
+<wm-txn-where [wheres]="ecTrackProperties.taxonomies.where"></wm-txn-where>
+} @if (ecTrackProperties?.taxonomies?.activity?.length) {
+<wm-tab-howto [properties]="ecTrackProperties"></wm-tab-howto>
+} @if (ecTrackProperties?.image_gallery?.length) {
+<wm-tab-image-gallery
+  [imageGallery]="$safeNavigationMigration(ecTrackProperties?.image_gallery)"
+></wm-tab-image-gallery>
+} @if (ecTrackProperties?.description != null) {
+<wm-tab-description
+  [description]="$safeNavigationMigration(ecTrackProperties?.description)"
+></wm-tab-description>
+}
+<wm-config-detail
+  [groups]="$safeNavigationMigration(ecTrackProperties?.config_detail)"
+></wm-config-detail>
+@if (showDiaries && {layer: currentLayer$|async}; as ctx) {
+<wm-diaries-section
+  class="wm-diaries-feature wm-diaries-feature--divided"
+  layout="list"
+  title="Il mio diario di questa tappa"
+  [ecTrackId]="$safeNavigationMigration(ecTrackProperties?.id)"
+  [layerId]="$safeNavigationMigration(ctx.layer?.id)"
+  [showCreate]="(diaryCanWrite$ | async) !== false"
+  [contextLabel]="diaryContextLabel($safeNavigationMigration(ecTrackProperties?.name) | wmtrans, $safeNavigationMigration(ctx.layer?.title) | wmtrans)"
+></wm-diaries-section>
+} @if (ecTrackProperties.related_pois?.length > 0) {
+<div class="wm-track-details-track-related-poi">
+  <wm-track-related-poi></wm-track-related-poi>
+</div>
+} @if (ecTrackProperties.audio) {
+<wm-track-audio [audio]="ecTrackProperties.audio"></wm-track-audio>
+} @if (confOPTIONS$|async; as confOPTIONS) {
+<div class="wm-track-details-download">
+  @if (confOPTIONS.download_track_enable === true) {
+  <wm-feature-useful-urls
+    class="wm-track-details-download-urls"
+    [track]="ecTrack$|async"
+    id="webmapp-track-details-download-urls"
   >
-  </wm-inner-component-html>
-  <wm-track-edges [properties]="ecTrackProperties" [conf]="currentLayer$|async"></wm-track-edges>
-  <wm-travel-mode></wm-travel-mode>
-  <div *ngIf="flowLineQuoteShow$|async" class="wm-flowline">
-    <ion-label
-      *ngIf="flowLineQuoteHtml$|async as flowLineQuoteHtml"
-      [innerHTML]="flowLineQuoteHtml"
-    ></ion-label>
-  </div>
-  <wm-slope-chart
-    (hover)="onLocationHover($event)"
-    [currentTrack]="ecTrack$|async"
-    [trackProgress]="trackProgress$|async"
-    id="webmapp-track-details-elevation-chart"
-  >
-  </wm-slope-chart>
-  <wm-get-directions></wm-get-directions>
-  <wm-tab-detail class="webmapp-route-tab" [properties]="ecTrackProperties"></wm-tab-detail>
-  <wm-txn-where
-    *ngIf="ecTrackProperties?.taxonomies?.where?.length"
-    [wheres]="ecTrackProperties.taxonomies.where"
-  ></wm-txn-where>
-  <wm-tab-howto
-    *ngIf="ecTrackProperties?.taxonomies?.activity?.length"
-    [properties]="ecTrackProperties"
-  ></wm-tab-howto>
-  <wm-tab-image-gallery
-    *ngIf="ecTrackProperties?.image_gallery?.length"
-    [imageGallery]="ecTrackProperties?.image_gallery"
-  ></wm-tab-image-gallery>
-
-  <wm-tab-description
-    *ngIf="ecTrackProperties?.description != null"
-    [description]="ecTrackProperties?.description"
-  ></wm-tab-description>
-
-  <wm-config-detail [groups]="ecTrackProperties?.config_detail"></wm-config-detail>
-  <ng-container *ngIf="showDiaries && {layer: currentLayer$|async} as ctx">
-    <wm-diaries-section
-      class="wm-diaries-feature wm-diaries-feature--divided"
-      layout="list"
-      title="Il mio diario di questa tappa"
-      [ecTrackId]="ecTrackProperties?.id"
-      [layerId]="ctx.layer?.id"
-      [showCreate]="(diaryCanWrite$ | async) !== false"
-      [contextLabel]="diaryContextLabel(ecTrackProperties?.name | wmtrans, ctx.layer?.title | wmtrans)"
-    ></wm-diaries-section>
-  </ng-container>
-
-  <ng-container *ngIf="ecTrackProperties.related_pois?.length > 0">
-    <div class="wm-track-details-track-related-poi">
-      <wm-track-related-poi></wm-track-related-poi>
-    </div>
-  </ng-container>
-  <wm-track-audio
-    *ngIf="ecTrackProperties.audio"
-    [audio]="ecTrackProperties.audio"
-  ></wm-track-audio>
-  <div class="wm-track-details-download" *ngIf="confOPTIONS$|async as confOPTIONS">
-    <ng-container *ngIf="confOPTIONS.download_track_enable === true">
-      <wm-feature-useful-urls
-        class="wm-track-details-download-urls"
-        [track]="ecTrack$|async"
-        id="webmapp-track-details-download-urls"
-      >
-        <ng-content></ng-content>
-        <wm-related-urls
-          *ngIf="ecTrackProperties?.related_url as relatedUrl"
-          [relatedUrls]="relatedUrl"
-        ></wm-related-urls>
-      </wm-feature-useful-urls>
-    </ng-container>
-  </div>
-  <ng-content select="[bottom]"></ng-content>
-</ng-container>
+    <ng-content></ng-content>
+    @if (ecTrackProperties?.related_url; as relatedUrl) {
+    <wm-related-urls [relatedUrls]="relatedUrl"></wm-related-urls>
+    }
+  </wm-feature-useful-urls>
+  }
+</div>
+}
+<ng-content select="[bottom]"></ng-content>
+}

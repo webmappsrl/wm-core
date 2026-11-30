@@ -1,33 +1,50 @@
 <div class="wm-ugc-category-title">{{"Dettagli tecnici" | wmtrans}}</div>
 <!-- Righe sempre presenti: un valore che arriva dopo (le chiavi DEM) non sposta il layout. Niente
-     flag OPTIONS.show*: riguardano i dati degli ecTrack, non la traccia registrata dall'utente -->
-<ion-list *ngIf="details$ | async as details">
+flag OPTIONS.show*: riguardano i dati degli ecTrack, non la traccia registrata dall'utente -->
+@if (details$ | async; as details) {
+<ion-list>
   <wm-detail-row icon="icon-outline-duration" label="Durata">
-    <ng-container *ngIf="details.duration != null; else unavailable">{{details.duration * 60 | wmTimeFormatter}}</ng-container>
+    @if (details.duration != null) {
+    {{details.duration * 60 | wmTimeFormatter}}
+    } @else { — }
   </wm-detail-row>
   <wm-detail-row icon="icon-outline-walking" label="Tempo in movimento">
-    <ng-container *ngIf="details.duration_moving != null; else unavailable">{{details.duration_moving * 60 | wmTimeFormatter}}</ng-container>
+    @if (details.duration_moving != null) {
+    {{details.duration_moving * 60 | wmTimeFormatter}}
+    } @else { — }
   </wm-detail-row>
   <wm-detail-row icon="icon-outline-distance" label="distance">
-    <ng-container *ngIf="details.distance != null; else unavailable">{{details.distance | distance:'km':2}}</ng-container>
+    @if (details.distance != null) {
+    {{details.distance | distance:'km':2}}
+    } @else { — }
   </wm-detail-row>
   <wm-detail-row icon="icon-outline-dislivello-positivo" label="ascent">
-    <ng-container *ngIf="details.ascent != null; else unavailable">{{details.ascent | distance:'m':0}}</ng-container>
+    @if (details.ascent != null) {
+    {{details.ascent | distance:'m':0}}
+    } @else { — }
   </wm-detail-row>
   <wm-detail-row icon="icon-outline-dislivello-negativo" label="descent">
-    <ng-container *ngIf="details.descent != null; else unavailable">{{details.descent | distance:'m':0}}</ng-container>
+    @if (details.descent != null) {
+    {{details.descent | distance:'m':0}}
+    } @else { — }
   </wm-detail-row>
   <wm-detail-row icon="icon-outline-minus" label="ele_min">
-    <ng-container *ngIf="details.ele_min != null; else unavailable">{{details.ele_min | distance:'m':0}}</ng-container>
+    @if (details.ele_min != null) {
+    {{details.ele_min | distance:'m':0}}
+    } @else { — }
   </wm-detail-row>
   <wm-detail-row icon="icon-outline-plus" label="ele_max">
-    <ng-container *ngIf="details.ele_max != null; else unavailable">{{details.ele_max | distance:'m':0}}</ng-container>
+    @if (details.ele_max != null) {
+    {{details.ele_max | distance:'m':0}}
+    } @else { — }
   </wm-detail-row>
   <wm-detail-row icon="icon-outline-running" label="Velocità media">
-    <ng-container *ngIf="details.avg_speed != null; else unavailable">{{details.avg_speed | number:'1.1-1'}} km/h</ng-container>
+    @if (details.avg_speed != null) {
+    {{details.avg_speed | number:'1.1-1'}} km/h } @else { — }
   </wm-detail-row>
   <wm-detail-row icon="icon-outline-running" label="Velocità massima">
-    <ng-container *ngIf="details.max_speed != null; else unavailable">{{details.max_speed | number:'1.1-1'}} km/h</ng-container>
+    @if (details.max_speed != null) {
+    {{details.max_speed | number:'1.1-1'}} km/h } @else { — }
   </wm-detail-row>
 </ion-list>
-<ng-template #unavailable>—</ng-template>
+}

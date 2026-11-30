@@ -1,11 +1,11 @@
 import {CommonModule} from '@angular/common';
-import {HTTP_INTERCEPTORS, HttpClient} from '@angular/common/http';
+import {HTTP_INTERCEPTORS} from '@angular/common/http';
 import {CUSTOM_ELEMENTS_SCHEMA, inject, NgModule, provideAppInitializer} from '@angular/core';
-import {IonicModule} from '@ionic/angular';
+import {IonicModule} from '@ionic/angular/lazy';
 import {EffectsModule} from '@ngrx/effects';
 import {Store, StoreModule} from '@ngrx/store';
-import {TranslateLoader, TranslateModule} from '@ngx-translate/core';
-import {TranslateHttpLoader} from '@ngx-translate/http-loader';
+import {TranslateDirective, TranslatePipe, provideTranslateService} from '@ngx-translate/core';
+import {provideTranslateHttpLoader} from '@ngx-translate/http-loader';
 import {BoxModule} from './box/box.module';
 import {WmEmailComponent} from './email/email.component';
 import {WmFiltersModule} from './filters/filters.module';
@@ -228,17 +228,17 @@ const modules = [
         NetworkEffects,
         IconsEffects,
       ]),
-      TranslateModule.forRoot({
-        loader: {
-          provide: TranslateLoader,
-          useFactory: httpTranslateLoader,
-          deps: [HttpClient],
-        },
-      }),
+      TranslatePipe,
+      TranslateDirective,
     ],
     ...modules,
   ],
   providers: [
+    // ngx-translate 18 non ha più TranslateModule: servizio e loader HTTP si registrano come
+    // provider, pipe e direttiva sono standalone ed esportate dal modulo (oc:9073).
+    provideTranslateService({
+      loader: provideTranslateHttpLoader({prefix: './assets/i18n/', suffix: '.json'}),
+    }),
     {provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true},
     provideAppInitializer(async () => {
       const envSvc = inject(EnvironmentService);
@@ -375,7 +375,7 @@ const modules = [
       }
     }),
   ],
-  exports: [...declarations, ...modules, TranslateModule],
+  exports: [...declarations, ...modules, TranslatePipe, TranslateDirective],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class WmCoreModule {
@@ -400,9 +400,6 @@ export class WmCoreModule {
   }
 }
 
-export function httpTranslateLoader(http: HttpClient): any {
-  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
-}
 
 export function initializeUrlHandler(urlHandlerService: UrlHandlerService) {
   return () => urlHandlerService.initialize();

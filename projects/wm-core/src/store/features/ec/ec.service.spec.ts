@@ -40,6 +40,12 @@ describe('EcService - getEcTrack (offline cache behaviour)', () => {
     const langServiceMock: any = {
       defaultLang: 'it',
       currentLang: 'it',
+      getCurrentLang() {
+        return this.currentLang;
+      },
+      getFallbackLang() {
+        return this.defaultLang;
+      },
       getLangs: () => ['it', 'en'],
     };
 

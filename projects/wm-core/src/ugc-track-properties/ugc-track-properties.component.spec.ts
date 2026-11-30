@@ -1,4 +1,4 @@
-import {AlertController} from '@ionic/angular';
+import {AlertController} from '@ionic/angular/lazy';
 import {Store} from '@ngrx/store';
 import {LineString} from 'geojson';
 import {of} from 'rxjs';

@@ -189,7 +189,7 @@ export class WmSearchBarComponent extends SearchBarBaseComponent {
    * @returns La lingua attiva.
    */
   private _resolveLang(): Language {
-    return (this._langSvc.currentLang ?? this._langSvc.defaultLang ?? 'it') as Language;
+    return (this._langSvc.getCurrentLang() ?? this._langSvc.getFallbackLang() ?? 'it') as Language;
   }
 
   private _deriveOptions(layers: ILAYER[]): RouteFilterOptionsByKey {

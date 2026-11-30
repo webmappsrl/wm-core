@@ -1,5 +1,5 @@
+@if (distanceMeters != null) {
 <span
-  *ngIf="distanceMeters != null"
   class="webmapp-track-live-distance-badge"
   [class.webmapp-track-live-distance-badge-stale]="stale"
 >
@@ -7,5 +7,8 @@
     <circle cx="12" cy="12" r="8" />
     <circle cx="12" cy="12" r="3" fill="white" />
   </svg>
-  {{ distanceMeters | distance: 'auto':1 }}<ng-container *ngIf="showSuffix"> {{ 'da te' | wmtrans }}</ng-container>
+  {{ distanceMeters | distance: 'auto':1 }}@if (showSuffix) {
+  {{ 'da te' | wmtrans }}
+  }
 </span>
+}

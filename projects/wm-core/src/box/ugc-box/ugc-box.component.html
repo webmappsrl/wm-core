@@ -5,23 +5,18 @@
     [src]="myPathsImage$ | async"
     size="225x100"
   ></wm-img>
-  <ion-button *ngIf="showUgcUploaderButton$|async" color="light" (click)="openUgcUploader()">
+  @if (showUgcUploaderButton$|async) {
+  <ion-button color="light" (click)="openUgcUploader()">
     <ion-icon slot="icon-only" name="cloud-upload-outline"></ion-icon>
   </ion-button>
-  <div
-    class="wm-box-title"
-    [style.bottom]="(showPrivacyAgreeButton$|async) ? '15px' : '0px'"
-  >
+  }
+  <div class="wm-box-title" [style.bottom]="(showPrivacyAgreeButton$|async) ? '15px' : '0px'">
     {{"I miei percorsi" | wmtrans}}
   </div>
-  <wm-privacy-agree-button
-    *ngIf="showPrivacyAgreeButton$|async"
-    expand="block"
-    color="danger"
-    fill="solid"
-    size="small"
-  >
+  @if (showPrivacyAgreeButton$|async) {
+  <wm-privacy-agree-button expand="block" color="danger" fill="solid" size="small">
     {{'Dati non sincronizzati'|wmtrans}}
   </wm-privacy-agree-button>
+  }
   <ng-content></ng-content>
 </div>

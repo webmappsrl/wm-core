@@ -1,5 +1,5 @@
 import {Inject, Injectable} from '@angular/core';
-import {AlertController, ModalController, ToastController} from '@ionic/angular';
+import {AlertController, ModalController, ToastController} from '@ionic/angular/lazy';
 import {App} from '@capacitor/app';
 import {PluginListenerHandle} from '@capacitor/core';
 import {AppUpdate} from '@capawesome/capacitor-app-update';

@@ -14,8 +14,8 @@ describe('ConfigDetailComponent — apertura multipla (oc:8458)', () => {
   function createComponent(): ConfigDetailComponent {
     const langSvcSpy = jasmine.createSpyObj<LangService>('LangService', ['instant']);
     (langSvcSpy as any).onLangChange = of();
-    (langSvcSpy as any).currentLang = 'it';
-    (langSvcSpy as any).defaultLang = 'it';
+    (langSvcSpy as any).getCurrentLang = () => 'it';
+    (langSvcSpy as any).getFallbackLang = () => 'it';
     const cdrSpy = jasmine.createSpyObj<ChangeDetectorRef>('ChangeDetectorRef', ['markForCheck']);
     const sanitizerSpy = jasmine.createSpyObj<DomSanitizer>('DomSanitizer', [
       'bypassSecurityTrustHtml',

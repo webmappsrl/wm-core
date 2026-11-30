@@ -9,18 +9,18 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import {BaseBoxComponent} from '../box';
-import { IBASEBOX } from '../../types/config';
+import {IBASEBOX} from '../../types/config';
 
 @Component({
   standalone: false,
   selector: 'wm-slider-box',
   templateUrl: './slider-box.component.html',
   styleUrls: ['./slider-box.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 export class SliderBoxComponent extends BaseBoxComponent<IBASEBOX> implements OnInit {
   @Input() width = 235;
-
 
   sliderOptions$: Observable<any>;
 

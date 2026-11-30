@@ -4,15 +4,17 @@ import {Component, ChangeDetectionStrategy, Input} from '@angular/core';
   standalone: false,
   selector: 'wm-email',
   template: `
-            <ion-item
-              *ngIf="email != null"
-              href="mailto:{{email}}"
-            >
-              <i class="icon-outline-mail" slot="start"></i>
-              <ion-label>{{email}}</ion-label>
-            </ion-item>
-`,
-styles: [`
+            @if (email != null) {
+              <ion-item
+                href="mailto:{{email}}"
+                >
+                <i class="icon-outline-mail" slot="start"></i>
+                <ion-label>{{email}}</ion-label>
+              </ion-item>
+            }
+            `,
+  styles: [
+    `
   ion-item {
     padding: 0;
     i{
@@ -23,7 +25,8 @@ styles: [`
       color: var(--wm-feature-details-description-color, var(--wm-color-dark));
     }
   }
-`],
+`,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WmEmailComponent {

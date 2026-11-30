@@ -1,14 +1,17 @@
-<ng-container *ngIf="(isLogged$|async)">
-  <div class="wm-profile-user-container" *ngIf="user$|async as currentUser" (click)="openEditProfile(currentUser)">
-    <ion-avatar class="wm-profile-user-avatar">
-      <img *ngIf="currentUser?.avatar_url" [src]="currentUser.avatar_url" />
-      <div class="wm-profile-user-avatar-initials" *ngIf="!currentUser?.avatar_url">
-        {{ currentUser?.name | userInitials }}
-      </div>
-    </ion-avatar>
-    <div class="wm-profile-user-header-container">
-      <h4 class="wm-profile-user-name">{{currentUser?.name}}</h4>
-      <div class="wm-profile-user-email">{{currentUser?.email}}</div>
+@if ((isLogged$|async)) { @if (user$|async; as currentUser) {
+<div class="wm-profile-user-container" (click)="openEditProfile(currentUser)">
+  <ion-avatar class="wm-profile-user-avatar">
+    @if (currentUser?.avatar_url) {
+    <img [src]="currentUser.avatar_url" />
+    } @if (!currentUser?.avatar_url) {
+    <div class="wm-profile-user-avatar-initials">
+      {{ $safeNavigationMigration(currentUser?.name) | userInitials }}
     </div>
+    }
+  </ion-avatar>
+  <div class="wm-profile-user-header-container">
+    <h4 class="wm-profile-user-name">{{currentUser?.name}}</h4>
+    <div class="wm-profile-user-email">{{currentUser?.email}}</div>
   </div>
-</ng-container>
+</div>
+} }

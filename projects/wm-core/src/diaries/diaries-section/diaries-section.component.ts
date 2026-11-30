@@ -6,7 +6,7 @@ import {
   SimpleChanges,
   ViewEncapsulation,
 } from '@angular/core';
-import {IonNav, ToastController} from '@ionic/angular';
+import {IonNav, ToastController} from '@ionic/angular/lazy';
 import {Store} from '@ngrx/store';
 import {BehaviorSubject, Observable, combineLatest, of} from 'rxjs';
 import {map, switchMap} from 'rxjs/operators';
@@ -181,7 +181,7 @@ export class WmDiariesSectionComponent implements OnChanges {
    */
   meta(diary: Diary): string {
     if (this.ecTrackId == null) return this.label(diary);
-    const date = passportLongDate(diary.createdAt, this._langSvc.currentLang);
+    const date = passportLongDate(diary.createdAt, this._langSvc.getCurrentLang());
     const photos = diary.photos.length;
     return photos > 0 ? `${date} · ${photos} ${this._langSvc.instant('foto')}` : date;
   }

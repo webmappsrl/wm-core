@@ -17,7 +17,7 @@ describe('WmDateRangePickerComponent (oc:8169, ciclo 4)', () => {
       imports: [CommonModule],
       declarations: [WmDateRangePickerComponent, FakeTransPipe],
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
-      providers: [{provide: LangService, useValue: {...fakeLangService(), currentLang: 'it'}}],
+      providers: [{provide: LangService, useValue: {...fakeLangService(), getCurrentLang: () => 'it'}}],
     }).compileComponents();
     fixture = TestBed.createComponent(WmDateRangePickerComponent);
     cmp = fixture.componentInstance;

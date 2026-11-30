@@ -1,7 +1,7 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {CUSTOM_ELEMENTS_SCHEMA} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import {AlertController} from '@ionic/angular';
+import {AlertController} from '@ionic/angular/lazy';
 import {LangService} from '@wm-core/localization/lang.service';
 import {FakeTransPipe, fakeLangService} from '@wm-core/passport/testing/fake-trans';
 import {WmDiaryEditorComponent} from './diary-editor.component';

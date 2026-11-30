@@ -1,5 +1,12 @@
-import {Component, ViewEncapsulation, Input, ViewChild, ElementRef} from '@angular/core';
-import {} from '@ionic/angular';
+import {
+  Component,
+  ViewEncapsulation,
+  Input,
+  ViewChild,
+  ElementRef,
+  ChangeDetectionStrategy,
+} from '@angular/core';
+import {} from '@ionic/angular/lazy';
 import {WmSwiperComponent} from '@wm-core/swiper/swiper.component';
 import {Media, WmFeature} from '@wm-types/feature';
 import {Point} from 'geojson';
@@ -16,6 +23,7 @@ import {
   selector: 'wm-ugc-medias',
   templateUrl: './wm-ugc-medias.component.html',
   styleUrls: ['./wm-ugc-medias.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 export class WmUgcMediasComponent {

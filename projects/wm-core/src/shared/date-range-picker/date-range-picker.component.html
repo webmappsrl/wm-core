@@ -7,11 +7,15 @@
     [attr.aria-label]="label ? label + ': ' + (value ? formatted : placeholder) : null"
     (click)="open()"
   >
-    <span class="wm-date-range-value" [class.is-empty]="!value">{{ value ? formatted : placeholder }}</span>
+    <span
+      class="wm-date-range-value"
+      [class.is-empty]="!value"
+      >{{ value ? formatted : placeholder }}</span
+    >
     <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
   </button>
+  @if (clearable && value) {
   <button
-    *ngIf="clearable && value"
     type="button"
     class="wm-date-range-clear"
     [attr.aria-label]="'Svuota le date' | wmtrans"
@@ -19,6 +23,7 @@
   >
     <ion-icon name="close-circle" aria-hidden="true"></ion-icon>
   </button>
+  }
 
   <ion-modal
     class="wm-date-range-sheet"
@@ -46,12 +51,25 @@
         (ionChange)="onCalendarChange($event.detail.value)"
       ></ion-datetime>
       <p class="wm-date-range-summary" aria-live="polite">
-        <ng-container *ngIf="summary as s; else hint">{{ s.key | wmtrans: s.params }}</ng-container>
-        <ng-template #hint>{{ 'Tocca il primo e l\'ultimo giorno' | wmtrans }}</ng-template>
+        @if (summary; as s) {
+        {{ s.key | wmtrans: s.params }}
+        } @else {
+        {{ 'Tocca il primo e l\'ultimo giorno' | wmtrans }}
+        }
       </p>
       <div class="wm-date-range-sheet-footer">
-        <ion-button fill="outline" color="medium" (click)="cancel()">{{ 'Annulla' | wmtrans }}</ion-button>
-        <ion-button color="primary" [disabled]="!pending" (click)="confirm()">{{ 'Conferma' | wmtrans }}</ion-button>
+        <ion-button
+          fill="outline"
+          color="medium"
+          (click)="cancel()"
+          >{{ 'Annulla' | wmtrans }}</ion-button
+        >
+        <ion-button
+          color="primary"
+          [disabled]="!pending"
+          (click)="confirm()"
+          >{{ 'Conferma' | wmtrans }}</ion-button
+        >
       </div>
     </ng-template>
   </ion-modal>

@@ -419,7 +419,7 @@ export class WmPassportSharePreviewComponent implements OnInit, OnDestroy {
   private _fileName(): string {
     return this.kind === 'route'
       ? routeShareFileName(this.layerTitle, this.layerId)
-      : stageShareFileName(this.layerTitle, this.stage, this._langSvc.currentLang);
+      : stageShareFileName(this.layerTitle, this.stage, this._langSvc.getCurrentLang());
   }
 
   /** Chiave del messaggio generico di errore, per la tappa o per il cammino. */

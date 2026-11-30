@@ -81,10 +81,10 @@ export class LangService extends TranslateService {
         // Se la lingua del dispositivo è disponibile, usala come default
         if (deviceLang && l && l.available && l.available.includes(deviceLang)) {
           // DEBUG: console.log('use device lang', deviceLang);
-          this.setDefaultLang(deviceLang);
+          this.setFallbackLang(deviceLang);
         } else if (l && l.default) {
           // Altrimenti usa la lingua di default dalla configurazione
-          this.setDefaultLang(l.default);
+          this.setFallbackLang(l.default);
         }
 
         this.useSavedLang();
@@ -111,11 +111,11 @@ export class LangService extends TranslateService {
   ): string | any {
     if (key == null) return '';
     if (typeof key === 'object' && key.length === 0) return '';
-    if (key[this.currentLang] != null) {
-      return key[this.currentLang];
+    if (key[this.getCurrentLang()] != null) {
+      return key[this.getCurrentLang()];
     }
-    if (key[this.defaultLang]) {
-      return key[this.defaultLang];
+    if (key[this.getFallbackLang()]) {
+      return key[this.getFallbackLang()];
     }
     if (typeof key === 'string') {
       // i parametri servono a `wmtrans: {…}` per le chiavi con segnaposto (oc:8166)

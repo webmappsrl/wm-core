@@ -126,7 +126,7 @@ import {
   ugcPoiFeatures,
   ugcTracksFeatures,
 } from '@wm-core/store/features/ugc/ugc.selector';
-import {AlertController, ModalController} from '@ionic/angular';
+import {AlertController, ModalController} from '@ionic/angular/lazy';
 import {WmMapLayerDirective, WmMapTrackRelatedPoisDirective} from '@map-core/directives';
 import {isLogged} from '@wm-core/store/auth/auth.selectors';
 import {WmMapComponent} from '@map-core/components';
@@ -369,7 +369,7 @@ export class WmGeoboxMapComponent implements AfterViewInit, OnDestroy {
     // use() programmatico. Sta qui e non in map-core perché è wm-core a conoscere la lingua.
     const languageChanged$ = this._langService.onLangChange.pipe(
       map(event => event.lang),
-      startWith(this._langService.currentLang),
+      startWith(this._langService.getCurrentLang()),
       distinctUntilChanged(),
       skip(1),
     );

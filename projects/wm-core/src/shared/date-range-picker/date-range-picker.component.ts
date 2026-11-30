@@ -67,7 +67,7 @@ export class WmDateRangePickerComponent {
 
   /** @returns la lingua del calendario: quella dell'app */
   get locale(): string {
-    return intlLocale(this._langSvc.currentLang);
+    return intlLocale(this._langSvc.getCurrentLang());
   }
 
   /** @returns il testo del campo chiuso */

@@ -5,6 +5,7 @@ import {
   Output,
   ViewChild,
   ViewEncapsulation,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import {BaseBoxComponent} from '../box';
 import {IBASEBOX, IHOMEITEMFEATURE} from '../../types/config';
@@ -14,6 +15,7 @@ import {IBASEBOX, IHOMEITEMFEATURE} from '../../types/config';
   selector: 'wm-features-box',
   templateUrl: './features-box.component.html',
   styleUrls: ['./features-box.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 export class FeaturesBoxComponent extends BaseBoxComponent<IBASEBOX> {

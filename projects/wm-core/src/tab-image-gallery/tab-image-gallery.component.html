@@ -1,4 +1,6 @@
-<div *ngIf="imageGallery?.length > 0">
+@if (imageGallery?.length > 0) {
+<div>
   <ion-label class="webmapp-pageroute-tabdescription-title">{{'Galleria' | wmtrans}} </ion-label>
   <wm-image-gallery [imageGallery]="imageGallery"></wm-image-gallery>
 </div>
+}

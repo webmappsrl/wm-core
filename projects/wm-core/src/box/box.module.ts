@@ -1,6 +1,6 @@
 import {CommonModule} from '@angular/common';
 import {CUSTOM_ELEMENTS_SCHEMA, NgModule} from '@angular/core';
-import {IonicModule} from '@ionic/angular';
+import {IonicModule} from '@ionic/angular/lazy';
 import {WmPipeModule} from '../pipes/pipe.module';
 import {WmSharedModule} from '../shared/shared.module';
 import {BaseBoxComponent} from './base-box/base-box.component';

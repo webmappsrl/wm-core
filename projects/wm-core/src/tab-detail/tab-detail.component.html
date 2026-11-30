@@ -1,137 +1,97 @@
-<ng-container *ngIf="confOptions$ | async as confOptions">
-  <span class="webmapp-title">{{'Dettagli tecnici'|wmtrans}}</span>
-
-  <ion-list *ngIf="properties">
-    <ng-container *ngIf="trackLiveDistanceVm$ | async as liveDistanceVm">
-      <ion-item
-        [class.webmapp-pageroute-tabdetail-item-live]="showLiveDistance && liveDistanceVm.distanceCovered != null"
-        *ngIf="properties?.from || (showLiveDistance && liveDistanceVm.distanceCovered != null)"
-      >
-        <i class="icon-outline-pin webmapp-pageroute-tabdetail-icon"> </i>
-        <ion-label start class="webmapp-pageroute-tabdetail-label">{{ "from" | wmtrans }}</ion-label>
-        <div slot="end" class="webmapp-pageroute-tabdetail-end-stack">
-          <ion-note *ngIf="properties?.from as from" class="webmapp-pageroute-tabdetail-value">{{
-            from
-          }}</ion-note>
-          <wm-track-live-distance-badge
-            [distanceMeters]="showLiveDistance ? liveDistanceVm.distanceCovered : null"
-            [stale]="liveDistanceVm.stale"
-          ></wm-track-live-distance-badge>
-        </div>
-      </ion-item>
-      <ion-item
-        [class.webmapp-pageroute-tabdetail-item-live]="showLiveDistance && liveDistanceVm.remainingDistance != null"
-        *ngIf="properties?.to || (showLiveDistance && liveDistanceVm.remainingDistance != null)"
-      >
-        <i class="icon-outline-flag webmapp-pageroute-tabdetail-icon"> </i>
-        <ion-label start class="webmapp-pageroute-tabdetail-label">{{ "to" | wmtrans }} </ion-label>
-        <div slot="end" class="webmapp-pageroute-tabdetail-end-stack">
-          <ion-note *ngIf="properties?.to as to" class="webmapp-pageroute-tabdetail-value">{{
-            to
-          }}</ion-note>
-          <wm-track-live-distance-badge
-            [distanceMeters]="showLiveDistance ? liveDistanceVm.remainingDistance : null"
-            [stale]="liveDistanceVm.stale"
-          ></wm-track-live-distance-badge>
-        </div>
-      </ion-item>
-    </ng-container>
-    <wm-detail-row
-      *ngIf="properties.difficulty as difficulty; else cai_scale_template"
-      icon="icon-outline-difficulty"
-      label="difficulty"
-      >{{ difficulty | wmtrans }}</wm-detail-row
-    >
-    <ng-template #cai_scale_template>
-      <wm-detail-row
-        *ngIf="properties.cai_scale as cai_scale"
-        icon="icon-outline-difficulty"
-        label="cai_scale"
-        >{{ cai_scale }}</wm-detail-row
-      >
-    </ng-template>
-    <ng-container *ngIf="confOptions.showDistance">
-      <wm-detail-row
-        *ngIf="properties?.distance as distance"
-        icon="icon-outline-distance"
-        label="distance"
-        >{{ distance }}km</wm-detail-row
-      >
-    </ng-container>
-
-    <ng-container *ngIf="confOptions.showDurationForward">
-      <wm-detail-row
-        *ngIf="properties?.duration_forward as duration_forward"
-        icon="icon-outline-duration"
-        [label]="properties?.roundtrip ? 'duration' : 'duration_forward'"
-        >{{ duration_forward | duration }}</wm-detail-row
-      >
-    </ng-container>
-
-    <ng-container *ngIf="confOptions.showDurationBackward">
-      <wm-detail-row
-        *ngIf="!properties?.roundtrip && properties?.duration_backward as duration_backward"
-        icon="icon-outline-duration"
-        label="duration_backward"
-        >{{ duration_backward | duration }}</wm-detail-row
-      >
-    </ng-container>
-
-    <ng-container *ngIf="confOptions.showAscent">
-      <wm-detail-row
-        *ngIf="properties?.ascent as ascent"
-        icon="icon-outline-dislivello-positivo"
-        [label]="properties?.roundtrip ? 'slope' : 'ascent'"
-        >{{ ascent }}m</wm-detail-row
-      >
-    </ng-container>
-
-    <ng-container *ngIf="confOptions.showDescent">
-      <wm-detail-row
-        *ngIf="!properties?.roundtrip && properties?.descent as descent"
-        icon="icon-outline-dislivello-negativo"
-        label="descent"
-        >{{ descent }}m</wm-detail-row
-      >
-    </ng-container>
-
-    <ng-container *ngIf="confOptions.showEleFrom">
-      <wm-detail-row *ngIf="properties?.ele_from as ele_from" icon="icon-outline-plus" label="ele_from"
-        >{{ ele_from }}m</wm-detail-row
-      >
-    </ng-container>
-
-    <ng-container *ngIf="confOptions.showEleTo">
-      <wm-detail-row
-        *ngIf="!properties?.roundtrip && properties?.ele_to as ele_to"
-        icon="icon-outline-minus"
-        label="ele_to"
-        >{{ ele_to }}m</wm-detail-row
-      >
-    </ng-container>
-
-    <ng-container *ngIf="confOptions.showEleMin">
-      <wm-detail-row *ngIf="properties?.ele_min as ele_min" icon="icon-outline-minus" label="ele_min"
-        >{{ ele_min }}m</wm-detail-row
-      >
-    </ng-container>
-
-    <ng-container *ngIf="confOptions.showEleMax">
-      <wm-detail-row *ngIf="properties?.ele_max as ele_max" icon="icon-outline-plus" label="ele_max"
-        >{{ ele_max }}m</wm-detail-row
-      >
-    </ng-container>
-
-    <ion-item *ngIf="properties?.address as address">
-      <i class="icon-outline-pin webmapp-pagepoi-info-icon" slot="end"></i>
-      <ion-label start class="webmapp-pageroute-tabdetail-label">
-        {{ "Indirizzo" | wmtrans }}
-      </ion-label>
-      <ion-note slot="end" class="webmapp-pageroute-tabdetail-value"> {{ address }} </ion-note>
-    </ion-item>
-
-    <wm-detail-row *ngIf="properties?.ele as ele" icon="icon-outline-plus" label="Quota"
-      >{{ ele }}m</wm-detail-row
-    >
-  </ion-list>
-</ng-container>
+@if (confOptions$ | async; as confOptions) {
+<span class="webmapp-title">{{'Dettagli tecnici'|wmtrans}}</span>
+@if (properties) {
+<ion-list>
+  @if (trackLiveDistanceVm$ | async; as liveDistanceVm) { @if (properties?.from || (showLiveDistance
+  && liveDistanceVm.distanceCovered != null)) {
+  <ion-item
+    [class.webmapp-pageroute-tabdetail-item-live]="showLiveDistance && liveDistanceVm.distanceCovered != null"
+  >
+    <i class="icon-outline-pin webmapp-pageroute-tabdetail-icon"> </i>
+    <ion-label start class="webmapp-pageroute-tabdetail-label">{{ "from" | wmtrans }}</ion-label>
+    <div slot="end" class="webmapp-pageroute-tabdetail-end-stack">
+      @if (properties?.from; as from) {
+      <ion-note class="webmapp-pageroute-tabdetail-value">{{
+                  from
+      }}</ion-note>
+      }
+      <wm-track-live-distance-badge
+        [distanceMeters]="showLiveDistance ? liveDistanceVm.distanceCovered : null"
+        [stale]="liveDistanceVm.stale"
+      ></wm-track-live-distance-badge>
+    </div>
+  </ion-item>
+  } @if (properties?.to || (showLiveDistance && liveDistanceVm.remainingDistance != null)) {
+  <ion-item
+    [class.webmapp-pageroute-tabdetail-item-live]="showLiveDistance && liveDistanceVm.remainingDistance != null"
+  >
+    <i class="icon-outline-flag webmapp-pageroute-tabdetail-icon"> </i>
+    <ion-label start class="webmapp-pageroute-tabdetail-label">{{ "to" | wmtrans }} </ion-label>
+    <div slot="end" class="webmapp-pageroute-tabdetail-end-stack">
+      @if (properties?.to; as to) {
+      <ion-note class="webmapp-pageroute-tabdetail-value">{{
+                  to
+      }}</ion-note>
+      }
+      <wm-track-live-distance-badge
+        [distanceMeters]="showLiveDistance ? liveDistanceVm.remainingDistance : null"
+        [stale]="liveDistanceVm.stale"
+      ></wm-track-live-distance-badge>
+    </div>
+  </ion-item>
+  } } @if (properties.difficulty; as difficulty) {
+  <wm-detail-row
+    icon="icon-outline-difficulty"
+    label="difficulty"
+    >{{ difficulty | wmtrans }}</wm-detail-row
+  >
+  } @else { @if (properties.cai_scale; as cai_scale) {
+  <wm-detail-row icon="icon-outline-difficulty" label="cai_scale">{{ cai_scale }}</wm-detail-row>
+  } } @if (confOptions.showDistance) { @if (properties?.distance; as distance) {
+  <wm-detail-row icon="icon-outline-distance" label="distance">{{ distance }}km</wm-detail-row>
+  } } @if (confOptions.showDurationForward) { @if (properties?.duration_forward; as
+  duration_forward) {
+  <wm-detail-row
+    icon="icon-outline-duration"
+    [label]="properties?.roundtrip ? 'duration' : 'duration_forward'"
+    >{{ duration_forward | duration }}</wm-detail-row
+  >
+  } } @if (confOptions.showDurationBackward) { @if (!properties?.roundtrip &&
+  properties?.duration_backward; as duration_backward) {
+  <wm-detail-row
+    icon="icon-outline-duration"
+    label="duration_backward"
+    >{{ duration_backward | duration }}</wm-detail-row
+  >
+  } } @if (confOptions.showAscent) { @if (properties?.ascent; as ascent) {
+  <wm-detail-row
+    icon="icon-outline-dislivello-positivo"
+    [label]="properties?.roundtrip ? 'slope' : 'ascent'"
+    >{{ ascent }}m</wm-detail-row
+  >
+  } } @if (confOptions.showDescent) { @if (!properties?.roundtrip && properties?.descent; as
+  descent) {
+  <wm-detail-row icon="icon-outline-dislivello-negativo" label="descent"
+    >{{ descent }}m</wm-detail-row
+  >
+  } } @if (confOptions.showEleFrom) { @if (properties?.ele_from; as ele_from) {
+  <wm-detail-row icon="icon-outline-plus" label="ele_from">{{ ele_from }}m</wm-detail-row>
+  } } @if (confOptions.showEleTo) { @if (!properties?.roundtrip && properties?.ele_to; as ele_to) {
+  <wm-detail-row icon="icon-outline-minus" label="ele_to">{{ ele_to }}m</wm-detail-row>
+  } } @if (confOptions.showEleMin) { @if (properties?.ele_min; as ele_min) {
+  <wm-detail-row icon="icon-outline-minus" label="ele_min">{{ ele_min }}m</wm-detail-row>
+  } } @if (confOptions.showEleMax) { @if (properties?.ele_max; as ele_max) {
+  <wm-detail-row icon="icon-outline-plus" label="ele_max">{{ ele_max }}m</wm-detail-row>
+  } } @if (properties?.address; as address) {
+  <ion-item>
+    <i class="icon-outline-pin webmapp-pagepoi-info-icon" slot="end"></i>
+    <ion-label start class="webmapp-pageroute-tabdetail-label">
+      {{ "Indirizzo" | wmtrans }}
+    </ion-label>
+    <ion-note slot="end" class="webmapp-pageroute-tabdetail-value"> {{ address }} </ion-note>
+  </ion-item>
+  } @if (properties?.ele; as ele) {
+  <wm-detail-row icon="icon-outline-plus" label="Quota">{{ ele }}m</wm-detail-row>
+  }
+</ion-list>
+} }

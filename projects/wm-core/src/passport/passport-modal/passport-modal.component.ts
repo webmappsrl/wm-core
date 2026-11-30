@@ -7,7 +7,7 @@ import {
   ViewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import {AlertController, IonNav, ModalController, Platform} from '@ionic/angular';
+import {AlertController, IonNav, ModalController, Platform} from '@ionic/angular/lazy';
 import {Subscription} from 'rxjs';
 import {WmPassportDetailComponent} from '../passport-detail/passport-detail.component';
 import {PassportLeaveGuard} from '../passport-leave-guard';

@@ -5,13 +5,15 @@ import {DomSanitizer} from '@angular/platform-browser';
   standalone: false,
   selector: 'wm-poi-types-badges',
   template: `
-    <ng-container *ngIf="poiTypes as poiTypes">
-      <div *ngFor="let poiType of poiTypes">
-        <wm-icon [iconData]="poiType"></wm-icon>
-        <span>{{poiType.name | wmtrans}}</span>
-      </div>
-    </ng-container>
-  `,
+    @if (poiTypes; as poiTypes) {
+      @for (poiType of poiTypes; track poiType) {
+        <div>
+          <wm-icon [iconData]="poiType"></wm-icon>
+          <span>{{poiType.name | wmtrans}}</span>
+        </div>
+      }
+    }
+    `,
   styles: [
     `
       wm-poi-types-badges {

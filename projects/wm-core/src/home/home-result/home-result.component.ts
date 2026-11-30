@@ -56,7 +56,7 @@ import {Hit} from '@wm-types/elastic';
 import {downloadedPropertiesToHit} from './downloads-hit';
 import {getEcTracks, removeEcTrack} from '@wm-core/utils/localForage';
 import {LangService} from '@wm-core/localization/lang.service';
-import {AlertController} from '@ionic/angular';
+import {AlertController} from '@ionic/angular/lazy';
 import {UrlHandlerService} from '@wm-core/services/url-handler.service';
 import {GeolocationService} from '@wm-core/services/geolocation.service';
 import {setHomeResultTabSelected} from '@wm-core/store/user-activity/user-activity.action';

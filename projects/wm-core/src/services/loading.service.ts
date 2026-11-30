@@ -1,5 +1,5 @@
 import {EventEmitter, Injectable} from '@angular/core';
-import {LoadingController, LoadingOptions} from '@ionic/angular';
+import {LoadingController, LoadingOptions} from '@ionic/angular/lazy';
 import {BehaviorSubject, from, Observable, of} from 'rxjs';
 import {debounceTime, filter, mergeMap, switchMap, take, tap} from 'rxjs/operators';
 

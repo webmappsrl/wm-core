@@ -6,16 +6,17 @@ import {buildMapsHref} from './maps-href';
   standalone: false,
   selector: 'wm-address',
   template: `
-    <ion-item
-      *ngIf="address != null && address !== ''"
-      [href]="mapsHref"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <i class="icon-fill-pin" slot="start"></i>
-      <ion-label>{{address}}</ion-label>
-    </ion-item>
-  `,
+    @if (address != null && address !== '') {
+      <ion-item
+        [href]="mapsHref"
+        target="_blank"
+        rel="noopener noreferrer"
+        >
+        <i class="icon-fill-pin" slot="start"></i>
+        <ion-label>{{address}}</ion-label>
+      </ion-item>
+    }
+    `,
   styles: [
     `
       ion-item {

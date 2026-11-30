@@ -1,5 +1,5 @@
 import {Injectable, InjectionToken, OnDestroy, inject} from '@angular/core';
-import {ToastController} from '@ionic/angular';
+import {ToastController} from '@ionic/angular/lazy';
 import {Store} from '@ngrx/store';
 import {Subscription, combineLatest} from 'rxjs';
 import {distinctUntilChanged, map} from 'rxjs/operators';

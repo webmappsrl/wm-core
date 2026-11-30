@@ -1,26 +1,26 @@
-<ng-container *ngIf="(authEnable$|async)">
-  <div
-    class="wm-profile-button"
-    [ngClass]="{'logged-in': (isLogged$ | async)}"
-    (click)="profileBtnClick()"
+@if ((authEnable$|async)) {
+<div
+  class="wm-profile-button"
+  [ngClass]="{'logged-in': (isLogged$ | async)}"
+  (click)="profileBtnClick()"
+>
+  <i class="icon-outline-user"></i>
+</div>
+@if ((isLogged$|async) && (toggle$|async)) {
+<div class="wm-profile-content">
+  <wm-profile-user class="ion-margin-end"></wm-profile-user>
+  <wm-privacy-agree-button>
+    {{'Modifica consenso dati'|wmtrans}}
+  </wm-privacy-agree-button>
+  <wm-profile-delete-button></wm-profile-delete-button>
+  <ion-button
+    class="ion-margin"
+    fill="solid"
+    shape="round"
+    expand="full"
+    color="danger"
+    (click)="logout()"
+    >{{'Logout'|wmtrans}}</ion-button
   >
-    <i class="icon-outline-user"></i>
-  </div>
-
-  <div class="wm-profile-content" *ngIf="(isLogged$|async) && (toggle$|async)">
-    <wm-profile-user class="ion-margin-end"></wm-profile-user>
-    <wm-privacy-agree-button>
-      {{'Modifica consenso dati'|wmtrans}}
-    </wm-privacy-agree-button>
-    <wm-profile-delete-button></wm-profile-delete-button>
-    <ion-button
-      class="ion-margin"
-      fill="solid"
-      shape="round"
-      expand="full"
-      color="danger"
-      (click)="logout()"
-      >{{'Logout'|wmtrans}}</ion-button
-    >
-  </div>
-</ng-container>
+</div>
+} }

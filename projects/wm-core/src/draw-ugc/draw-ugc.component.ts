@@ -13,7 +13,7 @@ import {Photo} from '@capacitor/camera';
 import {DeviceService} from '@wm-core/services/device.service';
 import {generateUUID, saveUgc} from '@wm-core/utils/localForage';
 import {EnvironmentService} from '@wm-core/services/environment.service';
-import {AlertController} from '@ionic/angular';
+import {AlertController} from '@ionic/angular/lazy';
 import {LangService} from '@wm-core/localization/lang.service';
 import {
   syncUgc,

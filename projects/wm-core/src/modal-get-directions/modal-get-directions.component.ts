@@ -1,6 +1,6 @@
 import {ChangeDetectionStrategy, Component, ViewEncapsulation} from "@angular/core";
 import {Store} from "@ngrx/store";
-import {ModalController} from "@ionic/angular";
+import {ModalController} from "@ionic/angular/lazy";
 
 @Component({
   standalone: false,

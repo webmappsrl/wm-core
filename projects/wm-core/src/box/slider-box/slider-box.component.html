@@ -1,26 +1,24 @@
 <div class="wm-slider-box-container">
   <h3 class="wm-slider-box-header">{{ data.title }}</h3>
-  <ng-container *ngIf="sliderOptions$|async as sliderOptions">
-    <wm-swiper [options]="sliderOptions" class="wm-slider-box">
-      <ng-container *ngIf="!data.items">
-        <swiper-slide>
-          <wm-base-box></wm-base-box>
-        </swiper-slide>
-        <swiper-slide>
-          <wm-base-box></wm-base-box>
-        </swiper-slide>
-        <swiper-slide>
-          <wm-base-box></wm-base-box>
-        </swiper-slide>
-      </ng-container>
-      <ng-container *ngIf="data && data.items.length">
-        <swiper-slide *ngFor="let item of data.items">
-          <wm-base-box [data]="item" (clickEVT)="open(item.track_id)"></wm-base-box>
-        </swiper-slide>
-      </ng-container>
-      <ion-label *ngIf="data && !data.items.length" class="wm-slider-box-nodata">
-        no data
-      </ion-label>
-    </wm-swiper>
-  </ng-container>
+  @if (sliderOptions$|async; as sliderOptions) {
+  <wm-swiper [options]="sliderOptions" class="wm-slider-box">
+    @if (!data.items) {
+    <swiper-slide>
+      <wm-base-box></wm-base-box>
+    </swiper-slide>
+    <swiper-slide>
+      <wm-base-box></wm-base-box>
+    </swiper-slide>
+    <swiper-slide>
+      <wm-base-box></wm-base-box>
+    </swiper-slide>
+    } @if (data && data.items.length) { @for (item of data.items; track item) {
+    <swiper-slide>
+      <wm-base-box [data]="item" (clickEVT)="open(item.track_id)"></wm-base-box>
+    </swiper-slide>
+    } } @if (data && !data.items.length) {
+    <ion-label class="wm-slider-box-nodata"> no data </ion-label>
+    }
+  </wm-swiper>
+  }
 </div>

@@ -13,26 +13,25 @@
         [attr.aria-label]="'Cambia foto' | wmtrans"
       >
         <ion-avatar class="wm-profile-edit-avatar-circle">
-          <img *ngIf="selectedPhoto?.webPath; else currentOrInitials" [src]="selectedPhoto.webPath" />
-          <ng-template #currentOrInitials>
-            <img *ngIf="currentAvatarUrl" [src]="currentAvatarUrl" />
-            <div class="wm-profile-edit-avatar-initials" *ngIf="!currentAvatarUrl">
-              {{ currentName | userInitials }}
-            </div>
-          </ng-template>
-          <div
-            class="wm-profile-edit-avatar-scrim"
-            *ngIf="(state$ | async) === EProfileEditState.UPLOADING_PHOTO"
-          >
+          @if (selectedPhoto?.webPath) {
+          <img [src]="selectedPhoto.webPath" />
+          } @else { @if (currentAvatarUrl) {
+          <img [src]="currentAvatarUrl" />
+          } @if (!currentAvatarUrl) {
+          <div class="wm-profile-edit-avatar-initials">
+            {{ currentName | userInitials }}
+          </div>
+          } } @if ((state$ | async) === EProfileEditState.UPLOADING_PHOTO) {
+          <div class="wm-profile-edit-avatar-scrim">
             <ion-spinner class="wm-profile-edit-avatar-spinner" color="light"></ion-spinner>
           </div>
+          }
         </ion-avatar>
-        <span
-          class="wm-profile-edit-avatar-badge"
-          *ngIf="(state$ | async) !== EProfileEditState.UPLOADING_PHOTO"
-        >
+        @if ((state$ | async) !== EProfileEditState.UPLOADING_PHOTO) {
+        <span class="wm-profile-edit-avatar-badge">
           <i class="icon-fill-camera"></i>
         </span>
+        }
       </button>
     </div>
 
@@ -49,18 +48,15 @@
         >
           <ion-input type="text" formControlName="name" class="wm-profile-edit-input"></ion-input>
         </ion-item>
-        <span
-          class="wm-profile-edit-field-error"
-          *ngIf="(submitted$ | async) && profileForm.controls.name.errors?.required"
-        >
+        @if ((submitted$ | async) && profileForm.controls.name.errors?.required) {
+        <span class="wm-profile-edit-field-error">
           {{ 'Il nome è obbligatorio' | wmtrans }}
         </span>
-        <span
-          class="wm-profile-edit-field-error"
-          *ngIf="(submitted$ | async) && profileForm.controls.name.errors?.maxlength"
-        >
+        } @if ((submitted$ | async) && profileForm.controls.name.errors?.maxlength) {
+        <span class="wm-profile-edit-field-error">
           {{ 'Il nome non può superare i 255 caratteri' | wmtrans }}
         </span>
+        }
       </div>
 
       <div class="wm-profile-edit-field-divider"></div>
@@ -75,14 +71,17 @@
               (submitted$ | async) && profileForm.controls.surname.invalid
           }"
         >
-          <ion-input type="text" formControlName="surname" class="wm-profile-edit-input"></ion-input>
+          <ion-input
+            type="text"
+            formControlName="surname"
+            class="wm-profile-edit-input"
+          ></ion-input>
         </ion-item>
-        <span
-          class="wm-profile-edit-field-error"
-          *ngIf="(submitted$ | async) && profileForm.controls.surname.errors?.maxlength"
-        >
+        @if ((submitted$ | async) && profileForm.controls.surname.errors?.maxlength) {
+        <span class="wm-profile-edit-field-error">
           {{ 'Il cognome non può superare i 255 caratteri' | wmtrans }}
         </span>
+        }
       </div>
     </ion-card>
 
@@ -91,10 +90,11 @@
       class="wm-profile-edit-save-button"
       [disabled]="(state$ | async) === EProfileEditState.SAVING"
     >
-      <ion-spinner *ngIf="(state$ | async) === EProfileEditState.SAVING"></ion-spinner>
-      <ng-container *ngIf="(state$ | async) !== EProfileEditState.SAVING">
-        {{ 'Salva' | wmtrans }}
-      </ng-container>
+      @if ((state$ | async) === EProfileEditState.SAVING) {
+      <ion-spinner></ion-spinner>
+      } @if ((state$ | async) !== EProfileEditState.SAVING) {
+      {{ 'Salva' | wmtrans }}
+      }
     </button>
   </form>
 </ion-content>

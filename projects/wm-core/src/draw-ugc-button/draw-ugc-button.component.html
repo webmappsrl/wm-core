@@ -1,34 +1,26 @@
-<div *ngIf="(showDraw$|async)">
-  <ion-button
-    color="light"
-    (click)="toggleTypeSelection()"
-    *ngIf="!(drawOpened$ | async) else drawingFeature"
-    e2e-draw-button
-  >
+@if ((showDraw$|async)) {
+<div>
+  @if (!(drawOpened$ | async)) {
+  <ion-button color="light" (click)="toggleTypeSelection()" e2e-draw-button>
     <ion-icon slot="start" name="pencil"></ion-icon>
     {{ 'Disegna' | wmtrans }}
   </ion-button>
-  <ng-template #drawingFeature>
-    <ion-button color="light" (click)="stopDrawing()" e2e-draw-button-exit>
-      {{ 'Esci' | wmtrans }}
-    </ion-button>
-  </ng-template>
-  <div *ngIf="showDrawTypeSelection$ | async">
-    <ion-button
-      color="light"
-      *ngIf="showDrawPoi$ | async"
-      (click)="toggleDrawPoiEnabled()"
-      e2e-draw-button-poi
-    >
+  } @else {
+  <ion-button color="light" (click)="stopDrawing()" e2e-draw-button-exit>
+    {{ 'Esci' | wmtrans }}
+  </ion-button>
+  } @if (showDrawTypeSelection$ | async) {
+  <div>
+    @if (showDrawPoi$ | async) {
+    <ion-button color="light" (click)="toggleDrawPoiEnabled()" e2e-draw-button-poi>
       <ion-icon name="pin-outline"></ion-icon>
     </ion-button>
-    <ion-button
-      color="light"
-      *ngIf="showDrawTrack$ | async"
-      (click)="toggleDrawTrackEnabled()"
-      e2e-draw-button-track
-    >
+    } @if (showDrawTrack$ | async) {
+    <ion-button color="light" (click)="toggleDrawTrackEnabled()" e2e-draw-button-track>
       <ion-icon name="analytics-outline"></ion-icon>
     </ion-button>
+    }
   </div>
+  }
 </div>
+}

@@ -5,7 +5,7 @@ import {
   Input,
   ViewEncapsulation,
 } from '@angular/core';
-import {IonNav} from '@ionic/angular';
+import {IonNav} from '@ionic/angular/lazy';
 import {PassportStage} from '@wm-types/passport';
 import {PassportLeaveGuard} from '../passport-leave-guard';
 import {LangService} from '@wm-core/localization/lang.service';
@@ -63,7 +63,7 @@ export class WmPassportStageDetailComponent {
   /** Testo del chip di stato, come nel wireframe («percorsa il 12 mag»). */
   get chipLabel(): string {
     if (!this.done) return this._langSvc.instant('non ancora percorsa');
-    const date = passportShortDate(this.stage.completedAt, this._langSvc.currentLang);
+    const date = passportShortDate(this.stage.completedAt, this._langSvc.getCurrentLang());
     return this._langSvc.instant('percorsa il {{date}}', {date});
   }
 
@@ -94,7 +94,7 @@ export class WmPassportStageDetailComponent {
 
   /** Nome della tappa nella lingua corrente. */
   get title(): string {
-    return stageName(this.stage, this._langSvc.currentLang);
+    return stageName(this.stage, this._langSvc.getCurrentLang());
   }
 
   /** Cammino e tappa in cima al form delle esperienze (oc:8169). */
