@@ -2,7 +2,12 @@ import {WmFeature} from '@wm-types/feature';
 import {Geometry, GeoJsonProperties, LineString, Point} from 'geojson';
 import * as localforage from 'localforage';
 import {Location} from '@capacitor-community/background-geolocation';
-import {downloadTiles, getTilesByGeometry, removeTiles} from '../../../../../map-core/src/utils';
+import {
+  downloadTiles,
+  getTilesByGeometry,
+  removeTiles,
+  removeVectorArea,
+} from '../../../../../map-core/src/utils';
 import {IUser} from '@wm-core/store/auth/auth.model';
 import {isValidWmFeature} from '@wm-core/utils/features';
 import {AwsVersion, CURRENT_AWS_VERSIONS} from '@wm-types/aws';
@@ -420,6 +425,13 @@ export async function removeEcTrack(trackId: string): Promise<void> {
     await removeSynchronizedImgsInsideProperties(track.properties);
     const tiles = getTilesByGeometry(track.geometry);
     await removeTiles(tiles, trackId);
+  }
+  // L'area vettoriale ha per areaId l'id della traccia (oc:9085); se la traccia è raster non c'è
+  // nulla da togliere. Un errore dello storage non deve bloccare la cancellazione della traccia.
+  try {
+    await removeVectorArea(trackId);
+  } catch (error) {
+    console.error('removeEcTrack: Failed to remove vector area', error);
   }
   await handleAsync(
     synchronizedEctrack.removeItem(trackId),
