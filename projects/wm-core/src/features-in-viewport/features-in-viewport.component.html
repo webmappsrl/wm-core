@@ -1,12 +1,15 @@
-<ng-container *ngIf="featuresInViewport$ | async as featuresInViewport">
-  <wm-swiper
-    [options]="sliderOptions$ | async"
-    [ngClass]="{'slide-in': featuresInViewport.length > 0}">
-    <swiper-slide *ngFor="let feature of featuresInViewport">
-      <wm-search-box
-        [data]="feature"
-        (clickEVT)="setTrack(feature?.id)"
-      ></wm-search-box>
-    </swiper-slide>
-  </wm-swiper>
-</ng-container>
+@if (featuresInViewport$ | async; as featuresInViewport) {
+<wm-swiper
+  [options]="sliderOptions$ | async"
+  [ngClass]="{'slide-in': featuresInViewport.length > 0}"
+>
+  @for (feature of featuresInViewport; track feature) {
+  <swiper-slide>
+    <wm-search-box
+      [data]="feature"
+      (clickEVT)="setTrack($safeNavigationMigration(feature?.id))"
+    ></wm-search-box>
+  </swiper-slide>
+  }
+</wm-swiper>
+}

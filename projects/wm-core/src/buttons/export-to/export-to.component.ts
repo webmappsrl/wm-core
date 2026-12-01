@@ -1,7 +1,7 @@
 import {ChangeDetectionStrategy, Component, Input, ViewEncapsulation} from '@angular/core';
 import GeoJsonToGpx from '@dwayneparton/geojson-to-gpx';
 import {Filesystem, Directory, Encoding, WriteFileOptions} from '@capacitor/filesystem';
-import {AlertController} from '@ionic/angular';
+import {AlertController} from '@ionic/angular/lazy';
 import tokml from 'geojson-to-kml';
 import {DeviceService} from '@wm-core/services/device.service';
 import {WmLoadingService} from '@wm-core/services/loading.service';

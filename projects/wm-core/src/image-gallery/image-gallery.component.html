@@ -1,25 +1,25 @@
-<ng-container *ngIf="imageGallery$|async as imageGallery">
-  <wm-swiper
-    [options]="sliderOptions$|async"
-    class="webmapp-pagepoi-info-body-photoslider"
-    #slider>
-    <swiper-slide *ngFor="let image of imageGallery;let idx = index">
-      <wm-img
-        [src]="image.url"
-        class="webmapp-pagepoi-info-body-photo"
-        (click)="showPhoto(idx)"
-      ></wm-img>
-      <ion-text *ngIf="image?.name && confOPTIONSShowMediaName$|async">
-        {{image.name|wmtrans}}
-      </ion-text>
-    </swiper-slide>
-  </wm-swiper>
-  <ng-container *ngIf="!(isMobile$|async) && imageGallery.length > 1">
-    <ion-button class="left" (click)="prev()">
-      <ion-icon name="arrow-back-outline"></ion-icon>
-    </ion-button>
-    <ion-button class="right" (click)="next()">
-      <ion-icon name="arrow-forward-outline"></ion-icon>
-    </ion-button>
-  </ng-container>
-</ng-container>
+@if (imageGallery$|async; as imageGallery) {
+<wm-swiper [options]="sliderOptions$|async" class="webmapp-pagepoi-info-body-photoslider" #slider>
+  @for (image of imageGallery; track image; let idx = $index) {
+  <swiper-slide>
+    <wm-img
+      [src]="image.url"
+      class="webmapp-pagepoi-info-body-photo"
+      (click)="showPhoto(idx)"
+    ></wm-img>
+    @if (image?.name && confOPTIONSShowMediaName$|async) {
+    <ion-text>
+      {{image.name|wmtrans}}
+    </ion-text>
+    }
+  </swiper-slide>
+  }
+</wm-swiper>
+@if (!(isMobile$|async) && imageGallery.length > 1) {
+<ion-button class="left" (click)="prev()">
+  <ion-icon name="arrow-back-outline"></ion-icon>
+</ion-button>
+<ion-button class="right" (click)="next()">
+  <ion-icon name="arrow-forward-outline"></ion-icon>
+</ion-button>
+} }

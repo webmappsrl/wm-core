@@ -1,7 +1,7 @@
 import {HttpTestingController, HttpClientTestingModule} from '@angular/common/http/testing';
 import {TestBed} from '@angular/core/testing';
 import {Store} from '@ngrx/store';
-import {ToastController} from '@ionic/angular';
+import {ToastController} from '@ionic/angular/lazy';
 import {of, BehaviorSubject} from 'rxjs';
 import {EnvironmentService} from '@wm-core/services/environment.service';
 import {LangService} from '@wm-core/localization/lang.service';

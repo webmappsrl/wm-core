@@ -1,12 +1,11 @@
-<ion-grid *ngIf="conf!=null&&edges!=null">
+@if (conf!=null&&edges!=null) {
+<ion-grid>
   <ion-row>
-    <ion-col
-      size="3"
-      class="wm-track-edges-prev"
-      *ngIf="edges && edges?.prev?.length > 0; else elseBlockPrev"
-    >
+    @if (edges && edges?.prev?.length > 0) {
+    <ion-col size="3" class="wm-track-edges-prev">
       <ion-grid>
-        <ion-row *ngFor="let trackID of edges.prev;let idx=index">
+        @for (trackID of edges.prev; track trackID; let idx = $index) {
+        <ion-row>
           <ion-fab-button
             [ngStyle]="{'--background': prevColors[idx]}"
             (click)="goToTrack(trackID)"
@@ -14,53 +13,54 @@
             <ion-icon name="arrow-back-outline" size="large"></ion-icon>
           </ion-fab-button>
         </ion-row>
+        }
       </ion-grid>
     </ion-col>
-    <ng-template #elseBlockPrev>
-      <ion-col size="3" class="wm-track-edges-start">
-        <ion-grid>
-          <ion-row>
-            <ion-col>
-              <ion-fab-button color="white">
-                <ion-icon
-                  class="wm-track-edges-start-end-icons"
-                  src="assets/start-icon.svg"
-                ></ion-icon>
-              </ion-fab-button>
-            </ion-col>
-          </ion-row>
-        </ion-grid>
-      </ion-col>
-    </ng-template>
-
+    } @else {
+    <ion-col size="3" class="wm-track-edges-start">
+      <ion-grid>
+        <ion-row>
+          <ion-col>
+            <ion-fab-button color="white">
+              <ion-icon
+                class="wm-track-edges-start-end-icons"
+                src="assets/start-icon.svg"
+              ></ion-icon>
+            </ion-fab-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-col>
+    }
     <ion-col size="6" class="wm-track-edges-from-to">
       <ion-grid>
         <ion-row>
           <ion-col size="12">
-            <div *ngIf="properties.from as from" class="wm-track-edges-from">
+            @if (properties.from; as from) {
+            <div class="wm-track-edges-from">
               <div>{{'Punto di partenza'|wmtrans}}</div>
               <div>{{from}}</div>
             </div>
+            }
           </ion-col>
         </ion-row>
         <ion-row>
           <ion-col>
-            <div *ngIf="properties.to as to" class="wm-track-edges-to">
+            @if (properties.to; as to) {
+            <div class="wm-track-edges-to">
               <div>{{'Punto di arrivo'|wmtrans}}</div>
               <div>{{to}}</div>
             </div>
+            }
           </ion-col>
         </ion-row>
       </ion-grid>
     </ion-col>
-
-    <ion-col
-      size="3"
-      class="wm-track-edges-next"
-      *ngIf="edges?.next?.length > 0; else elseBlockNext"
-    >
+    @if (edges?.next?.length > 0) {
+    <ion-col size="3" class="wm-track-edges-next">
       <ion-grid>
-        <ion-row *ngFor="let trackID of edges.next;let idx=index">
+        @for (trackID of edges.next; track trackID; let idx = $index) {
+        <ion-row>
           <ion-fab-button
             [ngStyle]="{'--background': nextColors[idx]}"
             (click)="goToTrack(trackID)"
@@ -68,23 +68,22 @@
             <ion-icon name="arrow-forward-outline" size="large"></ion-icon>
           </ion-fab-button>
         </ion-row>
+        }
       </ion-grid>
     </ion-col>
-    <ng-template #elseBlockNext>
-      <ion-col class="wm-track-edges-end" size="3">
-        <ion-grid class="align-to-bottom">
-          <ion-row>
-            <ion-col>
-              <ion-fab-button color="white">
-                <ion-icon
-                  class="wm-track-edges-start-end-icons"
-                  src="assets/end-icon.svg"
-                ></ion-icon>
-              </ion-fab-button>
-            </ion-col>
-          </ion-row>
-        </ion-grid>
-      </ion-col>
-    </ng-template>
+    } @else {
+    <ion-col class="wm-track-edges-end" size="3">
+      <ion-grid class="align-to-bottom">
+        <ion-row>
+          <ion-col>
+            <ion-fab-button color="white">
+              <ion-icon class="wm-track-edges-start-end-icons" src="assets/end-icon.svg"></ion-icon>
+            </ion-fab-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-col>
+    }
   </ion-row>
 </ion-grid>
+}

@@ -1,6 +1,6 @@
 import {NO_ERRORS_SCHEMA, SimpleChange, SimpleChanges} from '@angular/core';
 import {ComponentFixture, TestBed, fakeAsync, flushMicrotasks} from '@angular/core/testing';
-import {AlertController, ModalController, Platform, ToastController} from '@ionic/angular';
+import {AlertController, ModalController, Platform, ToastController} from '@ionic/angular/lazy';
 import {MockStore, provideMockStore} from '@ngrx/store/testing';
 import {BehaviorSubject} from 'rxjs';
 import {map} from 'rxjs/operators';

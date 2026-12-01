@@ -1,5 +1,5 @@
 import {TestBed} from '@angular/core/testing';
-import {ToastController} from '@ionic/angular';
+import {ToastController} from '@ionic/angular/lazy';
 import {MockStore, provideMockStore} from '@ngrx/store/testing';
 import {BehaviorSubject} from 'rxjs';
 import {LangService} from '@wm-core/localization/lang.service';

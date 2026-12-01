@@ -1,23 +1,23 @@
-import {ChangeDetectionStrategy, Component, ViewEncapsulation} from "@angular/core";
-import {Store} from "@ngrx/store";
-import {confOPTIONS} from "@wm-core/store/conf/conf.selector";
-import {Observable} from "rxjs";
-import {startGetDirections} from "@wm-core/store/user-activity/user-activity.action";
-import {OPTIONS} from "@wm-types/config";
+import {ChangeDetectionStrategy, Component, ViewEncapsulation} from '@angular/core';
+import {Store} from '@ngrx/store';
+import {confOPTIONS} from '@wm-core/store/conf/conf.selector';
+import {Observable} from 'rxjs';
+import {startGetDirections} from '@wm-core/store/user-activity/user-activity.action';
+import {OPTIONS} from '@wm-types/config';
 
 @Component({
   standalone: false,
   selector: 'wm-get-directions',
   template: `
-    <ng-container *ngIf="confOPTIONS$|async as confOPTIONS">
-      <ng-container *ngIf="confOPTIONS.showGetDirections">
+    @if (confOPTIONS$|async; as confOPTIONS) {
+      @if (confOPTIONS.showGetDirections) {
         <ion-button color="light" mode="ios" expand="block" (click)="startGetDirections()">
           <ion-icon src="assets/direction.svg"></ion-icon>
           <ion-label>{{'Ottieni indicazioni' | wmtrans}}</ion-label>
         </ion-button>
-      </ng-container>
-    </ng-container>
-  `,
+      }
+    }
+    `,
   styles: [
     `
       wm-get-directions {
@@ -34,7 +34,7 @@ import {OPTIONS} from "@wm-types/config";
       ion-modal {
         --border-radius: 16px;
       }
-    `
+    `,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,

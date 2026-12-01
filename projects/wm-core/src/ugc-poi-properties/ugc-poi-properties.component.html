@@ -1,80 +1,74 @@
 <ng-content></ng-content>
-<ng-container *ngIf="currentUgcPoiProperties$|async  as currentUgcPoiProperties">
-  <ion-header class="ion-no-border">
-    <ion-toolbar>
-      <span [innerHtml]="currentUgcPoiProperties?.name"></span>
-      <ion-buttons slot="end">
-        <ion-button (click)="triggerDismiss()">
-          <ion-icon name="close"></ion-icon>
-        </ion-button>
-      </ion-buttons>
-    </ion-toolbar>
-  </ion-header>
-  <div #content id="wm-ugc-poi-details-content">
-    <ng-container *ngIf="isEditing$|async; else viewData">
-      <wm-form
-        [confPOIFORMS]="confPOIFORMS$|async"
-        [init]="currentUgcPoiProperties?.form"
-        (formGroupEvt)="fg = $event"
-      ></wm-form>
-      <wm-image-picker
-        [synchronizedPhotos]="currentUgcPoiProperties?.media ?? []"
-        (photosChanged)="photosChanged($event)"
-      ></wm-image-picker>
-    </ng-container>
-    <ng-template #viewData>
-      <ng-container *ngIf="currentUgcPoiProperties?.form as form">
-        <wm-form
-          class="wm-ugc-poi-form-readonly"
-          [disabled]="true"
-          [confPOIFORMS]="confPOIFORMS$|async"
-          [init]="form"
-          (formGroupEvt)="fg = $event"
-        ></wm-form>
-      </ng-container>
-      <wm-txn-where [taxonomyWheres]="currentUgcPoiProperties?.taxonomy_where"></wm-txn-where>
-      <wm-ugc-medias [showArrows]="true" class="wm-ugc-poi-media-content"></wm-ugc-medias>
-    </ng-template>
-    <ng-container *ngIf="!(isEditing$|async); else editingButtons">
-      <ion-grid>
-        <ion-row>
-          <ion-col>
-            <ion-button
-              expand="block"
-              (click)="this.isEditing$.next(true)"
-              >{{'edit'|wmtrans}}</ion-button
-            >
-          </ion-col>
-          <ion-col>
-            <ion-button
-              expand="block"
-              color="danger"
-              (click)="deletePoi()"
-              >{{'delete'|wmtrans}}</ion-button
-            >
-          </ion-col>
-        </ion-row>
-      </ion-grid>
-    </ng-container>
-    <ng-template #editingButtons>
-      <ion-grid>
-        <ion-row>
-          <ion-col>
-            <ion-button
-              expand="block"
-              (click)="updatePoi()"
-              >{{'save'|wmtrans}}</ion-button
-            >
-          </ion-col>
-          <ion-col>
-            <ion-button
-              expand="block"
-              (click)="this.isEditing$.next(false)"
-              >{{'cancel'|wmtrans}}</ion-button
-            >
-          </ion-col>
-        </ion-row>
-      </ion-grid>
-    </ng-template>
-  </div>
-</ng-container>
+@if (currentUgcPoiProperties$|async ; as currentUgcPoiProperties) {
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <span [innerHtml]="$safeNavigationMigration(currentUgcPoiProperties?.name)"></span>
+    <ion-buttons slot="end">
+      <ion-button (click)="triggerDismiss()">
+        <ion-icon name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<div #content id="wm-ugc-poi-details-content">
+  @if (isEditing$|async) {
+  <wm-form
+    [confPOIFORMS]="confPOIFORMS$|async"
+    [init]="$safeNavigationMigration(currentUgcPoiProperties?.form)"
+    (formGroupEvt)="fg = $event"
+  ></wm-form>
+  <wm-image-picker
+    [synchronizedPhotos]="currentUgcPoiProperties?.media ?? []"
+    (photosChanged)="photosChanged($event)"
+  ></wm-image-picker>
+  } @else { @if (currentUgcPoiProperties?.form; as form) {
+  <wm-form
+    class="wm-ugc-poi-form-readonly"
+    [disabled]="true"
+    [confPOIFORMS]="confPOIFORMS$|async"
+    [init]="form"
+    (formGroupEvt)="fg = $event"
+  ></wm-form>
+  }
+  <wm-txn-where
+    [taxonomyWheres]="$safeNavigationMigration(currentUgcPoiProperties?.taxonomy_where)"
+  ></wm-txn-where>
+  <wm-ugc-medias [showArrows]="true" class="wm-ugc-poi-media-content"></wm-ugc-medias>
+  } @if (!(isEditing$|async)) {
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <ion-button
+          expand="block"
+          (click)="this.isEditing$.next(true)"
+          >{{'edit'|wmtrans}}</ion-button
+        >
+      </ion-col>
+      <ion-col>
+        <ion-button
+          expand="block"
+          color="danger"
+          (click)="deletePoi()"
+          >{{'delete'|wmtrans}}</ion-button
+        >
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  } @else {
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <ion-button expand="block" (click)="updatePoi()">{{'save'|wmtrans}}</ion-button>
+      </ion-col>
+      <ion-col>
+        <ion-button
+          expand="block"
+          (click)="this.isEditing$.next(false)"
+          >{{'cancel'|wmtrans}}</ion-button
+        >
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  }
+</div>
+}

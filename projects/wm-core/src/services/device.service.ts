@@ -7,7 +7,7 @@
  * */
 
 import {Inject, Injectable} from '@angular/core';
-import {Platform} from '@ionic/angular';
+import {Platform} from '@ionic/angular/lazy';
 import {from, Observable, of, ReplaySubject} from 'rxjs';
 import {catchError, map} from 'rxjs/operators';
 import {Device} from '@capacitor/device';

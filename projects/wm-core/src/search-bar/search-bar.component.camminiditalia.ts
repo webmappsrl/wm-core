@@ -184,12 +184,12 @@ export class WmSearchBarComponent extends SearchBarBaseComponent {
   /**
    * Lingua delle etichette, risolta come in `wmtrans`: quella scelta dal profilo, altrimenti
    * quella di ripiego (lingua del dispositivo o default della config), altrimenti `it`. Al primo
-   * avvio `currentLang` è vuoto finché l'utente non sceglie una lingua (oc:8958).
+   * avvio `getCurrentLang()` è vuoto finché l'utente non sceglie una lingua (oc:8958).
    *
    * @returns La lingua attiva.
    */
   private _resolveLang(): Language {
-    return (this._langSvc.currentLang ?? this._langSvc.defaultLang ?? 'it') as Language;
+    return (this._langSvc.getCurrentLang() ?? this._langSvc.getFallbackLang() ?? 'it') as Language;
   }
 
   private _deriveOptions(layers: ILAYER[]): RouteFilterOptionsByKey {

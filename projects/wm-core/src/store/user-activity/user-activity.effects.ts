@@ -65,7 +65,7 @@ import {
 import {combineLatest, EMPTY, from, of} from 'rxjs';
 import {Filter} from '@wm-core/types/config';
 import {UrlHandlerService} from '@wm-core/services/url-handler.service';
-import {AlertController, ModalController} from '@ionic/angular';
+import {AlertController, ModalController} from '@ionic/angular/lazy';
 import {ModalUgcUploaderComponent} from '@wm-core/modal-ugc-uploader/modal-ugc-uploader.component';
 import {HttpClient} from '@angular/common/http';
 import {WmFeature, WmFeatureCollection} from '@wm-types/feature';

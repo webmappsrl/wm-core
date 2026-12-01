@@ -1,6 +1,6 @@
 import {TestBed} from '@angular/core/testing';
 import {HttpClient} from '@angular/common/http';
-import {ModalController, ToastController, AlertController} from '@ionic/angular';
+import {ModalController, ToastController, AlertController} from '@ionic/angular/lazy';
 
 import {UpdateService} from './update.service';
 import {APP_VERSION} from '@wm-core/store/conf/conf.token';
@@ -42,6 +42,8 @@ describe('UpdateService', () => {
     } as any;
 
     const langSvcStub: Partial<LangService> = {
+      getCurrentLang: () => null,
+      getFallbackLang: () => null,
       instant: (key: string) => key,
     } as any;
 

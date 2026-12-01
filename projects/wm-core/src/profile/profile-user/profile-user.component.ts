@@ -4,7 +4,7 @@ import {from, Observable} from 'rxjs';
 import {IUser} from '@wm-core/store/auth/auth.model';
 import {isLogged, user} from '@wm-core/store/auth/auth.selectors';
 import {confAUTHEnable} from '@wm-core/store/conf/conf.selector';
-import {ModalController} from '@ionic/angular';
+import {ModalController} from '@ionic/angular/lazy';
 import {ProfileEditComponent} from '@wm-core/profile/profile-edit/profile-edit.component';
 
 @Component({

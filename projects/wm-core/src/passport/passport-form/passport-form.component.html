@@ -10,7 +10,9 @@
 </ion-header>
 
 <ion-content class="wm-passport-form ion-padding">
-  <p class="wm-passport-form-intro">{{ 'Carica una o più foto della credenziale cartacea timbrata alle tappe percorse. La richiesta verrà revisionata dal gestore del cammino.' | wmtrans }}</p>
+  <p class="wm-passport-form-intro">
+    {{ 'Carica una o più foto della credenziale cartacea timbrata alle tappe percorse. La richiesta verrà revisionata dal gestore del cammino.' | wmtrans }}
+  </p>
 
   <h3 class="wm-passport-form-label">
     {{ 'Foto credenziale' | wmtrans }} ({{ photos.length }}/{{ maxPhotos }}) *
@@ -20,9 +22,11 @@
     [captureOptions]="captureOptions"
     (photosChanged)="onPhotos($event)"
   ></wm-image-picker>
-  <ion-note *ngIf="triedSubmit && !photosValid" color="danger" role="alert">
+  @if (triedSubmit && !photosValid) {
+  <ion-note color="danger" role="alert">
     {{ 'Aggiungi almeno una foto della credenziale' | wmtrans }}
   </ion-note>
+  }
 
   <form [formGroup]="form">
     <h3 class="wm-passport-form-label">{{ 'Periodo del cammino' | wmtrans }} *</h3>
@@ -35,10 +39,11 @@
       [invalid]="startDateInvalid || endDateInvalid"
       (valueChange)="onRange($event)"
     ></wm-date-range-picker>
-    <ion-note *ngIf="triedSubmit && !datesValid" color="danger" role="alert">
+    @if (triedSubmit && !datesValid) {
+    <ion-note color="danger" role="alert">
       {{ 'Indica le date in cui hai percorso il cammino' | wmtrans }}
     </ion-note>
-
+    }
 
     <ion-item lines="none" class="wm-passport-form-serial">
       <ion-input
@@ -50,20 +55,34 @@
       ></ion-input>
     </ion-item>
 
-    <wm-privacy-agree-button *ngIf="needsPrivacyAgree$ | async"></wm-privacy-agree-button>
+    @if (needsPrivacyAgree$ | async) {
+    <wm-privacy-agree-button></wm-privacy-agree-button>
+    }
 
     <ion-item lines="none" class="wm-passport-form-disclaimer">
       <ion-checkbox formControlName="disclaimer" labelPlacement="end" justify="start">
-        <span class="ion-text-wrap">{{ 'Acconsento al trattamento di nome, cognome e foto della credenziale al solo fine di verificare il cammino percorso, nel rispetto del Regolamento UE 2016/679 (GDPR).' | wmtrans }}</span>
+        <span
+          class="ion-text-wrap"
+          >{{ 'Acconsento al trattamento di nome, cognome e foto della credenziale al solo fine di verificare il cammino percorso, nel rispetto del Regolamento UE 2016/679 (GDPR).' | wmtrans }}</span
+        >
       </ion-checkbox>
     </ion-item>
-    <ion-note *ngIf="triedSubmit && !form.controls.disclaimer.value" color="danger" role="alert">
+    @if (triedSubmit && !form.controls.disclaimer.value) {
+    <ion-note color="danger" role="alert">
       {{ 'Accetta il disclaimer per inviare la richiesta' | wmtrans }}
     </ion-note>
+    }
   </form>
 
-  <ion-button class="wm-passport-form-submit" expand="block" [disabled]="submitting" (click)="submit()">
-    <ion-spinner *ngIf="submitting" name="crescent" slot="start"></ion-spinner>
+  <ion-button
+    class="wm-passport-form-submit"
+    expand="block"
+    [disabled]="submitting"
+    (click)="submit()"
+  >
+    @if (submitting) {
+    <ion-spinner name="crescent" slot="start"></ion-spinner>
+    }
     {{ 'Invia richiesta' | wmtrans }}
   </ion-button>
 </ion-content>

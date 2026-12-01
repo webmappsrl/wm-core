@@ -7,13 +7,13 @@ import {splitPhones, telHref} from './split-phones';
   standalone: false,
   selector: 'wm-phone',
   template: `
-    <ng-container *ngFor="let label of phoneLabels">
+    @for (label of phoneLabels; track label) {
       <ion-item [href]="'tel:' + telHref(label)">
         <i class="icon-outline-phone" slot="start"></i>
         <ion-label>{{label}}</ion-label>
       </ion-item>
-    </ng-container>
-  `,
+    }
+    `,
   styles: [
     `
       ion-item {

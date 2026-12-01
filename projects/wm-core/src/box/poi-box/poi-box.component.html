@@ -1,49 +1,40 @@
-<ng-container *ngIf="data.properties as properties">
-  <ion-card class="wm-box" (click)="clickEVT.emit()">
-    <div *ngIf="properties.feature_image as img; else taxonomiesDiv" class="wm-box-header">
-      <wm-img [src]="img.thumbnail" size="225x100"></wm-img>
-      <ng-container *ngTemplateOutlet="taxonomies"></ng-container>
+@if (data.properties; as properties) {
+<ion-card class="wm-box" (click)="clickEVT.emit()">
+  @if (properties.feature_image; as img) {
+  <div class="wm-box-header">
+    <wm-img [src]="img.thumbnail" size="225x100"></wm-img>
+    <ng-container *ngTemplateOutlet="taxonomies"></ng-container>
+  </div>
+  } @else {
+  <div class="wm-box-header-no-photo">
+    <ng-container *ngTemplateOutlet="taxonomies"></ng-container>
+  </div>
+  }
+  <ion-card-header>
+    @if (properties.taxonomyWheres != null && properties.taxonomyWheres.length > 0) {
+    <ion-card-subtitle>
+      {{ properties.taxonomyWheres[properties.taxonomyWheres.length - 1] | wmtrans }}
+    </ion-card-subtitle>
+    }
+    <ion-card-title>
+      {{ $safeNavigationMigration(properties?.name) | wmtrans }}
+    </ion-card-title>
+  </ion-card-header>
+  <div class="top-right-content">
+    <ng-content select="[top-right]"></ng-content>
+  </div>
+</ion-card>
+<ng-template #taxonomies>
+  @if ( properties.taxonomyActivities != null && properties.taxonomyActivities.length > 0 &&
+  properties.taxonomyActivities != '[]' ) {
+  <div class="wm-box-taxonomies">
+    @if (icons$ | async; as icons) { @for (item of properties.taxonomyActivities; track item) { @if
+    (properties.taxonomyIcons?.[item]; as taxonomyIcon) {
+    <div class="wm-box-taxonomy">
+      <wm-icon [iconData]="taxonomyIcon"></wm-icon>
     </div>
-
-    <ion-card-header>
-      <ion-card-subtitle
-        *ngIf="properties.taxonomyWheres != null && properties.taxonomyWheres.length > 0"
-      >
-        {{ properties.taxonomyWheres[properties.taxonomyWheres.length - 1] | wmtrans }}
-      </ion-card-subtitle>
-
-      <ion-card-title>
-        {{ properties?.name | wmtrans }}
-      </ion-card-title>
-    </ion-card-header>
-
-    <div class="top-right-content">
-      <ng-content select="[top-right]"></ng-content>
-    </div>
-  </ion-card>
-
-  <ng-template #taxonomies>
-    <div
-      class="wm-box-taxonomies"
-      *ngIf="
-        properties.taxonomyActivities != null &&
-        properties.taxonomyActivities.length > 0 &&
-        properties.taxonomyActivities != '[]'
-      "
-    >
-      <ng-container *ngIf="icons$ | async as icons">
-        <ng-container *ngFor="let item of properties.taxonomyActivities">
-          <div class="wm-box-taxonomy" *ngIf="properties.taxonomyIcons?.[item] as taxonomyIcon">
-            <wm-icon [iconData]="taxonomyIcon"></wm-icon>
-          </div>
-        </ng-container>
-      </ng-container>
-    </div>
-  </ng-template>
-
-  <ng-template #taxonomiesDiv>
-    <div class="wm-box-header-no-photo">
-      <ng-container *ngTemplateOutlet="taxonomies"></ng-container>
-    </div>
-  </ng-template>
-</ng-container>
+    } } }
+  </div>
+  }
+</ng-template>
+}

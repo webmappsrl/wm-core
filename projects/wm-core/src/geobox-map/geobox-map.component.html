@@ -95,21 +95,19 @@
       (resetFiltersEvt)="resetFilters()"
       (click)="wmap.wmMapCloseTopRightBtns = 'wm-filters'"
     ></wm-filters>
-    <wm-draw-ugc-button
-      *ngIf="(confShowDraw$|async) && !(isMobile$|async)"
-      top-right
-    ></wm-draw-ugc-button>
+    @if ((confShowDraw$|async) && !(isMobile$|async)) {
+    <wm-draw-ugc-button top-right></wm-draw-ugc-button>
+    }
     <div class="bottom-right" bottom-right>
       <ng-content select="[bottom-right]"></ng-content>
     </div>
 
-    <ion-progress-bar
-      bottom
-      type="indeterminate"
-      color="primary"
-      *ngIf="(loading$|async)"
-    ></ion-progress-bar>
+    @if ((loading$|async)) {
+    <ion-progress-bar bottom type="indeterminate" color="primary"></ion-progress-bar>
+    }
   </wm-map>
   <ng-content></ng-content>
-  <wm-features-in-viewport *ngIf="showFeaturesInViewport$|async"></wm-features-in-viewport>
+  @if (showFeaturesInViewport$|async) {
+  <wm-features-in-viewport></wm-features-in-viewport>
+  }
 </div>

@@ -15,38 +15,39 @@ import {filter, map, take} from 'rxjs/operators';
   selector: 'wm-related-pois-navigator',
   template: `
     <!-- Il gate esterno dice che il dettaglio aperto è davvero un POI correlato: vedi il commento
-         su canNavigate$ qui sotto. -->
-    <ng-container *ngIf="canNavigate$|async">
-    <ng-container *ngIf="currentRelatedPoisCount$|async as currentRelatedPoisCount">
-      <ng-container *ngIf="currentRelatedPoiIndex$|async as currentRelatedPoiIndex">
-        <ng-container *ngIf="currentRelatedPoisCount > 1">
-          <ion-button
-            shape="round"
-            slot="icon-only"
-            color="light"
-            (click)="poiPrev()"
-            [class.disabled]="currentRelatedPoiIndex == 1"
-          >
-            <ion-icon name="arrow-back-outline"></ion-icon>
-          </ion-button>
-          <span>
-            {{currentRelatedPoiIndex}} di {{currentRelatedPoisCount}}
-          </span>
-          <ion-button
-            shape="round"
-            slot="icon-only"
-            color="light"
-            (click)="poiNext()"
-            [class.disabled]="currentRelatedPoiIndex == currentRelatedPoisCount"
-          >
-            <ion-icon name="arrow-forward-outline"></ion-icon>
-          </ion-button>
-        </ng-container>
-      </ng-container>
-    </ng-container>
-    </ng-container>
-  `,
-  styles: [`
+    su canNavigate$ qui sotto. -->
+    @if (canNavigate$|async) {
+      @if (currentRelatedPoisCount$|async; as currentRelatedPoisCount) {
+        @if (currentRelatedPoiIndex$|async; as currentRelatedPoiIndex) {
+          @if (currentRelatedPoisCount > 1) {
+            <ion-button
+              shape="round"
+              slot="icon-only"
+              color="light"
+              (click)="poiPrev()"
+              [class.disabled]="currentRelatedPoiIndex == 1"
+              >
+              <ion-icon name="arrow-back-outline"></ion-icon>
+            </ion-button>
+            <span>
+              {{currentRelatedPoiIndex}} di {{currentRelatedPoisCount}}
+            </span>
+            <ion-button
+              shape="round"
+              slot="icon-only"
+              color="light"
+              (click)="poiNext()"
+              [class.disabled]="currentRelatedPoiIndex == currentRelatedPoisCount"
+              >
+              <ion-icon name="arrow-forward-outline"></ion-icon>
+            </ion-button>
+          }
+        }
+      }
+    }
+    `,
+  styles: [
+    `
     wm-related-pois-navigator {
       display: flex;
       align-items: center;
@@ -71,7 +72,8 @@ import {filter, map, take} from 'rxjs/operators';
         font-weight: 400;
       }
     }
-  `],
+  `,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
@@ -86,7 +88,10 @@ export class WmRelatedPoisNavigatorComponent {
    */
   canNavigate$ = this._store.select(canNavigateRelatedPois);
   currentRelatedPoisCount$ = this._store.select(currentRelatedPoisCount);
-  currentRelatedPoiIndex$ = this._store.select(currentRelatedPoiIndex).pipe(filter(index => index != null), map(index => index+1));
+  currentRelatedPoiIndex$ = this._store.select(currentRelatedPoiIndex).pipe(
+    filter(index => index != null),
+    map(index => index + 1),
+  );
   nextRelatedPoiId$ = this._store.select(nextRelatedPoiId);
   prevRelatedPoiId$ = this._store.select(prevRelatedPoiId);
 
@@ -94,7 +99,7 @@ export class WmRelatedPoisNavigatorComponent {
 
   poiNext(): void {
     this.nextRelatedPoiId$.pipe(take(1)).subscribe(id => {
-      if(id != null) {
+      if (id != null) {
         this._urlHandlerSvc.updateURL({ec_related_poi: id});
       }
     });
@@ -102,7 +107,7 @@ export class WmRelatedPoisNavigatorComponent {
 
   poiPrev(): void {
     this.prevRelatedPoiId$.pipe(take(1)).subscribe(id => {
-      if(id != null) {
+      if (id != null) {
         this._urlHandlerSvc.updateURL({ec_related_poi: id});
       }
     });

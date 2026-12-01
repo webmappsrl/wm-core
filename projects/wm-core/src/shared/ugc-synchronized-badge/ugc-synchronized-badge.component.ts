@@ -6,13 +6,12 @@ import {WmProperties} from '@wm-types/feature';
   selector: 'wm-ugc-synchronized-badge',
   standalone: false,
   template: `
-    <ng-container *ngIf="properties?.id; else onlyUuid">
+    @if (properties?.id) {
       <ion-icon name="cloud-done-outline"></ion-icon>
-    </ng-container>
-    <ng-template #onlyUuid>
+    } @else {
       <ion-icon name="cloud-offline-outline"></ion-icon>
-    </ng-template>
-  `,
+    }
+    `,
   styles: [
     `
       wm-ugc-synchronized-badge {

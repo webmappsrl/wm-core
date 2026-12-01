@@ -7,7 +7,7 @@ import {
   OnInit,
   ViewEncapsulation,
 } from '@angular/core';
-import {ToastController} from '@ionic/angular';
+import {ToastController} from '@ionic/angular/lazy';
 import {removeHitmapFeature, getHitmapFeatures} from '@map-core/utils';
 import {Store} from '@ngrx/store';
 import {UrlHandlerService} from '@wm-core/services/url-handler.service';
@@ -23,6 +23,7 @@ import {catchError, filter, map, switchMap, take} from 'rxjs/operators';
   selector: 'wm-home-hitmap',
   templateUrl: './home-hitmap.component.html',
   styleUrls: ['./home-hitmap.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 export class WmHomeHitMapComponent implements OnInit {

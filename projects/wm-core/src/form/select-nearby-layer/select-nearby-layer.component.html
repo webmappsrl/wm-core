@@ -16,30 +16,26 @@
     e2e-form-input="layer"
   ></ion-input>
 
-  <div
-    *ngIf="(showDropdown$ | async)"
-    id="wm-layer-listbox"
-    role="listbox"
-    class="wm-select-nearby-layer-list"
-  >
-    <ng-container *ngIf="(filteredLayers$ | async)?.length; else noResults">
-      <button
-        *ngFor="let layer of (filteredLayers$ | async)"
-        type="button"
-        role="option"
-        (mousedown)="$event.preventDefault()"
-        (click)="selectLayer(layer)"
-        class="wm-select-nearby-layer-option"
-        [class.is-selected]="selectedLayer?.id === layer.id"
-        [attr.aria-selected]="selectedLayer?.id === layer.id"
-      >
-        {{ layer.title | wmtrans }}
-      </button>
-    </ng-container>
-    <ng-template #noResults>
-      <div class="wm-select-nearby-layer-empty">
-        {{'Nessun risultato' | wmtrans}}
-      </div>
-    </ng-template>
+  @if ((showDropdown$ | async)) {
+  <div id="wm-layer-listbox" role="listbox" class="wm-select-nearby-layer-list">
+    @if ((filteredLayers$ | async)?.length) { @for (layer of (filteredLayers$ | async); track layer)
+    {
+    <button
+      type="button"
+      role="option"
+      (mousedown)="$event.preventDefault()"
+      (click)="selectLayer(layer)"
+      class="wm-select-nearby-layer-option"
+      [class.is-selected]="selectedLayer?.id === layer.id"
+      [attr.aria-selected]="selectedLayer?.id === layer.id"
+    >
+      {{ layer.title | wmtrans }}
+    </button>
+    } } @else {
+    <div class="wm-select-nearby-layer-empty">
+      {{'Nessun risultato' | wmtrans}}
+    </div>
+    }
   </div>
+  }
 </div>

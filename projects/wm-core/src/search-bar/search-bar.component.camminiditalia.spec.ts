@@ -18,6 +18,8 @@ import {WmSearchBarComponent} from './search-bar.component.camminiditalia';
 interface FakeLang {
   currentLang: string | undefined;
   defaultLang: string | undefined;
+  getCurrentLang: () => string | undefined;
+  getFallbackLang: () => string | undefined;
   instant: (key: string) => string;
   onLangChange: Subject<unknown>;
   onFallbackLangChange: Subject<unknown>;
@@ -59,6 +61,12 @@ describe('WmSearchBarComponent (camminiditalia) — lingua delle opzioni', () =>
     lang = {
       currentLang,
       defaultLang,
+      getCurrentLang() {
+        return this.currentLang;
+      },
+      getFallbackLang() {
+        return this.defaultLang;
+      },
       instant: (key: string) => key,
       onLangChange: new Subject(),
       onFallbackLangChange: new Subject(),

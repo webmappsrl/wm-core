@@ -320,8 +320,8 @@ export class ConfigDetailComponent implements OnDestroy {
    */
   private _resolve(value: Partial<Record<Language, string>> | undefined): string {
     if (!value) return '';
-    const currentLang = this._langSvc.currentLang as Language | undefined;
-    const defaultLang = this._langSvc.defaultLang as Language | undefined;
+    const currentLang = this._langSvc.getCurrentLang() as Language | undefined;
+    const defaultLang = this._langSvc.getFallbackLang() as Language | undefined;
     if (currentLang && value[currentLang]) return value[currentLang];
     if (defaultLang && value[defaultLang]) return value[defaultLang];
     for (const k of Object.keys(value) as Language[]) {

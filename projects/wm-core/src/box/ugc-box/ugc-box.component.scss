@@ -90,6 +90,9 @@ wm-ugc-box {
 
   ion-button {
     position: absolute;
+    // Sopra `.wm-box-title`, che viene dopo nel DOM: quando il box è basso (pannello della mappa
+    // ridotto) il titolo copriva il bottone di upload e il tocco finiva sul titolo.
+    z-index: 2;
     width: 40px;
     height: 40px;
     top: 0;

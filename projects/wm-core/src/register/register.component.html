@@ -6,7 +6,7 @@
 </wm-modal-header>
 
 <ion-content scrollY="false">
-  <form class="wm-registeruser-form"  [formGroup]="registerForm">
+  <form class="wm-registeruser-form" [formGroup]="registerForm">
     <div class="wm-registeruser-field-container">
       <ion-label class="wm-registeruser-label">
         {{ "Nome" | wmtrans }}
@@ -25,11 +25,12 @@
         >
         </ion-input>
       </ion-item>
-      <ng-container *ngIf="!!errorControl.name.errors && (errorControl.name.dirty || errorControl.name.touched)">
-        <span class="wm-registeruser-field-error" *ngIf="errorControl.name.errors?.required">
-          {{ "E' necessario inserire un nome" | wmtrans }}
-        </span>
-      </ng-container>
+      @if (!!errorControl.name.errors && (errorControl.name.dirty || errorControl.name.touched)) {
+      @if (errorControl.name.errors?.required) {
+      <span class="wm-registeruser-field-error">
+        {{ "E' necessario inserire un nome" | wmtrans }}
+      </span>
+      } }
     </div>
 
     <div class="wm-registeruser-field-container">
@@ -50,11 +51,12 @@
         >
         </ion-input>
       </ion-item>
-      <ng-container *ngIf="!!errorControl.surname.errors && (errorControl.surname.dirty || errorControl.surname.touched)">
-        <span class="wm-registeruser-field-error" *ngIf="errorControl.surname.errors?.required">
-          {{ "E' necessario inserire un cognome" | wmtrans }}
-        </span>
-      </ng-container>
+      @if (!!errorControl.surname.errors && (errorControl.surname.dirty ||
+      errorControl.surname.touched)) { @if (errorControl.surname.errors?.required) {
+      <span class="wm-registeruser-field-error">
+        {{ "E' necessario inserire un cognome" | wmtrans }}
+      </span>
+      } }
     </div>
 
     <div class="wm-registeruser-field-container">
@@ -76,26 +78,27 @@
         >
         </ion-input>
       </ion-item>
-      <ng-container *ngIf="!!errorControl.email.errors && (errorControl.email.dirty || errorControl.email.touched)">
-        <span class="wm-registeruser-field-error" *ngIf="errorControl.email.errors?.required">
-          {{ "E' necessario inserire una email" | wmtrans }}
-        </span>
-        <span class="wm-registeruser-field-error" *ngIf="errorControl.email.errors?.email">
-          {{ "L'email inserita non è un'email valida" | wmtrans }}
-        </span>
-      </ng-container>
+      @if (!!errorControl.email.errors && (errorControl.email.dirty || errorControl.email.touched))
+      { @if (errorControl.email.errors?.required) {
+      <span class="wm-registeruser-field-error">
+        {{ "E' necessario inserire una email" | wmtrans }}
+      </span>
+      } @if (errorControl.email.errors?.email) {
+      <span class="wm-registeruser-field-error">
+        {{ "L'email inserita non è un'email valida" | wmtrans }}
+      </span>
+      } }
     </div>
 
-    <div class="wm-registeruser-field-container" *ngIf="false">
+    @if (false) {
+    <div class="wm-registeruser-field-container">
       <ion-label class="wm-registeruser-label">
         {{ "Codice Fiscale" | wmtrans }}
       </ion-label>
-
       <div class="wm-registeruser-extrainfo" (click)="showCfInfo($event)">
         <i class="wm-icon-info"></i>
         {{ "Perché ti chiediamo il CF?" | wmtrans }}
       </div>
-
       <ion-item
         class="wm-registeruser-field"
         [ngClass]="{'wm-registeruser-field-has-error':!!errorControl.cf.errors && (errorControl.cf.dirty || errorControl.cf.touched)}"
@@ -109,12 +112,14 @@
         >
         </ion-input>
       </ion-item>
-      <ng-container *ngIf="!!errorControl.cf.errors && (errorControl.cf.dirty || errorControl.cf.touched)">
-        <span class="wm-registeruser-field-error" *ngIf="errorControl.cf.errors?.pattern">
-          {{ "Il codice fiscale inserito non è valido" | wmtrans }}
-        </span>
-      </ng-container>
+      @if (!!errorControl.cf.errors && (errorControl.cf.dirty || errorControl.cf.touched)) { @if
+      (errorControl.cf.errors?.pattern) {
+      <span class="wm-registeruser-field-error">
+        {{ "Il codice fiscale inserito non è valido" | wmtrans }}
+      </span>
+      } }
     </div>
+    }
 
     <div class="wm-registeruser-field-container">
       <ion-label class="wm-registeruser-label">
@@ -135,14 +140,12 @@
         >
         </ion-input>
       </ion-item>
-      <ng-container *ngIf="!!errorControl.password.errors && (errorControl.password.dirty || errorControl.password.touched)">
-        <span
-          class="wm-registeruser-field-error"
-          *ngIf="errorControl.password.errors?.required"
-        >
-          {{ "E' necessario inserire la password" | wmtrans }}
-        </span>
-      </ng-container>
+      @if (!!errorControl.password.errors && (errorControl.password.dirty ||
+      errorControl.password.touched)) { @if (errorControl.password.errors?.required) {
+      <span class="wm-registeruser-field-error">
+        {{ "E' necessario inserire la password" | wmtrans }}
+      </span>
+      } }
     </div>
 
     <div class="wm-registeruser-field-container">
@@ -164,19 +167,16 @@
         >
         </ion-input>
       </ion-item>
-      <ng-container *ngIf="!!errorControl.confirmPassword.errors && (errorControl.confirmPassword.dirty || errorControl.confirmPassword.touched)">
-        <span
-          class="wm-registeruser-field-error"
-          *ngIf="errorControl.confirmPassword.errors?.required"
-        >
-          {{ "E' necessario confermare la password" | wmtrans }}
-        </span>
-      </ng-container>
-      <ng-container *ngIf="!! registerForm.hasError('notSame')">
-        <span class="wm-registeruser-field-error">
-          {{ "La conferma non corrisponde con la password inserita sopra" | wmtrans }}
-        </span>
-      </ng-container>
+      @if (!!errorControl.confirmPassword.errors && (errorControl.confirmPassword.dirty ||
+      errorControl.confirmPassword.touched)) { @if (errorControl.confirmPassword.errors?.required) {
+      <span class="wm-registeruser-field-error">
+        {{ "E' necessario confermare la password" | wmtrans }}
+      </span>
+      } } @if (!! registerForm.hasError('notSame')) {
+      <span class="wm-registeruser-field-error">
+        {{ "La conferma non corrisponde con la password inserita sopra" | wmtrans }}
+      </span>
+      }
     </div>
 
     <ion-label class="wm-registeruser-policy">
@@ -186,13 +186,19 @@
     </ion-label>
 
     <div class="wm-registeruser-buttoncontainer">
-      <ion-button [disabled]="!(isValid$|async)" (click)="register()" class="webmapp-registeruser-button">
+      <ion-button
+        [disabled]="!(isValid$|async)"
+        (click)="register()"
+        class="webmapp-registeruser-button"
+      >
         {{ "Registrati" | wmtrans }}
       </ion-button>
     </div>
   </form>
 
-  <ion-label *ngIf="showError" class="wm-registeruser-field-error">
+  @if (showError) {
+  <ion-label class="wm-registeruser-field-error">
     {{ "Errore durante la registrazione dell'utente" | wmtrans }}
   </ion-label>
+  }
 </ion-content>

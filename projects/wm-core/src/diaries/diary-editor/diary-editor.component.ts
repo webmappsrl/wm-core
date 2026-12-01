@@ -15,7 +15,7 @@ import {
   ViewEncapsulation,
   inject,
 } from '@angular/core';
-import {AlertController} from '@ionic/angular';
+import {AlertController} from '@ionic/angular/lazy';
 import type {AnyExtension, Editor} from '@tiptap/core';
 import {LangService} from '@wm-core/localization/lang.service';
 import {diaryPlainText, diaryVisibleLength, normalizeDiaryLink, trimDiaryHtml} from '../diary-text.utils';

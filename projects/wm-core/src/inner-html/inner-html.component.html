@@ -1,6 +1,7 @@
-<ng-container *ngIf="html">
-  <div class="dismiss" (click)="dismiss()" *ngIf="enableDismiss">
-    <ion-icon name="close"></ion-icon>
-  </div>
-  <div class="content" [innerHTML]="sanitizer.bypassSecurityTrustHtml(html|wmtrans)"></div>
-</ng-container>
+@if (html) { @if (enableDismiss) {
+<div class="dismiss" (click)="dismiss()">
+  <ion-icon name="close"></ion-icon>
+</div>
+}
+<div class="content" [innerHTML]="sanitizer.bypassSecurityTrustHtml(html|wmtrans)"></div>
+}

@@ -10,7 +10,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import {ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
-import {IonInput} from '@ionic/angular';
+import {IonInput} from '@ionic/angular/lazy';
 import {Store} from '@ngrx/store';
 import {BehaviorSubject, combineLatest, Subject} from 'rxjs';
 import {distinctUntilChanged, takeUntil} from 'rxjs/operators';

@@ -1,4 +1,4 @@
-import {Component, OnInit, ViewEncapsulation} from '@angular/core';
+import {Component, OnInit, ViewEncapsulation, ChangeDetectionStrategy} from '@angular/core';
 
 import {BaseBoxComponent as BBaseBoxComponent} from '../box';
 import {BehaviorSubject} from 'rxjs';
@@ -9,6 +9,7 @@ import {IPOITYPEFILTERBOX} from '../../types/config';
   selector: 'wm-poi-type-filter-box',
   templateUrl: './poi-type-filter-box.component.html',
   styleUrls: ['./poi-type-filter-box.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None,
 })
 export class PoiTypeFilterBoxComponent

@@ -11,13 +11,9 @@
 </ion-header>
 
 <ion-content class="wm-passport-stage-detail">
-  <img
-    *ngIf="showImage"
-    class="wm-passport-stage-detail-photo"
-    [src]="stage.image"
-    alt=""
-    (error)="onImageError()"
-  />
+  @if (showImage) {
+  <img class="wm-passport-stage-detail-photo" [src]="stage.image" alt="" (error)="onImageError()" />
+  }
 
   <h2 class="wm-passport-stage-detail-title">{{ title }}</h2>
 
@@ -31,41 +27,40 @@
       {{ chipLabel }}
     </span>
 
-    <button
-      *ngIf="shareable"
-      type="button"
-      class="wm-passport-stage-detail-share"
-      (click)="openSharePreview()"
-    >
+    @if (shareable) {
+    <button type="button" class="wm-passport-stage-detail-share" (click)="openSharePreview()">
       <ion-icon name="share-social-outline" aria-hidden="true"></ion-icon>
       <span>{{ 'Condividi' | wmtrans }}</span>
     </button>
+    }
   </div>
 
-  <div *ngIf="showDistance" class="wm-passport-stage-detail-row">
+  @if (showDistance) {
+  <div class="wm-passport-stage-detail-row">
     <span class="wm-passport-stage-detail-row-label">{{ 'Lunghezza' | wmtrans }}</span>
     <span class="wm-passport-stage-detail-row-value">{{ stage.distance }} Km</span>
   </div>
-
-  <div *ngIf="showAscent" class="wm-passport-stage-detail-row">
+  } @if (showAscent) {
+  <div class="wm-passport-stage-detail-row">
     <span class="wm-passport-stage-detail-row-label">{{ 'ascent' | wmtrans }}</span>
     <span class="wm-passport-stage-detail-row-value">{{ stage.ascent }} m</span>
   </div>
-
-  <div *ngIf="showDescent" class="wm-passport-stage-detail-row">
+  } @if (showDescent) {
+  <div class="wm-passport-stage-detail-row">
     <span class="wm-passport-stage-detail-row-label">{{ 'descent' | wmtrans }}</span>
     <span class="wm-passport-stage-detail-row-value">{{ stage.descent }} m</span>
   </div>
+  }
 
   <!-- diario di questa tappa (oc:8169): form e dettaglio restano nella modale, con il suo guard -->
   <wm-diaries-section
     class="wm-diaries-gutter"
     layout="list"
     title="Il mio diario di questa tappa"
-    [ecTrackId]="stage?.trackId"
-    [layerId]="host?.layerId"
+    [ecTrackId]="$safeNavigationMigration(stage?.trackId)"
+    [layerId]="$safeNavigationMigration(host?.layerId)"
     [contextLabel]="contextLabel"
-    [nav]="host?.nav"
+    [nav]="$safeNavigationMigration(host?.nav)"
     [guardHost]="host"
   ></wm-diaries-section>
 </ion-content>

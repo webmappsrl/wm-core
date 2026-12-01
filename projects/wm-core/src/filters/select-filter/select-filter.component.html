@@ -1,73 +1,64 @@
-<ng-container *ngIf="filterName === 'poi_types';else track">
-  <ion-accordion [value]="filterName">
-    <ion-item slot="header" color="light">
-      <ion-label> {{filter.name|wmtrans}} </ion-label>
-      <span class="wm-filters-count" *ngIf="parent?.countPois$|async as countPois"
-        >{{countPois}}
-      </span>
-    </ion-item>
-    <div class="ion-padding" slot="content">
-      <div class="chip-list">
-        <ng-container *ngIf="parent?.poisStats$|async as poisStats">
-          <ng-container *ngIf="parent.poiFilters$|async as poiFilters">
-            <ng-container *ngFor="let option of filter.options| orderedBySelection:(poiFilters)">
-              <ion-chip
-                *ngIf="isPoiOptionVisible(option.identifier, poisStats, poiFilters)"
-                outline="true"
-                (click)="addPoiFilter(option)"
-                color="{{option.identifier|isSelected:(poiFilters)}}"
-              >
-                <ng-container
-                  *ngIf="(option?.icon_name != null) || (option?.icon != null); else imgT"
-                >
-                  <wm-icon [iconData]="option" [useColor]="false"></wm-icon>
-                </ng-container>
-                <ng-template #imgT>
-                  <img [src]="option.identifier" />
-                </ng-template>
-                <ion-label>{{option.name|wmtrans}}</ion-label>
-                <span class="wm-filters-count">
-                  {{ option.identifier|wmhowmany:poisStats}}
-                </span>
-              </ion-chip>
-            </ng-container>
-          </ng-container>
-        </ng-container>
-      </div>
+@if (filterName === 'poi_types') {
+<ion-accordion [value]="filterName">
+  <ion-item slot="header" color="light">
+    <ion-label> {{filter.name|wmtrans}} </ion-label>
+    @if ($safeNavigationMigration(parent?.countPois$)|async; as countPois) {
+    <span class="wm-filters-count">{{countPois}} </span>
+    }
+  </ion-item>
+  <div class="ion-padding" slot="content">
+    <div class="chip-list">
+      @if ($safeNavigationMigration(parent?.poisStats$)|async; as poisStats) { @if
+      (parent.poiFilters$|async; as poiFilters) { @for (option of filter.options|
+      orderedBySelection:(poiFilters); track option) { @if (isPoiOptionVisible(option.identifier,
+      poisStats, poiFilters)) {
+      <ion-chip
+        outline="true"
+        (click)="addPoiFilter(option)"
+        color="{{option.identifier|isSelected:(poiFilters)}}"
+      >
+        @if ((option?.icon_name != null) || (option?.icon != null)) {
+        <wm-icon [iconData]="option" [useColor]="false"></wm-icon>
+        } @else {
+        <img [src]="option.identifier" />
+        }
+        <ion-label>{{option.name|wmtrans}}</ion-label>
+        <span class="wm-filters-count">
+          {{ option.identifier|wmhowmany:poisStats}}
+        </span>
+      </ion-chip>
+      } } } }
     </div>
-  </ion-accordion>
-</ng-container>
-<ng-template #track>
-  <ng-container *ngIf="parent.trackStats$|async as trackStats">
-    <ng-container *ngIf="parent.trackFilters$|async as trackFilters">
-      <ion-accordion [value]="filterName">
-        <ion-item slot="header" color="light">
-          <ion-label> {{filter.name|wmtrans}}</ion-label>
-          <span
-            class="wm-filters-count"
-            *ngIf="parent.countTracks$|async as countTracks"
-            >{{countTracks}}</span
-          >
-        </ion-item>
-        <div class="ion-padding" slot="content">
-          <div class="chip-list">
-            <ng-container *ngFor="let option of filter.options | orderedBySelection:(trackFilters)">
-              <ion-chip
-                outline="true"
-                (click)="parent.addTrackFilter(option,filter.taxonomy)"
-                color="{{option.identifier|isSelected:(trackFilters)}}"
-                *ngIf="option.identifier|wmhowmany:trackStats as count"
-              >
-                <wm-icon *ngIf="option.icon_name != null || option.icon != null" [iconData]="option"></wm-icon>
-                <ion-label>{{option.name|wmtrans}}</ion-label>
-                <span class="wm-filters-count">
-                  {{count}}
-                </span>
-              </ion-chip>
-            </ng-container>
-          </div>
-        </div>
-      </ion-accordion>
-    </ng-container>
-  </ng-container>
-</ng-template>
+  </div>
+</ion-accordion>
+} @else { @if (parent.trackStats$|async; as trackStats) { @if (parent.trackFilters$|async; as
+trackFilters) {
+<ion-accordion [value]="filterName">
+  <ion-item slot="header" color="light">
+    <ion-label> {{filter.name|wmtrans}}</ion-label>
+    @if (parent.countTracks$|async; as countTracks) {
+    <span class="wm-filters-count">{{countTracks}}</span>
+    }
+  </ion-item>
+  <div class="ion-padding" slot="content">
+    <div class="chip-list">
+      @for (option of filter.options | orderedBySelection:(trackFilters); track option) { @if
+      (option.identifier|wmhowmany:trackStats; as count) {
+      <ion-chip
+        outline="true"
+        (click)="parent.addTrackFilter(option,filter.taxonomy)"
+        color="{{option.identifier|isSelected:(trackFilters)}}"
+      >
+        @if (option.icon_name != null || option.icon != null) {
+        <wm-icon [iconData]="option"></wm-icon>
+        }
+        <ion-label>{{option.name|wmtrans}}</ion-label>
+        <span class="wm-filters-count">
+          {{count}}
+        </span>
+      </ion-chip>
+      } }
+    </div>
+  </div>
+</ion-accordion>
+} } }

@@ -1,27 +1,22 @@
 <!-- Esiste una copia di questo template per camminiditalia (layer-box.component.camminiditalia.html, oc:8701):
-     una correzione qui va riportata a mano anche lì. -->
-<div class="wm-box" (click)="onClick()" *ngIf="data && data.layer">
+una correzione qui va riportata a mano anche lì. -->
+@if (data && data.layer) {
+<div class="wm-box" (click)="onClick()">
   <div
     class="color"
     [ngStyle]="{'background-color':data.layer.style?.color?data.layer.style.color:''}"
   ></div>
-  <div
-    class="wm-box-icon"
-    *ngIf="data.icon as icon"
-    appBuildSvg
-    [svg]="icon"
-    [color]="data.color"
-  ></div>
+  @if (data.icon; as icon) {
+  <div class="wm-box-icon" appBuildSvg [svg]="icon" [color]="data.color"></div>
+  }
   <wm-img
     class="webmapp-card-big-image-container wm-result-img"
     [src]="data.layer.feature_image"
     size="225x100"
   >
-    <wm-img
-      *ngIf="data.layer.logo_image | hasLogo"
-      class="wm-layer-box-logo-overlay"
-      [src]="data.layer.logo_image"
-    ></wm-img>
+    @if (data.layer.logo_image | hasLogo) {
+    <wm-img class="wm-layer-box-logo-overlay" [src]="data.layer.logo_image"></wm-img>
+    }
   </wm-img>
   <div class="wm-box-title">{{data.layer.title??data.title | wmtrans}}</div>
   <div
@@ -30,26 +25,27 @@
     [class.wm-layer-box-badge-combo--interactive]="favoriteInteractive && (showFavoriteHeart$|async)"
     (click)="onFavoriteClick($event)"
   >
+    @if (showBadge) {
     <wm-layer-features-counter-badge
-      *ngIf="showBadge"
-      [layerId]="data.layer?.id"
+      [layerId]="$safeNavigationMigration(data.layer?.id)"
       [useTotal]="useTotal"
     ></wm-layer-features-counter-badge>
-    <ng-container *ngIf="showFavoriteHeart$|async">
-      <span class="wm-layer-box-favorite-divider"></span>
-      <i
-        class="wm-layer-box-favorite"
-        [class.wm-layer-box-favorite--interactive]="favoriteInteractive"
-        [class.wm-layer-box-favorite--disabled]="favoriteInteractive && isTogglingFavorite"
-        [attr.aria-label]="favoriteInteractive
+    } @if (showFavoriteHeart$|async) {
+    <span class="wm-layer-box-favorite-divider"></span>
+    <i
+      class="wm-layer-box-favorite"
+      [class.wm-layer-box-favorite--interactive]="favoriteInteractive"
+      [class.wm-layer-box-favorite--disabled]="favoriteInteractive && isTogglingFavorite"
+      [attr.aria-label]="favoriteInteractive
           ? ((isFavorite$|async) ? ('Rimuovi dai preferiti'|wmtrans) : ('Aggiungi ai preferiti'|wmtrans))
           : ((isFavorite$|async) ? ('Preferito'|wmtrans) : ('Non preferito'|wmtrans))"
-        [ngClass]="{
+      [ngClass]="{
           'icon-fill-heart': isFavorite$|async,
           'icon-outline-heart': !(isFavorite$|async)
         }"
-      ></i>
-    </ng-container>
+    ></i>
+    }
   </div>
   <ng-content></ng-content>
 </div>
+}

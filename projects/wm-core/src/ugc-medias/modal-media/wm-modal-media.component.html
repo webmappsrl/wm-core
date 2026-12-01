@@ -3,7 +3,8 @@
 <button class="wm-modal-media-close" (click)="closeMediaEVT.emit()">
   <i class="icon-outline-close"></i>
 </button>
-<span class="wm-modal-media-header" *ngIf="showArrow">
+@if (showArrow) {
+<span class="wm-modal-media-header">
   <button class="wm-modal-media-left" (click)="prevMediaEVT.emit()">
     <i class="icon-outline-arrow-left"></i>
   </button>
@@ -11,3 +12,4 @@
     <i class="icon-outline-arrow-right"></i>
   </button>
 </span>
+}

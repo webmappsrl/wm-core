@@ -5,7 +5,7 @@ import {closeUgc} from '../user-activity/user-activity.action';
 import * as AuthActions from './auth.actions';
 import {AuthService} from './auth.service';
 import {Injectable} from '@angular/core';
-import {AlertController} from '@ionic/angular';
+import {AlertController} from '@ionic/angular/lazy';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {Action, Store} from '@ngrx/store';
 import {LangService} from '@wm-core/localization/lang.service';

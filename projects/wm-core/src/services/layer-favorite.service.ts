@@ -1,7 +1,7 @@
 import {HttpClient} from '@angular/common/http';
 import {Inject, Injectable, Optional} from '@angular/core';
 import {Store} from '@ngrx/store';
-import {ToastController} from '@ionic/angular';
+import {ToastController} from '@ionic/angular/lazy';
 import {EnvironmentService} from '@wm-core/services/environment.service';
 import {LangService} from '@wm-core/localization/lang.service';
 import {isLogged} from '@wm-core/store/auth/auth.selectors';

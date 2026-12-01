@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import {HttpErrorResponse} from '@angular/common/http';
 import {FormControl, FormGroup} from '@angular/forms';
-import {AlertController, ToastController} from '@ionic/angular';
+import {AlertController, ToastController} from '@ionic/angular/lazy';
 import {Store} from '@ngrx/store';
 import {Photo} from '@capacitor/camera';
 import {Subscription, firstValueFrom} from 'rxjs';

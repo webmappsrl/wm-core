@@ -18,7 +18,7 @@ describe('SearchBoxComponent (camminiditalia) — chip del passaporto (oc:8701)'
 
   function create(data: unknown, inCarousel = false): SearchBoxComponent {
     const store = {select: (sel: unknown) => (sel === ugcOpened ? ugc$ : of(null))} as any;
-    const langSvc = {onLangChange: of(), currentLang: 'it'} as any;
+    const langSvc = {onLangChange: of(), getCurrentLang: () => 'it'} as any;
     passportSvc = {stageIndex$: jasmine.createSpy('stageIndex$').and.returnValue(index$)};
     const el = {nativeElement: {closest: (sel: string) => (inCarousel && sel === 'wm-features-in-viewport' ? {} : null)}};
     const cmp = new SearchBoxComponent(
@@ -108,7 +108,7 @@ describe('SearchBoxComponent (camminiditalia) — template del chip (oc:8701)', 
       declarations: [SearchBoxComponent, ...FAKE_BOX_PIPES],
       providers: [
         {provide: Store, useValue: {select: () => of(false)}},
-        {provide: LangService, useValue: {onLangChange: of(), currentLang: 'it'}},
+        {provide: LangService, useValue: {onLangChange: of(), getCurrentLang: () => 'it'}},
         {provide: PassportService, useValue: {stageIndex$: () => index$}},
       ],
       schemas: [NO_ERRORS_SCHEMA],

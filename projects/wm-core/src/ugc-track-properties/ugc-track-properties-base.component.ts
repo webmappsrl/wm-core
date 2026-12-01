@@ -10,7 +10,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import {WmSwiperComponent} from '@wm-core/swiper/swiper.component';
-import {AlertController, IonContent} from '@ionic/angular';
+import {AlertController, IonContent} from '@ionic/angular/lazy';
 import {Store} from '@ngrx/store';
 import {BehaviorSubject, from, Observable, Subject} from 'rxjs';
 import {map, take, takeUntil, tap} from 'rxjs/operators';
@@ -152,12 +152,12 @@ export abstract class UgcTrackPropertiesBaseComponent
     this._destroy$.complete();
   }
 
-  @HostListener('document:keydown.Escape', ['$event'])
+  @HostListener('document:keydown.Escape')
   public close(): void {
     this.currentImage$.next(null);
   }
 
-  @HostListener('keydown.ArrowRight', ['$event'])
+  @HostListener('keydown.ArrowRight')
   public next(): void {
     const swiper = this.slider?.swiper;
     if (swiper) {
@@ -165,7 +165,7 @@ export abstract class UgcTrackPropertiesBaseComponent
     }
   }
 
-  @HostListener('keydown.ArrowLeft', ['$event'])
+  @HostListener('keydown.ArrowLeft')
   public prev(): void {
     const swiper = this.slider?.swiper;
     if (swiper) {

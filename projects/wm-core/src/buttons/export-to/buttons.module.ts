@@ -1,6 +1,6 @@
 import {CommonModule} from '@angular/common';
 import {NgModule} from '@angular/core';
-import {IonicModule} from '@ionic/angular';
+import {IonicModule} from '@ionic/angular/lazy';
 
 import {ExportToBtnComponent} from './export-to.component';
 import {WmSharedModule} from '@wm-core/shared/shared.module';

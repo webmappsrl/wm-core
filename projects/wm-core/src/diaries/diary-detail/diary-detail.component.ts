@@ -9,7 +9,7 @@ import {
   ViewEncapsulation,
   inject,
 } from '@angular/core';
-import {AlertController, ToastController} from '@ionic/angular';
+import {AlertController, ToastController} from '@ionic/angular/lazy';
 import {Store} from '@ngrx/store';
 import {BehaviorSubject, Observable, combineLatest, firstValueFrom, of} from 'rxjs';
 import {catchError, distinctUntilChanged, map, startWith, switchMap} from 'rxjs/operators';
@@ -373,7 +373,7 @@ export class WmDiaryDetailComponent implements OnInit, OnDestroy {
     params: UgcTrackStatsParams,
     progress: PassportProgress | null = null,
   ): DiaryDetailVm {
-    const lang = this._langSvc.currentLang;
+    const lang = this._langSvc.getCurrentLang();
     const ugcRows = (diary.ugcTrackIds ?? []).map(id =>
       this._toUgcRow(
         id,

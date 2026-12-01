@@ -1,5 +1,5 @@
 import {ChangeDetectionStrategy, Component, Input, ViewEncapsulation} from '@angular/core';
-import {ModalController} from '@ionic/angular';
+import {ModalController} from '@ionic/angular/lazy';
 import {select, Store} from '@ngrx/store';
 import {from, Observable, of} from 'rxjs';
 import {concatMap, switchMap} from 'rxjs/operators';

@@ -11,19 +11,23 @@ export interface RelatedUrlEntry {
   standalone: false,
   selector: 'wm-related-urls',
   template: `
-    <ion-list *ngIf="entries.length > 0">
-      <ion-item
-        *ngFor="let entry of entries"
-        [href]="entry.url"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-          <i class="icon-outline-globe" slot="start"></i>
-          <ion-label>{{entry.label}}</ion-label>
-      </ion-item>
-    </ion-list>
-`,
-  styles: [`
+    @if (entries.length > 0) {
+      <ion-list>
+        @for (entry of entries; track entry) {
+          <ion-item
+            [href]="entry.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            >
+            <i class="icon-outline-globe" slot="start"></i>
+            <ion-label>{{entry.label}}</ion-label>
+          </ion-item>
+        }
+      </ion-list>
+    }
+    `,
+  styles: [
+    `
     ion-list {
       padding: 0;
       ion-item {
@@ -36,7 +40,8 @@ export interface RelatedUrlEntry {
         }
       }
     }
-  `],
+  `,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WmRelatedUrlsComponent {

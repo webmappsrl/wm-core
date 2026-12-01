@@ -126,7 +126,7 @@ import {
   ugcPoiFeatures,
   ugcTracksFeatures,
 } from '@wm-core/store/features/ugc/ugc.selector';
-import {AlertController, ModalController} from '@ionic/angular';
+import {AlertController, ModalController} from '@ionic/angular/lazy';
 import {WmMapLayerDirective, WmMapTrackRelatedPoisDirective} from '@map-core/directives';
 import {isLogged} from '@wm-core/store/auth/auth.selectors';
 import {WmMapComponent} from '@map-core/components';
@@ -363,13 +363,13 @@ export class WmGeoboxMapComponent implements AfterViewInit, OnDestroy {
     // tracce vanno ridisegnate. use() emette onLangChange anche con la lingua già in uso (per
     // esempio useSavedLang() all'apertura del selettore), quindi si ridisegna solo su un cambio
     // reale: distinctUntilChanged, e skip(1) scarta soltanto il valore iniziale. Il valore iniziale
-    // può essere undefined: alla prima visita, senza wm-lang in localStorage, nessuno chiama use()
-    // e currentLang non c'è. Per questo niente filter sui null: scarterebbe lo startWith e skip(1)
+    // può essere null: alla prima visita, senza wm-lang in localStorage, nessuno chiama use()
+    // e getCurrentLang() non ha un valore. Per questo niente filter sui null: scarterebbe lo startWith e skip(1)
     // si mangerebbe il primo cambio di lingua dell'utente. Al massimo un ridisegno in più al primo
     // use() programmatico. Sta qui e non in map-core perché è wm-core a conoscere la lingua.
     const languageChanged$ = this._langService.onLangChange.pipe(
       map(event => event.lang),
-      startWith(this._langService.currentLang),
+      startWith(this._langService.getCurrentLang()),
       distinctUntilChanged(),
       skip(1),
     );

@@ -1,7 +1,7 @@
 import {LangService} from '../localization/lang.service';
 
 /** Ciò che serve della `LangService` per tradurre un valore. */
-export type WmTranslator = Pick<LangService, 'currentLang' | 'defaultLang' | 'instant'>;
+export type WmTranslator = Pick<LangService, 'getCurrentLang' | 'getFallbackLang' | 'instant'>;
 
 /**
  * Traduzione di un valore come la fa la pipe `wmtrans` (oc:8703, estratta per riusarla nel
@@ -14,8 +14,8 @@ export type WmTranslator = Pick<LangService, 'currentLang' | 'defaultLang' | 'in
  * @returns Il testo tradotto, vuoto se il valore è vuoto.
  */
 export function wmTranslate(value: any, lang: WmTranslator, ...args: unknown[]): string {
-  const currentLang = lang.currentLang;
-  const defaultLang = lang.defaultLang;
+  const currentLang = lang.getCurrentLang();
+  const defaultLang = lang.getFallbackLang();
 
   if (value) {
     if (currentLang && value[currentLang]) return value[currentLang];

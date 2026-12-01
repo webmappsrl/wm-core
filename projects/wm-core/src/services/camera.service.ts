@@ -14,7 +14,7 @@ import {
 } from '@capacitor/camera';
 import {Capacitor} from '@capacitor/core';
 import {Directory, Filesystem, GetUriResult} from '@capacitor/filesystem';
-import {ActionSheetController} from '@ionic/angular';
+import {ActionSheetController} from '@ionic/angular/lazy';
 import {LangService} from '@wm-core/localization/lang.service';
 import {Location} from '@wm-core/types/location';
 import {saveImg} from '@wm-core/utils/localForage';

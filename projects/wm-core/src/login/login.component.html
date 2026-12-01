@@ -29,14 +29,16 @@
           formControlName="email"
         ></ion-input>
       </ion-item>
-      <ng-container *ngIf="(submitted$|async) && !!errorControl.email.errors">
-        <span class="wm-login-field-error" *ngIf="errorControl.email.errors?.required">
-          {{ "L'e-mail è obbligatoria" | wmtrans }}
-        </span>
-        <span class="wm-login-field-error" *ngIf="errorControl.email.errors?.email">
-          {{ "Hai inserito un'e-mail non valida" | wmtrans }}
-        </span>
-      </ng-container>
+      @if ((submitted$|async) && !!errorControl.email.errors) { @if
+      (errorControl.email.errors?.required) {
+      <span class="wm-login-field-error">
+        {{ "L'e-mail è obbligatoria" | wmtrans }}
+      </span>
+      } @if (errorControl.email.errors?.email) {
+      <span class="wm-login-field-error">
+        {{ "Hai inserito un'e-mail non valida" | wmtrans }}
+      </span>
+      } }
     </div>
     <div class="wm-login-field-container">
       <ion-label class="wm-login-label">
@@ -60,11 +62,12 @@
           <ion-icon [name]="(showPassword$|async) ? 'eye-off-outline' : 'eye-outline'"> </ion-icon>
         </ion-button>
       </ion-item>
-      <ng-container *ngIf="(submitted$|async) && !!errorControl.password.errors">
-        <span class="wm-login-field-error" *ngIf="errorControl.password.errors?.required">
-          {{ "La password è obbligatoria" | wmtrans }}
-        </span>
-      </ng-container>
+      @if ((submitted$|async) && !!errorControl.password.errors) { @if
+      (errorControl.password.errors?.required) {
+      <span class="wm-login-field-error">
+        {{ "La password è obbligatoria" | wmtrans }}
+      </span>
+      } }
     </div>
     <div class="wm-login-buttons-container">
       <button class="wm-login-submit-button">

@@ -42,6 +42,12 @@ describe('WmPassportStampsComponent (oc:8703)', () => {
     const lang = {
       currentLang: 'en',
       defaultLang: 'it',
+      getCurrentLang() {
+        return this.currentLang;
+      },
+      getFallbackLang() {
+        return this.defaultLang;
+      },
       instant: (key: string, params?: Record<string, unknown>) =>
         Object.entries(params ?? {}).reduce((t, [k, v]) => t.replace(`{{${k}}}`, `${v}`), key),
     } as any;

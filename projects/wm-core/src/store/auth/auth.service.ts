@@ -8,7 +8,7 @@ import {APP} from '@wm-types/config';
 import {confAPP, confPRIVACY} from '@wm-core/store/conf/conf.selector';
 import {switchMap, take} from 'rxjs/operators';
 import {LangService} from '@wm-core/localization/lang.service';
-import {AlertController, ModalController} from '@ionic/angular';
+import {AlertController, ModalController} from '@ionic/angular/lazy';
 import {updateUserPrivacy} from './auth.actions';
 import {WmInnerHtmlComponent} from '@wm-core/inner-html/inner-html.component';
 import {DEFAULT_PRIVACY_POLICY_URL} from '@wm-core/constants/links';

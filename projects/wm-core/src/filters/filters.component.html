@@ -1,65 +1,60 @@
-<ng-container *ngIf="confFILTERS$|async as confFilters">
-  <div class="filter-button" (click)="filterBtnClick()">
-    {{'Filtri'|wmtrans}}
-    <ion-icon name="options-outline"></ion-icon>
-    <span class="dot" *ngIf="(countSelectedFilters$|async)>0"></span>
-  </div>
-  <ion-list class="wm-filter-content" lines="none" *ngIf="toggle$|async">
-    <ng-container *ngIf="(countSelectedFilters$|async) as countSelectedFilters">
-      <ng-container *ngIf="countSelectedFilters>0">
-        <ion-item>
-          <ion-grid [fixed]="true">
-            <ion-row>
-              <ion-col>
-                <span class="wm-filters-title">
-                  {{'Filtri attivi'|wmtrans}}
-                </span>
-                <span class="wm-filters-count">{{countSelectedFilters}}</span></ion-col
-              >
-              <ion-col size="auto"
-                ><ion-button
-                  class="wm-reset-filters"
-                  (click)="resetFilters()"
-                  >{{'Reset filtri'|wmtrans}}</ion-button
-                ></ion-col
-              >
-            </ion-row>
-          </ion-grid>
-        </ion-item>
-        <ion-item class="wm-selected-filters">
-          <ng-container *ngFor="let f of poiFilters$|async">
-            <ion-chip class="wm-active-filter" (click)="removePoiFilter(f)">
-              <ng-container *ngIf="f?.icon_name != null || f?.icon != null;else imgT">
-                <wm-icon [iconData]="f"></wm-icon>
-              </ng-container>
-              <ng-template #imgT>
-                <img [src]="f.identifier" />
-              </ng-template>
-              <ion-label class="wm-label">{{f.name|wmtrans}}</ion-label>
-              <ion-icon name="close"></ion-icon>
-            </ion-chip>
-          </ng-container>
-          <ng-container *ngFor="let f of trackFilters$|async">
-            <ion-chip class="wm-active-filter" (click)="removeTrackFilter(f)">
-              <wm-icon [iconData]="f"></wm-icon>
-              <ion-label>{{f.name|wmtrans}}{{f|wmUnits}}</ion-label>
-              <ion-icon name="close"></ion-icon>
-            </ion-chip>
-          </ng-container>
-        </ion-item>
-      </ng-container>
-    </ng-container>
-
-    <ion-accordion-group>
-      <ng-container *ngFor="let filter of confFilters|keyvalue">
-        <wm-select-filter
-          *ngIf="(filter.value|wmAsAny).type == 'select'"
-          [filter]="filter.value"
-          [filterName]="filter.key"
-        ></wm-select-filter>
-        <wm-slider-filter *ngIf="(filter.value|wmAsAny).type == 'slider'" [filter]="filter.value">
-        </wm-slider-filter>
-      </ng-container>
-    </ion-accordion-group>
-  </ion-list>
-</ng-container>
+@if (confFILTERS$|async; as confFilters) {
+<div class="filter-button" (click)="filterBtnClick()">
+  {{'Filtri'|wmtrans}}
+  <ion-icon name="options-outline"></ion-icon>
+  @if ((countSelectedFilters$|async)>0) {
+  <span class="dot"></span>
+  }
+</div>
+@if (toggle$|async) {
+<ion-list class="wm-filter-content" lines="none">
+  @if ((countSelectedFilters$|async); as countSelectedFilters) { @if (countSelectedFilters>0) {
+  <ion-item>
+    <ion-grid [fixed]="true">
+      <ion-row>
+        <ion-col>
+          <span class="wm-filters-title">
+            {{'Filtri attivi'|wmtrans}}
+          </span>
+          <span class="wm-filters-count">{{countSelectedFilters}}</span></ion-col
+        >
+        <ion-col size="auto"
+          ><ion-button
+            class="wm-reset-filters"
+            (click)="resetFilters()"
+            >{{'Reset filtri'|wmtrans}}</ion-button
+          ></ion-col
+        >
+      </ion-row>
+    </ion-grid>
+  </ion-item>
+  <ion-item class="wm-selected-filters">
+    @for (f of poiFilters$|async; track f) {
+    <ion-chip class="wm-active-filter" (click)="removePoiFilter(f)">
+      @if (f?.icon_name != null || f?.icon != null) {
+      <wm-icon [iconData]="f"></wm-icon>
+      } @else {
+      <img [src]="f.identifier" />
+      }
+      <ion-label class="wm-label">{{f.name|wmtrans}}</ion-label>
+      <ion-icon name="close"></ion-icon>
+    </ion-chip>
+    } @for (f of trackFilters$|async; track f) {
+    <ion-chip class="wm-active-filter" (click)="removeTrackFilter(f)">
+      <wm-icon [iconData]="f"></wm-icon>
+      <ion-label>{{f.name|wmtrans}}{{f|wmUnits}}</ion-label>
+      <ion-icon name="close"></ion-icon>
+    </ion-chip>
+    }
+  </ion-item>
+  } }
+  <ion-accordion-group>
+    @for (filter of confFilters|keyvalue; track filter) { @if ((filter.value|wmAsAny).type ==
+    'select') {
+    <wm-select-filter [filter]="filter.value" [filterName]="filter.key"></wm-select-filter>
+    } @if ((filter.value|wmAsAny).type == 'slider') {
+    <wm-slider-filter [filter]="filter.value"> </wm-slider-filter>
+    } }
+  </ion-accordion-group>
+</ion-list>
+} }

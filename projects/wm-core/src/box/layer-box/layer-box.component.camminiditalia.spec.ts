@@ -91,7 +91,7 @@ describe('LayerBoxComponent (camminiditalia) — template dell\'anello (oc:8701)
       declarations: [LayerBoxComponent, ...FAKE_BOX_PIPES],
       providers: [
         {provide: Store, useValue: {select: () => of(false)}},
-        {provide: LangService, useValue: {onLangChange: of()}},
+        {provide: LangService, useValue: {getCurrentLang: () => null, getFallbackLang: () => null, onLangChange: of()}},
         {provide: LayerFavoriteService, useValue: {isFavorite$: () => of(false)}},
         {provide: PassportService, useValue: {passportRoutes$: () => routes$}},
       ],

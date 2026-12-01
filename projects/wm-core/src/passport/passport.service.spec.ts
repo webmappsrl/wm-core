@@ -16,7 +16,7 @@ describe('PassportService (oc:8166, oc:8676)', () => {
 
   function create(logged = true, currentLang: string | undefined = 'it'): PassportService {
     const store = {select: (sel: unknown) => (sel === isLogged ? of(logged) : of(null))} as any;
-    return new PassportService(store, http as any, {origin: ORIGIN} as any, {currentLang} as any);
+    return new PassportService(store, http as any, {origin: ORIGIN} as any, {getCurrentLang: () => currentLang} as any);
   }
 
   /** Service con risposte per URL e senza listener `resume` vero. */
@@ -145,7 +145,7 @@ describe('PassportService (oc:8166, oc:8676)', () => {
     it("al logout dimentica l'ultimo valore: un altro utente non vede le tappe del precedente", () => {
       const logged$ = new BehaviorSubject(true);
       const store = {select: () => logged$} as any;
-      const svc = new PassportService(store, http as any, {origin: ORIGIN} as any, {currentLang: 'it'} as any);
+      const svc = new PassportService(store, http as any, {origin: ORIGIN} as any, {getCurrentLang: () => 'it'} as any);
       spyOn<any>(svc, '_addResumeListener').and.returnValue(new Promise(() => {}));
       answer({40: LAYER_40_PROGRESS});
       svc.progress$(40).subscribe().unsubscribe();
@@ -491,7 +491,7 @@ describe('PassportService (oc:8166, oc:8676)', () => {
     function createLogged(logged$: BehaviorSubject<boolean>): PassportService {
       const store = {select: (sel: unknown) => (sel === isLogged ? logged$ : of(null))} as any;
       const svc = new PassportService(store, http as any, {origin: ORIGIN} as any, {
-        currentLang: 'it',
+        getCurrentLang: () => 'it',
       } as any);
       spyOn<any>(svc, '_addResumeListener').and.returnValue(new Promise(() => {}));
       return svc;
@@ -602,7 +602,7 @@ describe('PassportService (oc:8166, oc:8676)', () => {
 
     function createLogged(logged$: BehaviorSubject<boolean>): PassportService {
       const store = {select: (sel: unknown) => (sel === isLogged ? logged$ : of(null))} as any;
-      const svc = new PassportService(store, http as any, {origin: ORIGIN} as any, {currentLang: 'it'} as any);
+      const svc = new PassportService(store, http as any, {origin: ORIGIN} as any, {getCurrentLang: () => 'it'} as any);
       spyOn<any>(svc, '_addResumeListener').and.returnValue(new Promise(() => {}));
       return svc;
     }

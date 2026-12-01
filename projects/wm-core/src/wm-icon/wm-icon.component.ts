@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {icons} from '@wm-core/store/icons/icons.selector';
 import {ICONS} from '@wm-types/config';
@@ -8,18 +8,25 @@ import {Observable} from 'rxjs';
   selector: 'wm-icon',
   standalone: false,
   template: `
-  <ng-container *ngIf="icons$ | async as icons; else legacyIcon">
-    <div
-      appBuildSvg
-      *ngIf="icons?.[iconData?.icon_name] as icon; else legacyIcon"
-      [svg]="icon"
-      [color]="useColor ? iconData?.color : null"
-    ></div>
-  </ng-container>
-    <ng-template #legacyIcon>
-      <div appBuildSvg *ngIf="iconData?.icon != null" [svg]="iconData.icon" [color]="useColor ? iconData?.color : null"></div>
-    </ng-template>
+  @if (icons$ | async; as icons) {
+    @if (icons?.[iconData?.icon_name]; as icon) {
+      <div
+        appBuildSvg
+        [svg]="icon"
+        [color]="useColor ? $safeNavigationMigration(iconData?.color) : null"
+      ></div>
+    } @else {
+      @if (iconData?.icon != null) {
+        <div appBuildSvg [svg]="iconData.icon" [color]="useColor ? $safeNavigationMigration(iconData?.color) : null"></div>
+      }
+    }
+  } @else {
+    @if (iconData?.icon != null) {
+      <div appBuildSvg [svg]="iconData.icon" [color]="useColor ? $safeNavigationMigration(iconData?.color) : null"></div>
+    }
+  }
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [],
 })
 export class WmIconComponent {

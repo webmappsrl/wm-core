@@ -65,7 +65,7 @@ import {
   saveUgcPoi,
   saveUgcTrack,
 } from '@wm-core/utils/localForage';
-import {AlertController} from '@ionic/angular';
+import {AlertController} from '@ionic/angular/lazy';
 import {LangService} from '@wm-core/localization/lang.service';
 import {UrlHandlerService} from '@wm-core/services/url-handler.service';
 import {areFeatureGeometriesEqual} from '@wm-core/utils/features';

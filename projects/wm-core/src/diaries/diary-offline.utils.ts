@@ -1,5 +1,5 @@
 import {HttpErrorResponse} from '@angular/common/http';
-import {ToastController} from '@ionic/angular';
+import {ToastController} from '@ionic/angular/lazy';
 import {LangService} from '@wm-core/localization/lang.service';
 
 /** Messaggio dei tocchi che servono la rete (crea, modifica, elimina) fatti offline (oc:8169). */

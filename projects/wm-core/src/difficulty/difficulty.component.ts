@@ -9,20 +9,21 @@ export const MIN_DIFFICULTY = 1;
   standalone: false,
   selector: 'wm-difficulty',
   template: `
-    <ng-container *ngIf="difficulty$|async as difficulty">
-      <div *ngIf="isNumeric$|async; else isNotNumeric">
-        <ng-container *ngFor="let i of createArray(+difficulty)">
-          <span class="bullet fill"></span>
-        </ng-container>
-        <ng-container *ngFor="let i of createArray(maxDifficulty - +difficulty)">
-          <span class="bullet"></span>
-        </ng-container>
-      </div>
-      <ng-template #isNotNumeric>
+    @if (difficulty$|async; as difficulty) {
+      @if (isNumeric$|async) {
+        <div>
+          @for (i of createArray(+difficulty); track i) {
+            <span class="bullet fill"></span>
+          }
+          @for (i of createArray(maxDifficulty - +difficulty); track i) {
+            <span class="bullet"></span>
+          }
+        </div>
+      } @else {
         <div>{{difficulty}}</div>
-      </ng-template>
-    </ng-container>
-  `,
+      }
+    }
+    `,
   styles: [
     `
       wm-difficulty {
@@ -78,6 +79,6 @@ export class WmDifficultyComponent {
   constructor(private _langSvc: LangService) {}
 
   createArray(length: number): number[] {
-    return Array.from({ length }, (_, i) => i);
+    return Array.from({length}, (_, i) => i);
   }
 }

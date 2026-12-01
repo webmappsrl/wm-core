@@ -1,5 +1,5 @@
 import {Injectable} from '@angular/core';
-import {ModalController} from '@ionic/angular';
+import {ModalController} from '@ionic/angular/lazy';
 import {PassportService} from '../passport.service';
 import {WmPassportModalComponent} from './passport-modal.component';
 

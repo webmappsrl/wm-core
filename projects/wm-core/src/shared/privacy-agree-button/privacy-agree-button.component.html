@@ -1,5 +1,5 @@
+@if (isLogged$|async) {
 <ion-button
-  *ngIf="isLogged$|async"
   (click)="openPrivacyAgreeAlert()"
   [size]="size"
   [expand]="expand"
@@ -8,6 +8,9 @@
   [class]="cssClass"
   [disabled]="disabled"
 >
-  <ion-icon *ngIf="showIcon" [name]="iconName" slot="start" size="small"></ion-icon>
+  @if (showIcon) {
+  <ion-icon [name]="iconName" slot="start" size="small"></ion-icon>
+  }
   <ng-content></ng-content>
 </ion-button>
+}

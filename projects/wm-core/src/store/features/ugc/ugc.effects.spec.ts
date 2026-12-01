@@ -2,7 +2,7 @@ import {TestBed} from '@angular/core/testing';
 import {provideMockActions} from '@ngrx/effects/testing';
 import {MockStore, provideMockStore} from '@ngrx/store/testing';
 import {Observable, of, throwError} from 'rxjs';
-import {AlertController} from '@ionic/angular';
+import {AlertController} from '@ionic/angular/lazy';
 import {Action} from '@ngrx/store';
 
 import {UgcEffects} from './ugc.effects';

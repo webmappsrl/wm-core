@@ -5,8 +5,10 @@
       <ion-input formControlName="search" type="text" placeholder="{{'placeholder'|wmtrans}}">
       </ion-input>
     </form>
-    <i slot="end" (click)="reset()" *ngIf="(isTypingsEVT|async) === true">
+    @if ((isTypingsEVT|async) === true) {
+    <i slot="end" (click)="reset()">
       <ion-icon name="close"></ion-icon>
     </i>
+    }
   </ion-item>
 </div>

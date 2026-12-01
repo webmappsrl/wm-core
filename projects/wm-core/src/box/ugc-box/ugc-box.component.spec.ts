@@ -33,7 +33,7 @@ describe('UgcBoxComponent (default) — bottone di import da file (oc:8764)', ()
       declarations: [UgcBoxComponent, ...FAKE_BOX_PIPES],
       providers: [
         {provide: Store, useValue: store},
-        {provide: LangService, useValue: {onLangChange: of()}},
+        {provide: LangService, useValue: {getCurrentLang: () => null, getFallbackLang: () => null, onLangChange: of()}},
       ],
       schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
