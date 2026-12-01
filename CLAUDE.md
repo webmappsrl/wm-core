@@ -6,8 +6,9 @@ Libreria Angular condivisa (`wm-core`, v2.0.0), montata come **submodule Git** d
 diversi: `wm-webapp` (sotto `src/app/shared/wm-core`) e `webmapp-app` (sotto
 `core/src/app/shared/wm-core`). Distribuisce componenti, servizi e store NgRx usati da entrambi.
 
-Stack: Angular 20, Ionic 8, NgRx 20, OpenLayers 7. Accanto vivono altri due submodule condivisi
-dagli stessi consumer, `map-core` (mappa e direttive OpenLayers) e `wm-types` (tipi condivisi).
+Stack: Angular 22, Ionic 9, NgRx 22, OpenLayers 10, ngx-translate 18. Accanto vivono altri due
+submodule condivisi dagli stessi consumer, `map-core` (mappa e direttive OpenLayers) e
+`wm-types` (tipi condivisi).
 
 Qui vive il **dominio**: come funziona un meccanismo e quali vincoli valgono per chiunque lo
 monti. Ciò che vale per un prodotto solo — pagine, temi di shard, configurazioni di build — resta
@@ -65,6 +66,9 @@ nel repo di quel prodotto.
   lavoro (com'è andato, immutabile), `knowledge/` la conoscenza per argomento (perché funziona
   così, per chi deve cambiarlo), `howto/` le procedure (come si fa). Le trappole non stanno in
   nessuna delle tre: stanno in `.claude/rules/`.
+- **Gli import di Ionic per moduli e servizi vengono da `@ionic/angular/lazy`** (`IonicModule`,
+  `ModalController`, `IonNav`…): da Ionic 9 `@ionic/angular` esporta i componenti standalone,
+  che dentro un NgModule non funzionano (oc:9073).
 - **Gli identificatori sono in inglese**, anche quando il testo che mostrano è in italiano:
   `hasContacts$`, non `hasInformazioni$`. Vale per classi CSS, variabili CSS, membri e variabili
   TypeScript; la prosa — commenti, documentazione, descrizioni dei test — resta in italiano.
@@ -104,7 +108,7 @@ Il dettaglio di ogni lavoro sta nel proprio cantiere sotto `docs/features/<slug>
 | UGC | Pre-selezione del layer da GPS, foto condivise fra POI e track, condivisione social | oc:7639, oc:5125, oc:8183, oc:8166, oc:8764 | [docs/knowledge/ugc.md](docs/knowledge/ugc.md) |
 | UGC sincronizzate | Il telefono rispecchia l'index del server: riconciliazione per id, immagini non più usate, chiusura del pannello della UGC tolta | oc:8741 | [docs/knowledge/8741-app-le-ugc-cancellate-sul-server-restano-visibili-sul-telefono-fino-al-logout.md](docs/knowledge/8741-app-le-ugc-cancellate-sul-server-restano-visibili-sul-telefono-fino-al-logout.md) |
 | Varianti per shard | `fileReplacements`, quando estrarre una classe base, filtri della searchbar camminiditalia, il CSS per app caricato a runtime | oc:8391, oc:8414, oc:8166, oc:8701, oc:8406, oc:8613, oc:8764, oc:8169 | [docs/knowledge/varianti-per-shard.md](docs/knowledge/varianti-per-shard.md) |
-| Lingua del filtro dei cammini | Opzioni ricalcolate su cambio lingua e lingua di ripiego, `currentLang` vuoto al primo avvio | oc:8958 | [docs/knowledge/8958-nomenclatura-regioni-su-filtri.md](docs/knowledge/8958-nomenclatura-regioni-su-filtri.md) |
+| Lingua del filtro dei cammini | Opzioni ricalcolate su cambio lingua e lingua di ripiego, `getCurrentLang()` vuoto al primo avvio | oc:8958 | [docs/knowledge/8958-nomenclatura-regioni-su-filtri.md](docs/knowledge/8958-nomenclatura-regioni-su-filtri.md) |
 
 ## Trappole
 
@@ -124,4 +128,4 @@ Temi toccati una volta sola, il cui dettaglio vive solo nel cantiere.
 | Immagine di un layer: formati e zona sicura | oc:8502 | Guida illustrata per il cliente su come preparare l'immagine perché loghi e testo non vengano tagliati, basata sui thumbnail realmente generati su S3. In wm-core `size="225x100"` non cambia l'URL (arriva il 400×200), il secondo ritaglio è solo CSS `cover`. `docs/features/8502-come-impostare-correttamente-limmagine-di-un-layer/` |
 | Immagine "i miei percorsi" su native e web | oc:7480 | Su native usa sempre il path locale ignorando l'URL S3: gulp ha già scaricato l'immagine durante il build. `docs/features/7480-inserire-foto/notes.md` |
 | Etichetta del travel mode tradotta | oc:8689 | L'etichetta di `wm-travel-mode` era hardcoded, ora passa da `wmtrans`; la chiave è la frase italiana, con l'accento, nei 7 file di `i18n/`. `docs/features/8689-tradurre-letichetta-modalita-di-percorrenza-nella-scheda-percorso-travel-mode/` |
-| `ref` delle tracce tradotto | oc:9044 | `wm-geobox-map` ridisegna i layer solo a un cambio reale di lingua (`refreshLayer$`: `startWith(currentLang)` → `distinctUntilChanged()` → `skip(1)`, senza filtro sui null perché alla prima visita `currentLang` è undefined). Le traduzioni dei `ref` sono dati nel tab Translations della Resource App, non nei file `i18n/`. `docs/features/9044-app-in-inglese-etichette-tappa-n-sulla-mappa-non-traducibili/` |
+| `ref` delle tracce tradotto | oc:9044 | `wm-geobox-map` ridisegna i layer solo a un cambio reale di lingua (`refreshLayer$`: `startWith(getCurrentLang())` → `distinctUntilChanged()` → `skip(1)`, senza filtro sui null perché alla prima visita `getCurrentLang()` è `null`). Le traduzioni dei `ref` sono dati nel tab Translations della Resource App, non nei file `i18n/`. `docs/features/9044-app-in-inglese-etichette-tappa-n-sulla-mappa-non-traducibili/` |
