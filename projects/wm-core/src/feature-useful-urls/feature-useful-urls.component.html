@@ -26,6 +26,16 @@
       {{ "Scarica il tracciato GEOJSON" | wmtrans }}
     </ion-label>
   </ion-item>
-  }
+  @if (pdfUrl$|async; as pdfUrl) {
+  <ion-item
+    [href]="pdfUrl"
+    class="wm-feature-useful-urls-item"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <ion-icon name="document-outline" slot="start"></ion-icon>
+    <ion-label class="wm-feature-useful-urls-item-label">{{ "apri pdf" | wmtrans }}</ion-label>
+  </ion-item>
+  } }
   <ng-content></ng-content>
 </ion-list>

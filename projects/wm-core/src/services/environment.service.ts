@@ -148,6 +148,10 @@ export class EnvironmentService {
   get shardName(): string {
     return this._shardName;
   }
+  /** Shard Geohub (`geohub`, `geohubdev`), con gli URL storici di Geohub. */
+  get isOldShard(): boolean {
+    return this._isOldShardName(this._shardName);
+  }
   get awsIconsUrl(): string {
     return this._awsIconsUrl;
   }
