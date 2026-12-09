@@ -3,24 +3,24 @@ wm-tab-description{
   margin: var(--wm-feature-details-margin);
 
   .webmapp-pageroute-tabdescription-description {
-    // default line-height (0.875rem) sovrascrivibile via variabile CSS
-    --wm-description-line-height: 0.875rem;
-    // padding: 10px;
-    // padding-bottom: 0;
     padding-top: 10px;
     margin-bottom: 10px;
     color: var(--wm-feature-details-description-color);
-    overflow: hidden;
-    transition: max-height .4s ease-in-out;
-    max-height: calc(var(--wm-max-description-lines) * var(--wm-description-line-height));
-    display: -webkit-box;
-    -webkit-line-clamp: var(--wm-max-description-lines);
-    -webkit-box-orient: vertical;
+    // Sempre un nuovo block formatting context, anche da aperta: il margine dell'ultimo blocco
+    // (`<p>`) resta dentro il box. Altrimenti uscirebbe da aperta ma non durante l'animazione
+    // (`overflow: hidden` crea un BFC), e a fine animazione il contenuto sotto salterebbe.
+    // Da chiusa vale il `display: -webkit-box` di `.wm-description-clamped`, dichiarato dopo.
+    display: flow-root;
+  }
 
-    &.expanded {
-      max-height: 5000px !important;
-      -webkit-line-clamp: unset;
-    }
+  // Troncamento a righe intere: il numero di righe lo scrive il componente in
+  // `--wm-description-clamp-lines`, calcolato da `--wm-description-max-lines` o
+  // `--wm-description-max-height`.
+  .wm-description-clamped {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--wm-description-clamp-lines, 5);
+    overflow: hidden;
   }
 
   .webmapp-pageroute-tabdescription-title {
@@ -44,10 +44,19 @@ wm-tab-description{
   }
 
   .wm-expand-button {
+    display: block;
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
     color: var(--ion-text-color);
     cursor: pointer;
     text-decoration: underline;
     margin-top: 8px;
     font-weight: bold;
+
+    &:focus-visible {
+      outline: 2px solid var(--ion-color-primary);
+    }
   }
 }

@@ -332,12 +332,15 @@ wm-tab-howto .webmapp-walkability-label {
 wm-tab-description ion-label {
   display: none;
 }
+
+wm-tab-description {
+  --wm-description-max-lines: 5;
+}
 wm-tab-description .webmapp-pageroute-tabdescription-description {
   font-size: var(--wm-font-size-base) !important;
   line-height: 26px !important;
   padding: 0px !important;
   margin-bottom: 0px !important;
-  max-height: calc(var(--wm-max-description-lines) * 26px) !important;
 }
 wm-tab-description .webmapp-pageroute-tabdescription-description * {
   font-family: 'Merriweather' !important;
