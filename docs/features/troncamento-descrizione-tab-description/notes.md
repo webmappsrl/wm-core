@@ -51,6 +51,15 @@ Nessuna.
 - Un clic durante la chiusura riapre la descrizione (flag `_isCollapsing`), oltre all'annullamento
   previsto dal piano. Gli spec del componente sono 20.
 
+### Task 4: Tema 75 di geohub
+
+2026-12-04. Eseguito come da piano: tolto `max-height`, restano `line-height: 26px`, `padding: 0`
+e `margin-bottom: 0`, aggiunta `--wm-description-max-lines: 5`; nessun riferimento a
+`--wm-max-description-lines` resta nel repo. Il Passo 3 non è stato fatto, perché l'ambiente
+dell'app 75 non era raggiungibile: la verifica resta al dev, come prevede l'overview. Il
+2026-12-09 un commento sulla regola spiega perché le 5 righe sono esplicite anche se coincidono
+col default.
+
 ### Task 5: Verifica a mano su camminiditalia
 
 2026-12-04, Chrome desktop con `ion-app` ristretto a 390px (`resize_window` non cambia il
@@ -65,7 +74,43 @@ viewport), dev server `--configuration=camminiditalia` su `1.camminiditalia.loca
 - Spazio sotto la descrizione aperta in Home: 26px fra l'ultimo `<p>` e il bottone (16px di
   margine del `<p>` più 10px del contenitore), contro i 10px da chiusa. Previsto dal Task 3;
   accettato dal dev (vedi Decisioni).
-- iOS non provato: resta fra i follow-up.
+- iOS: il 2026-12-09 il dev ha provato in Safari su Mac (WebKit), Modalità Design Reattivo con
+  un iPhone, su `localhost:4200`: la descrizione si vede correttamente. Non provato su un iPhone
+  vero o nel Simulator.
+- Rotazione: non provata a mano. La copre lo spec «ricalcola al resize», e per la chiusura dopo
+  una rotazione a descrizione aperta «chiusura dopo un resize a descrizione aperta» (vedi sotto).
+
+### Review finale
+
+2026-12-09, dopo la review con `wm-review-ticket` (nessun bloccante). Corretto tutto ciò che la
+review ha segnalato, su richiesta del dev:
+- **Ricalcolo con un `MutationObserver`** al posto del confronto dell'`innerHTML` in
+  `ngAfterViewChecked`, che serializzava l'HTML a ogni change detection. L'elemento arriva dal
+  setter della `ViewChild`, che lo riceve anche quando il blocco `@if` lo ricrea; il setter
+  dell'input programma comunque una misura, perché una descrizione con lo stesso testo non
+  produce mutazioni.
+- **Altezza da chiusa misurata al clic su «mostra meno»** (dalle righe del box aperto, vedi il bug
+  iOS del 2026-12-09), invece di quella salvata all'ultima misura da chiusa: dopo una rotazione o un
+  cambio di lingua a descrizione aperta l'animazione finiva su un'altezza vecchia e poi saltava.
+- **Rimisura al `load` delle immagini** dentro la descrizione, ascoltato in cattura: un'immagine
+  che carica in fondo alla quinta riga può mandare il testo a capo senza cambiare l'altezza del
+  box chiuso.
+- Pulizia: tolti `DomSanitizer` e `LangService` dal costruttore (non usati, già prima di questo
+  lavoro) e il flag `_isAnimating` (diceva lo stesso di `_animation !== null`); `_animateHeight`
+  passa da 6 a 4 parametri (durata ed easing dipendono dal verso); costanti con nome per la
+  classe del clamp e per la tolleranza di 1px; JSDoc su tutti i campi; `getLineBottoms` divisa in
+  `collectLineIntervals` e `groupLineBottoms`; il default 5 dichiarato legato fra
+  `DEFAULT_MAX_LINES` e il fallback nello SCSS.
+- **Test rafforzati.** [R3](overview.md#r3): «HTML a più blocchi» controlla che le righe visibili
+  siano 5. [R6](overview.md#r6): nuovo «cambio descrizione ricalcola il bottone» (da 9 righe a 2 il
+  bottone sparisce, e torna) e «stessa descrizione reimpostata dopo averla aperta». [R9](overview.md#r9):
+  «toggle da tastiera» diventa «bottone raggiungibile da tastiera», perché un `KeyboardEvent`
+  sintetico non genera il `click` di un `<button>` nativo: lo spec prova focus, `tabIndex` e
+  `aria-expanded`, l'attivazione con Invio resta provata a mano. *Scartato:* controllare nello
+  spec il `display: -webkit-box` dei «…», perché Chrome 158 riporta `flow-root` anche con il clamp
+  attivo.
+- Gli spec del componente sono 29 (24 al commit precedente, uno aggiunto per il bug iOS qui sotto), quelli delle utility 12; la suite
+  dell'app è a 605, tutti verdi.
 
 ## Bug trovati
 
@@ -77,6 +122,17 @@ viewport), dev server `--configuration=camminiditalia` su `1.camminiditalia.loca
   dopo il passaggio a chiuso e con `_measure()` che esce se il clamp non è ancora applicato; due
   spec nuovi, che falliscono senza la correzione. Verificato in Chrome: stesso bottone, focus
   rimasto, `showExpandButton$` mai a `false`.
+
+- **2026-12-09 — Su iOS, chiudendo la descrizione, lo scroll saltava verso l'alto prima
+  dell'animazione** (trovato dal dev su iOS dopo la review finale; Android corretto,
+  [R5](overview.md#r5)). L'altezza da chiusa si misurava applicando il clamp al box aperto e
+  togliendolo nello stesso task. Chrome non sposta lo scroll per quel layout intermedio, verificato
+  sul pannello della tappa 434: `scrollTop` 1500 prima e dopo. WebKit invece lo riporta subito
+  entro i limiti: questo l'ho dedotto dal sintomo, non l'ho visto nel codice di WebKit. Corretto
+  ricavando l'altezza dalle righe del box aperto (padding più fondo dell'ultima riga visibile),
+  senza toccarlo. Lo spec «la chiusura misura senza applicare il clamp al box aperto» falliva prima
+  della correzione. Il dev ha verificato su iOS la chiusura senza il salto. In Chrome l'altezza calcolata coincide con quella finale del box chiuso: 117px
+  sulla tappa 434, 95px con `line-height: normal`.
 
 ## Decisioni
 
@@ -102,7 +158,7 @@ viewport), dev server `--configuration=camminiditalia` su `1.camminiditalia.loca
 
 ## Follow-up
 
-- Provare il troncamento su iOS/WebKit (rischio dell'overview).
+- Provare il troncamento su un iPhone vero o nel Simulator: finora solo Safari su Mac.
 - Verifica del tema 75 di geohub sull'app vera, a cura del dev ([R7](overview.md#r7)).
 - «mostra altro» compare anche se dopo il limite ci sono solo blocchi vuoti (`<p></p>`,
   `<p><br></p>`), frequenti nei testi del CMS: aprendo si vede solo spazio. Non è una regressione.
@@ -111,5 +167,8 @@ viewport), dev server `--configuration=camminiditalia` su `1.camminiditalia.loca
   in silenzio a `--wm-description-max-lines`) e si misura senza il `padding-top`; un foglio per
   app che cambia solo `--wm-description-max-lines` dopo la prima misura non fa ricalcolare. Da
   scrivere nella pagina di knowledge alla chiusura.
-- `ngAfterViewChecked` serializza l'`innerHTML` a ogni change detection: un `MutationObserver`
-  eviterebbe il lavoro.
+- Una tabella dentro la descrizione non viene troncata da `-webkit-line-clamp` (prima la tagliava
+  il `max-height`, a metà riga): si vede intera anche da chiusa.
+- Gli spec di chiusura e di clic ripetuti si sovrappongono in parte e dipendono dal layout reale
+  del browser (font, `getClientRects`, frame): da accorpare con helper comuni se diventano fragili
+  in CI.

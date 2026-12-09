@@ -1,7 +1,6 @@
 import {CommonModule} from '@angular/common';
 import {ChangeDetectorRef, CUSTOM_ELEMENTS_SCHEMA, Pipe, PipeTransform} from '@angular/core';
 import {ComponentFixture, TestBed} from '@angular/core/testing';
-import {LangService} from '@wm-core/localization/lang.service';
 import {getLineBottoms} from './description-clamp.utils';
 import {WmTabDescriptionComponent} from './tab-description.component';
 
@@ -11,6 +10,9 @@ let dictionary: Record<string, string> = {};
 @Pipe({standalone: false, name: 'wmtrans', pure: false})
 class FakeWmTransPipe implements PipeTransform {
   transform(value: unknown): string {
+    if (value && typeof value === 'object') {
+      return (value as Record<string, string>).it ?? '';
+    }
     if (typeof value !== 'string') {
       return '';
     }
@@ -58,7 +60,6 @@ describe('WmTabDescriptionComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [WmTabDescriptionComponent, FakeWmTransPipe],
       imports: [CommonModule],
-      providers: [{provide: LangService, useValue: {}}],
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).compileComponents();
     fixture = TestBed.createComponent(WmTabDescriptionComponent);
@@ -116,9 +117,14 @@ describe('WmTabDescriptionComponent', () => {
     await setDescription(block.repeat(5));
     const el = descriptionEl();
     expect(button()).not.toBeNull();
+    expect(getComputedStyle(el).webkitLineClamp).toBe('5');
     const height = el.clientHeight - 10;
     const bottoms = getLineBottoms(el);
     expect(bottoms.length).toBeGreaterThan(5);
+    // il clamp conta le righe attraverso i blocchi: se ne vedono 5, non 5 per paragrafo
+    expect(bottoms.filter(bottom => bottom <= height + 1).length)
+      .withContext(`altezza ${height}, fondi ${bottoms.join(',')}`)
+      .toBe(5);
     // il box finisce sul fondo di una riga, mai a metà
     expect(bottoms.some(bottom => Math.abs(bottom - height) <= 1))
       .withContext(`altezza ${height}, fondi ${bottoms.join(',')}`)
@@ -172,11 +178,40 @@ describe('WmTabDescriptionComponent', () => {
     expect(descriptionEl().classList).toContain('wm-description-clamped');
   });
 
-  it('toggle da tastiera', async () => {
+  it('cambio descrizione ricalcola il bottone', async () => {
+    await setDescription(lines(9));
+    expect(button()).not.toBeNull();
+    await setDescription(lines(2));
+    expect(button()).withContext('testo corto: il bottone sparisce').toBeNull();
+    expect(descriptionEl().clientHeight).toBe(10 + 40);
+    await setDescription(lines(9));
+    expect(button()).withContext('testo lungo: il bottone torna').not.toBeNull();
+    expect(descriptionEl().clientHeight).toBe(10 + 100);
+  });
+
+  it('stessa descrizione reimpostata dopo averla aperta: di nuovo chiusa e col bottone', async () => {
+    // oggetti diversi con lo stesso testo: `setInput` con lo stesso valore non richiama il setter,
+    // ma un nuovo dizionario delle traduzioni sì, e l'HTML renderizzato non cambia
+    await setDescription({it: lines(9)});
+    button().click();
+    fixture.detectChanges();
+    await setDescription({it: lines(9)});
+    expect(button()).not.toBeNull();
+    expect(button().getAttribute('aria-expanded')).toBe('false');
+    expect(descriptionEl().clientHeight).toBe(10 + 100);
+  });
+
+  // Invio e Spazio su un `<button>` nativo generano il `click` nel browser, ma un `KeyboardEvent`
+  // sintetico non lo fa: qui si prova che il bottone è nativo, prende il focus e lo stato è
+  // esposto con `aria-expanded`.
+  it('bottone raggiungibile da tastiera', async () => {
     await setDescription(lines(9));
     const toggle = button();
     expect(toggle.tagName).toBe('BUTTON');
     expect(toggle.getAttribute('type')).toBe('button');
+    expect(toggle.tabIndex).toBe(0);
+    toggle.focus();
+    expect(document.activeElement).toBe(toggle);
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
     toggle.click();
     fixture.detectChanges();
@@ -186,6 +221,22 @@ describe('WmTabDescriptionComponent', () => {
     fixture.detectChanges();
     expect(button().getAttribute('aria-expanded')).toBe('true');
     expect(descriptionEl().classList).not.toContain('wm-description-clamped');
+  });
+
+  it('immagine caricata dopo la prima misura', async () => {
+    // 5 righe esatte a 16px e un'immagine vuota: nessun bottone
+    await setDescription(
+      Array.from({length: 5}, () => 'parola parola parola').join('<br>') + '<img alt="">',
+    );
+    expect(button()).toBeNull();
+    await settle();
+    // il testo va su più righe senza che cambino HTML o box chiuso: lo segnala solo il `load`
+    host.style.fontSize = '24px';
+    await settle();
+    expect(button()).withContext('senza `load` nulla si ricalcola').toBeNull();
+    descriptionEl().querySelector('img').dispatchEvent(new Event('load'));
+    await settle();
+    expect(button()).not.toBeNull();
   });
 
   it('descrizione assente', async () => {
@@ -323,6 +374,61 @@ describe('WmTabDescriptionComponent', () => {
     expect(button()).toBe(toggle);
   });
 
+  it("chiusura dopo un resize a descrizione aperta: l'animazione finisce sull'altezza nuova", async () => {
+    await setDescription(LONG_TEXT);
+    const el = descriptionEl();
+    button().click();
+    fixture.detectChanges();
+    await finishAnimations();
+    // da aperta il testo passa da molte righe a una: chiusa, la descrizione è alta una riga
+    host.style.width = '2000px';
+    await settle();
+    button().click();
+    fixture.detectChanges();
+    const keyframes = el.getAnimations()[0].effect as KeyframeEffect;
+    const target = keyframes.getKeyframes()[1].height;
+    expect(target).toBe(`${10 + 20}px`);
+    await finishAnimations();
+    expect(el.clientHeight).toBe(10 + 20);
+    expect(el.classList).toContain('wm-description-clamped');
+  });
+
+  // WebKit, a differenza di Chromium, riporta lo scroll del contenitore entro i limiti a ogni
+  // layout forzato: accorciare il box anche solo per una misura fa saltare lo scroll prima
+  // dell'animazione. La misura dell'altezza da chiusa non deve toccare classe né altezza del box.
+  it('la chiusura misura senza applicare il clamp al box aperto', async () => {
+    await setDescription(lines(9));
+    const el = descriptionEl();
+    button().click();
+    fixture.detectChanges();
+    await finishAnimations();
+    const observer = new MutationObserver(() => undefined);
+    observer.observe(el, {attributes: true, attributeFilter: ['class']});
+    const heights: number[] = [];
+    const original = Object.getOwnPropertyDescriptor(Element.prototype, 'clientHeight');
+    Object.defineProperty(el, 'clientHeight', {
+      configurable: true,
+      get(): number {
+        const value = original.get.call(this);
+        heights.push(value);
+        return value;
+      },
+    });
+    const openHeight = original.get.call(el);
+    button().click();
+    const records = observer.takeRecords();
+    observer.disconnect();
+    delete (el as unknown as Record<string, unknown>).clientHeight;
+    expect(records.length).withContext('classe del box toccata durante la misura').toBe(0);
+    expect(heights.every(height => height === openHeight))
+      .withContext(`altezze lette: ${heights.join(',')}`)
+      .toBeTrue();
+    const keyframes = el.getAnimations()[0].effect as KeyframeEffect;
+    expect(keyframes.getKeyframes()[1].height).toBe(`${10 + 100}px`);
+    await finishAnimations();
+    expect(el.clientHeight).toBe(10 + 100);
+  });
+
   it("doppio clic durante l'animazione", async () => {
     await setDescription(lines(9));
     const el = descriptionEl();
@@ -410,11 +516,14 @@ describe('WmTabDescriptionComponent', () => {
 
   it("ngOnDestroy disconnette l'observer", async () => {
     const disconnect = spyOn(ResizeObserver.prototype, 'disconnect').and.callThrough();
+    const disconnectMutations = spyOn(MutationObserver.prototype, 'disconnect').and.callThrough();
     const removeListener = spyOn(document.fonts, 'removeEventListener').and.callThrough();
     await setDescription(lines(9));
     disconnect.calls.reset();
+    disconnectMutations.calls.reset();
     fixture.destroy();
     expect(disconnect).toHaveBeenCalled();
+    expect(disconnectMutations).toHaveBeenCalled();
     expect(removeListener).toHaveBeenCalledWith('loadingdone', jasmine.any(Function));
   });
 });

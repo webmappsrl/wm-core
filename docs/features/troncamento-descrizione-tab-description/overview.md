@@ -1,4 +1,4 @@
-> Stato: approvata il 2026-12-04
+> Stato: chiusa il 2026-12-09 (approvata il 2026-12-04)
 
 # Troncamento della descrizione in `wm-tab-description`
 
@@ -56,19 +56,29 @@ Codice in `projects/wm-core/src/tab-description/`.
 ## Requisiti
 
 - <a id="r1"></a>**R1** — Di default la descrizione mostra al massimo 5 righe; il numero si cambia per app o per punto di montaggio con la variabile CSS `--wm-description-max-lines`, senza toccare i template.
+  - Verifica: [tab-description.component.spec.ts](../../../projects/wm-core/src/tab-description/tab-description.component.spec.ts) › `--wm-description-max-lines: 3 sull'host`; il default 5 in «testo lungo: 5 righe e bottone»
 - <a id="r2"></a>**R2** — Con la variabile CSS `--wm-description-max-height` il limite diventa un'altezza: si vedono le righe intere che ci stanno in quell'altezza, mai una riga parziale.
+  - Verifica: [tab-description.component.spec.ts](../../../projects/wm-core/src/tab-description/tab-description.component.spec.ts) › `--wm-description-max-height: 70px`
 - <a id="r3"></a>**R3** — Quando il testo non si vede tutto, nessuna riga è tagliata in orizzontale e l'ultima riga visibile termina con «…», anche con un input HTML a più blocchi (`<p>`, `<br>`, `<strong>`, `<em>`, stili inline).
+  - Verifica: [tab-description.component.spec.ts](../../../projects/wm-core/src/tab-description/tab-description.component.spec.ts) › `HTML a più blocchi`; i «…» visti anche in Chrome e in Safari (vedi [notes.md](notes.md#task-5-verifica-a-mano-su-camminiditalia))
 - <a id="r4"></a>**R4** — «mostra altro» compare se e solo se il testo supera il limite, sia con una `line-height` numerica (pannello della mappa) sia con `line-height: normal` (Home), e non compare per una descrizione che sta nel limite. Il calcolo si rifà quando cambia il testo mostrato (cambio di lingua compreso) o la larghezza disponibile (rotazione, ridimensionamento, caricamento dei font).
+  - Verifica: [tab-description.component.spec.ts](../../../projects/wm-core/src/tab-description/tab-description.component.spec.ts) › `line-height normal: bottone sul testo lungo`; il ricalcolo negli spec «ricalcola …» (lingua, testo, resize, font) e «immagine caricata dopo la prima misura»
 - <a id="r5"></a>**R5** — «mostra altro» apre la descrizione per intero con un'animazione dell'altezza; «mostra meno» la richiude con l'animazione inversa fino al limite di [R1](#r1)/[R2](#r2), di nuovo con i «…».
+  - Verifica: [tab-description.component.spec.ts](../../../projects/wm-core/src/tab-description/tab-description.component.spec.ts) › `chiude con animazione`; l'altezza nuova dopo una rotazione in «chiusura dopo un resize a descrizione aperta»
 - <a id="r6"></a>**R6** — Al cambio di descrizione sulla stessa istanza (navigazione fra POI correlati) lo stato riparte da chiuso e il «mostra altro» si ricalcola sul testo nuovo, come garantito da oc:8406, anche se il cambio arriva durante un'animazione.
+  - Verifica: [tab-description.component.spec.ts](../../../projects/wm-core/src/tab-description/tab-description.component.spec.ts) › `cambio descrizione ricalcola il bottone`; durante l'animazione in «cambio descrizione durante l'animazione»
 - <a id="r7"></a>**R7** — L'app 75 di geohub mantiene l'aspetto attuale: 5 righe da 26px, con gli stessi spazi intorno al testo; il suo foglio usa le variabili nuove al posto di `max-height` e `--wm-max-description-lines`, e non contiene più regole `!important` che blocchino l'altezza della descrizione aperta.
+  - Verifica: [75.css](../../../projects/wm-core/src/assets/theme/geohub/75.css) › `--wm-description-max-lines: 5`; l'aspetto sull'app vera lo verifica il dev (Out of scope)
 - <a id="r8"></a>**R8** — [UX] Con `prefers-reduced-motion: reduce` l'apertura e la chiusura avvengono senza animazione.
+  - Verifica: [tab-description.component.spec.ts](../../../projects/wm-core/src/tab-description/tab-description.component.spec.ts) › `reduced motion`
 - <a id="r9"></a>**R9** — [UX] «mostra altro» / «mostra meno» si attiva anche da tastiera, ha il focus visibile e comunica lo stato aperto/chiuso alle tecnologie assistive (`aria-expanded`).
+  - Verifica: [tab-description.component.spec.ts](../../../projects/wm-core/src/tab-description/tab-description.component.spec.ts) › `bottone raggiungibile da tastiera`; Tab, focus visibile e Invio provati in Chrome (vedi [notes.md](notes.md#task-5-verifica-a-mano-su-camminiditalia))
 
 ## Rischi
 
-- Il comportamento è verificato solo su Chromium. Su WebKit (iOS) il line-clamp su più blocchi
-  annidati può comportarsi in modo diverso: va provato su iOS prima della chiusura.
+- Su WebKit (iOS) il line-clamp su più blocchi annidati può comportarsi in modo diverso da
+  Chromium. Provato dal dev in Safari su Mac (WebKit, Modalità Design Reattivo) il 2026-12-09: si
+  vede correttamente. Non provato su un iPhone o nel Simulator.
 - [UX] Il pannello `wm-map-details` (nell'app, `core/src/app/pages/map/map-details/`) misura la
   propria altezza solo entrando in `open()`/`full()`, mai a un cambio del contenuto (oc:8427):
   aprendo la descrizione il pannello non cresce e il testo prosegue nello scroll interno del
@@ -93,4 +103,10 @@ Tutti in `wm-core`; nell'app solo l'aggiornamento del puntatore del submodule.
 - `projects/wm-core/src/tab-description/tab-description.component.html`
 - `projects/wm-core/src/tab-description/tab-description.component.scss`
 - `projects/wm-core/src/tab-description/tab-description.component.spec.ts` (nuovo)
+- `projects/wm-core/src/tab-description/description-clamp.utils.ts` (nuovo)
+- `projects/wm-core/src/tab-description/description-clamp.utils.spec.ts` (nuovo)
 - `projects/wm-core/src/assets/theme/geohub/75.css`
+
+Nell'app, oltre al puntatore del submodule, `core/angular.json` e `core/tsconfig.spec.json`: la
+cartella `tab-description` aggiunta ai due elenchi degli spec, senza i quali la suite non li
+compila o non li esegue.

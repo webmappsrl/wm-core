@@ -1,5 +1,9 @@
 # Troncamento della descrizione in `wm-tab-description` — piano di implementazione
 
+> Stato: eseguito il 2026-12-09, con le divergenze registrate in [notes.md](notes.md) sui task 1, 2, 3 e 5 e le correzioni della review finale.
+
+> ⚠️ Dopo l'esecuzione la review finale ha cambiato parte del codice dei task 1-3: [notes.md](notes.md#review-finale)
+
 > **Per chi esegue:** sotto-skill richiesta: superpowers:subagent-driven-development oppure
 > superpowers:executing-plans, task per task. I passi usano le checkbox (`- [ ]`).
 > **Nessun commit durante l'esecuzione**: i passi «Commit» sono istruzioni testuali per il dev.
@@ -144,6 +148,8 @@ Comportamento di `toggleExpand()`:
 - [ ] **Passo 5 (commit, del dev):** `fix(troncamento-descrizione-tab-description): animazione di mostra altro e mostra meno`.
 
 ### Task 4: Tema 75 di geohub
+
+> ⚠️ L'implementazione ha deviato da questo task: [notes.md](notes.md#task-4-tema-75-di-geohub)
 
 Copre [R7](overview.md#r7).
 

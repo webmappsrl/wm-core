@@ -333,6 +333,8 @@ wm-tab-description ion-label {
   display: none;
 }
 
+/* Esplicito anche se oggi coincide col default: l'aspetto di questa app sono 5 righe da 26px,
+   e deve restare tale anche se il default del componente cambiasse. */
 wm-tab-description {
   --wm-description-max-lines: 5;
 }

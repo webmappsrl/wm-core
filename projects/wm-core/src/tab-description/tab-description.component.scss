@@ -15,7 +15,8 @@ wm-tab-description{
 
   // Troncamento a righe intere: il numero di righe lo scrive il componente in
   // `--wm-description-clamp-lines`, calcolato da `--wm-description-max-lines` o
-  // `--wm-description-max-height`.
+  // `--wm-description-max-height`. Il fallback 5 vale fino alla prima misura ed è lo stesso
+  // `DEFAULT_MAX_LINES` di `description-clamp.utils.ts`: cambiano insieme.
   .wm-description-clamped {
     display: -webkit-box;
     -webkit-box-orient: vertical;
