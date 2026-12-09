@@ -4,13 +4,18 @@
   <div
     #descriptionElement
     class="webmapp-pageroute-tabdescription-description"
-    [class.expanded]="(isExpanded$ | async) || !(showExpandButton$ | async)"
+    [class.wm-description-clamped]="!(isExpanded$ | async)"
     [innerHTML]="htmlDescription|wmtrans"
   ></div>
   @if (showExpandButton$ | async) {
-  <div class="wm-expand-button" (click)="toggleExpand()">
+  <button
+    type="button"
+    class="wm-expand-button"
+    [attr.aria-expanded]="isExpanded$ | async"
+    (click)="toggleExpand()"
+  >
     {{ (isExpanded$ | async) ? ('Mostra meno' | wmtrans | lowercase) : ('Mostra altro' | wmtrans | lowercase) }}
-  </div>
+  </button>
   }
 </div>
 }
