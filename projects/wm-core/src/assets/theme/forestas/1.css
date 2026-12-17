@@ -429,4 +429,8 @@ webmapp-map-page .details-container wm-track-properties {
   left: 521px !important;
   width: calc(100% - 521px) !important;
 }
+
+wm-layer-box .wm-box .color {
+  border-radius: 0px !important;
+}
 /* end wm-features-in-viewport component */
