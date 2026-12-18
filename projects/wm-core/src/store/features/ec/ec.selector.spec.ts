@@ -1,4 +1,4 @@
-import {poisStats, trackPanelPois} from './ec.selector';
+import {mapTrackIds, poisStats, trackPanelPois} from './ec.selector';
 import {poisFiltersPanelCount} from '../features.selector';
 
 const poi = (id: number, type: string) => ({
@@ -67,5 +67,49 @@ describe('poisFiltersPanelCount', () => {
 
   it('con UGC aperto restituisce countUgcPois', () => {
     expect(poisFiltersPanelCount.projector(related, 7, 5, true)).toBe(5);
+  });
+});
+
+describe('mapTrackIds (oc:9196)', () => {
+  const hiking: any = {taxonomy: 'taxonomyActivities', identifier: 'hiking'};
+
+  it('senza search né filtri restituisce null', () => {
+    expect(mapTrackIds.projector('', [], [{id: 1}] as any, false, true)).toBeNull();
+  });
+
+  it('una search di soli spazi non è attiva: null', () => {
+    expect(mapTrackIds.projector('   ', [], [{id: 1}] as any, false, true)).toBeNull();
+  });
+
+  it('con una search attiva restituisce gli id numerici delle hit', () => {
+    expect(mapTrackIds.projector('nuoro', [], [{id: 169}, {id: '170'}] as any, false, true)).toEqual([
+      169, 170,
+    ]);
+  });
+
+  it('con soli filtri attivi restituisce gli id delle hit', () => {
+    expect(mapTrackIds.projector('', [hiking], [{id: 3}] as any, false, true)).toEqual([3]);
+  });
+
+  it('con search attiva e nessuna hit restituisce [] (la mappa nasconde tutto)', () => {
+    expect(mapTrackIds.projector('nuoro', [], [], false, true)).toEqual([]);
+  });
+
+  it('con la query fallita restituisce null anche se la search è attiva', () => {
+    expect(mapTrackIds.projector('nuoro', [], [{id: 169}] as any, true, true)).toBeNull();
+  });
+
+  it('scarta le hit con id null o non numerico', () => {
+    expect(
+      mapTrackIds.projector('nuoro', [], [{id: null}, {id: 'abc'}, {id: 5}] as any, false, true),
+    ).toEqual([5]);
+  });
+
+  it('prima della prima risposta (hit mai arrivate) restituisce null', () => {
+    expect(mapTrackIds.projector('nuoro', [], [], false, false)).toBeNull();
+  });
+
+  it('un id vuoto non diventa 0', () => {
+    expect(mapTrackIds.projector('nuoro', [], [{id: ''}, {id: 7}] as any, false, true)).toEqual([7]);
   });
 });
