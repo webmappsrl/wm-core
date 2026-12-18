@@ -1,5 +1,5 @@
 > Ticket: oc:9196
-> Stato: approvato il 2026-12-18
+> Stato: seguito, con 1 divergenza annotata in notes.md · approvato il 2026-12-18
 
 # La mappa coincide con la lista — piano di implementazione (wm-core)
 
