@@ -37,7 +37,9 @@ import {
   currentEcRelatedPoiId,
   currentEcPoiId,
   ecPois,
+  mapTrackIds,
 } from '@wm-core/store/features/ec/ec.selector';
+import {normalizeInputTyped, sameTrackIds} from '@wm-core/store/features/ec/utils';
 import {
   backOfMapDetails,
   closeDownloads,
@@ -164,6 +166,11 @@ export class WmGeoboxMapComponent implements AfterViewInit, OnDestroy {
   private _confMAPLAYERS$: Observable<ILAYER[]> = this._store.select(confMAPLAYERS);
   private readonly _destroy$ = new Subject<void>();
 
+  // Id delle hit di Elastic per il filtro sulla mappa; confronto per contenuto, così le stesse hit
+  // riemesse con un array nuovo non cambiano il binding.
+  readonly mapTrackIds$: Observable<number[] | null> = this._store
+    .select(mapTrackIds)
+    .pipe(distinctUntilChanged(sameTrackIds));
   readonly ecTrack$: Observable<WmFeature<LineString> | null>;
   readonly ecTrackID$: BehaviorSubject<number | string> = new BehaviorSubject<number | string>(
     null,
@@ -196,7 +203,9 @@ export class WmGeoboxMapComponent implements AfterViewInit, OnDestroy {
   }
 
   apiElasticState$: Observable<any> = this._store.select(mapFilters);
-  apiSearchInputTyped$: Observable<string> = this._store.select(inputTyped);
+  apiSearchInputTyped$: Observable<string | null> = this._store
+    .select(inputTyped)
+    .pipe(map(normalizeInputTyped), distinctUntilChanged());
   authEnable$: Observable<boolean> = this._store.select(confAUTHEnable);
   boundingBoxes$: Observable<WmFeature<MultiPolygon>[]> = this._store.select(boundingBoxes);
   caretOutLine$: Observable<'caret-back-outline' | 'caret-forward-outline'>;

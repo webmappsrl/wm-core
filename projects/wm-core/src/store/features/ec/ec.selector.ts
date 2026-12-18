@@ -55,6 +55,12 @@ export const statsApi = createSelector(aggregations, aggregations => {
 export const aggregationBucketsLayers = createSelector(aggregations, aggregations => {
   return aggregations?.layers?.count?.buckets ?? [];
 });
+export const ecTracksLoaded = createSelector(ec, (state: Ec) => state.ecTracksLoaded ?? false);
+export const ecTracksFailed = createSelector(
+  ec,
+  (state: Ec) => state.ecTracksFailed ?? false,
+);
+
 export const ecTracksLoading = createSelector(ec, state => {
   return state.ecTracksLoading;
 });
@@ -372,5 +378,33 @@ export const currentEcImageGallery = createSelector(
       currentEcPoiProperties?.image_gallery ??
       null
     );
+  },
+);
+
+/**
+ * Gli id delle tracce che la mappa deve mostrare (oc:9196). `null` = comportamento di prima (la
+ * mappa mostra tutto); un array = solo quegli id, e `[]` nasconde ogni traccia. Le hit di Elastic
+ * contengono già search, filtri e layer (`queryApi$` li invia tutti e tre): la mappa le usa per
+ * coincidere con la lista. Search di soli spazi = non attiva; dopo una query fallita torna `null`. Prima della prima risposta (`!loaded`, es. search
+ * ripristinata all'avvio con `hits` ancora `[]`) la mappa tiene il comportamento di prima invece di
+ * svuotarsi (R5).
+ */
+export const mapTrackIds = createSelector(
+  inputTyped,
+  filterTracks,
+  ecTracks,
+  ecTracksFailed,
+  ecTracksLoaded,
+  (input, filters, hits, failed, loaded): number[] | null => {
+    const searchActive = (input ?? '').trim() !== '';
+    const filtersActive = (filters?.length ?? 0) > 0;
+    if ((!searchActive && !filtersActive) || failed || !loaded) {
+      return null;
+    }
+    return (hits ?? [])
+      .map(hit => hit?.id)
+      .filter(id => id != null && id !== '')
+      .map(Number)
+      .filter(Number.isFinite);
   },
 );

@@ -37,6 +37,7 @@
     [wmMapLayerShowFeaturesInViewport]="showFeaturesInViewport$|async"
     [wmMapLayerDisableLayers]="wmMapEcTracksDisableLayer$|async"
     [wmMapLayerZoomFeaturesInViewport]="zoomFeaturesInViewport$|async"
+    [wmMapLayerTrackIds]="mapTrackIds$|async"
     (colorSelectedFromLayerEVT)="trackColor$.next($event)"
     (featuresInViewportEVT)="featuresInViewport($event)"
     (featuresInLocationRangeEVT)="featuresInLocationRange($event)"

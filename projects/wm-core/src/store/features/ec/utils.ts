@@ -160,3 +160,24 @@ export const calculateLayerFeaturesCount = (
 
   return layerFeaturesCount;
 };
+
+/**
+ * Confronto per contenuto degli id delle tracce: vero se entrambi null, oppure se hanno la stessa
+ * lunghezza e gli stessi id nello stesso ordine.
+ */
+export const sameTrackIds = (a: number[] | null, b: number[] | null): boolean => {
+  if (a == null || b == null) return a == null && b == null;
+  return a.length === b.length && a.every((id, index) => id === b[index]);
+};
+
+/**
+ * Normalizza il testo della ricerca: vuoto, solo spazi, null e undefined diventano tutti `null`,
+ * mentre un testo non vuoto resta identico (spazi compresi), perché è quello che mappa e POI
+ * confrontano. Si sceglie `null` e non `''` perché `wmMapPois` mostra tutti i POI solo quando il
+ * testo non è `''` (`_updatePois` in pois.directive.ts), e il valore iniziale dello store è `null`.
+ * Serve a evitare il doppio ricaricamento delle tracce quando si cancella la ricerca: la X
+ * dispatcha `''` e, dopo l'aggiornamento dell'URL, `undefined`, che per Angular è un cambio
+ * (oc:9196).
+ */
+export const normalizeInputTyped = (value: string | null | undefined): string | null =>
+  (value ?? '').trim() === '' ? null : value;

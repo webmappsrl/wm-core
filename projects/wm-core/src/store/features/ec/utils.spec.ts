@@ -3,6 +3,8 @@ import {
   hasLayerIdData,
   calculateLayerFeaturesCount,
   withPoiTypeIdentifiers,
+  sameTrackIds,
+  normalizeInputTyped,
 } from './utils';
 import {WmFeature} from '@wm-types/feature';
 import {Point} from 'geojson';
@@ -191,5 +193,44 @@ describe('withPoiTypeIdentifiers', () => {
     const input = poi({id: 1, taxonomy: {poi_type: {identifier: 'accomodation'}}});
     withPoiTypeIdentifiers([input]);
     expect(input.properties.taxonomyIdentifiers).toBeUndefined();
+  });
+});
+
+describe('sameTrackIds', () => {
+  it('(null, null) è vero', () => {
+    expect(sameTrackIds(null, null)).toBe(true);
+  });
+  it('(null, []) è falso', () => {
+    expect(sameTrackIds(null, [])).toBe(false);
+  });
+  it('stessi id nello stesso ordine è vero', () => {
+    expect(sameTrackIds([1, 2], [1, 2])).toBe(true);
+  });
+  it('id diversi è falso', () => {
+    expect(sameTrackIds([1, 2], [1, 3])).toBe(false);
+  });
+  it('lunghezze diverse è falso', () => {
+    expect(sameTrackIds([1], [1, 2])).toBe(false);
+  });
+});
+
+describe('normalizeInputTyped (oc:9196)', () => {
+  it('undefined diventa null', () => {
+    expect(normalizeInputTyped(undefined)).toBeNull();
+  });
+  it('null diventa null', () => {
+    expect(normalizeInputTyped(null)).toBeNull();
+  });
+  it('stringa vuota diventa null', () => {
+    expect(normalizeInputTyped('')).toBeNull();
+  });
+  it('solo spazi diventa null', () => {
+    expect(normalizeInputTyped('   ')).toBeNull();
+  });
+  it('un testo non vuoto resta identico', () => {
+    expect(normalizeInputTyped('nuoro')).toBe('nuoro');
+  });
+  it('un testo non vuoto conserva gli spazi', () => {
+    expect(normalizeInputTyped(' nuoro ')).toBe(' nuoro ');
   });
 });

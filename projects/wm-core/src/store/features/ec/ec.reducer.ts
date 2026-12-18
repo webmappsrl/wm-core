@@ -24,6 +24,10 @@ export interface Ec {
   ecPoiFeatures?: WmFeature<Point>[];
   hits?: Hit[];
   ecTracksLoading: boolean;
+  /** L'ultima query delle tracce è fallita; torna false alla prossima riuscita (oc:9196). */
+  ecTracksFailed: boolean;
+  /** Almeno una query delle tracce è riuscita; non torna mai false (oc:9196). */
+  ecTracksLoaded: boolean;
   /** Il caricamento dei POI è finito, con successo o con errore (oc:8933). */
   ecPoisLoaded: boolean;
   aggregations?: Aggregations;
@@ -42,6 +46,8 @@ const initialConfState: Ec = {
   ecPoiFeatures: [],
   hits: [],
   ecTracksLoading: false,
+  ecTracksFailed: false,
+  ecTracksLoaded: false,
   ecPoisLoaded: false,
 };
 
@@ -59,6 +65,8 @@ export const ecReducer = createReducer(
       hits: response?.hits ?? [],
       aggregations: response?.aggregations ?? null,
       ecTracksLoading: false,
+      ecTracksFailed: false,
+      ecTracksLoaded: true,
     };
   }),
   on(ecTracksInitAggregationsSuccess, (state, {response}) => {
@@ -71,6 +79,7 @@ export const ecReducer = createReducer(
     return {
       ...state,
       ecTracksLoading: false,
+      ecTracksFailed: true,
     };
   }),
   on(loadEcPoisSuccess, (state, {featureCollection}) => {
