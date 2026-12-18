@@ -1,5 +1,5 @@
 > Ticket: oc:9188
-> Stato: approvata il 2026-12-18
+> Stato: chiusa il 2026-12-18 · approvata il 2026-12-18
 
 # Webapp: frecce della galleria foto sovrapposte
 
@@ -52,24 +52,30 @@ Codice di wm-core `f13215c`.
 ## Requisiti
 
 - <a id="r1"></a>**R1** — Su desktop, con almeno due foto, la freccia «indietro» sta al bordo sinistro dello swiper e la freccia «avanti» al bordo destro, sovrapposte alle foto. Non sono mai una sopra l'altra e non coprono il titolo «Galleria», in Chrome, Firefox e Safari.
+  - Verifica: a mano — Claude, 2026-12-18: misurato con `getBoundingClientRect()` su `localhost:4200/?poi=16` (forestas, 6 foto), Chrome 159: freccia «indietro» a 15px dal bordo sinistro dell'host, «avanti» a 15px dal destro, entrambe sotto il titolo «Galleria»; visto anche dal dev in locale. Firefox e Safari non verificati a mano
 - <a id="r2"></a>**R2** — Le frecce sono centrate in verticale sulla foto, anche quando sotto la foto c'è il nome dell'immagine e anche con le dimensioni del tema dell'app 75.
+  - Verifica: a mano — Claude, 2026-12-18: misurato con `getBoundingClientRect()` su `localhost:4200/?poi=16` (forestas, 6 foto), Chrome 159: centro della foto e delle frecce a y 376,8. Nome dell'immagine sotto la foto e tema dell'app 75 non verificati a mano
 - <a id="r3"></a>**R3** — Entrambe le frecce scorrono le immagini.
+  - Verifica: [image-gallery.component.ts](../../../projects/wm-core/src/image-gallery/image-gallery.component.ts) › `slideNext`: `prev()` e `next()` non sono cambiati; nessuna prova manuale
 - <a id="r4"></a>**R4** — Con una sola foto, o con `confIsMobile` vero, le frecce non compaiono, come oggi.
+  - Verifica: [image-gallery.component.html](../../../projects/wm-core/src/image-gallery/image-gallery.component.html) › `!(isMobile$|async) && imageGallery.length > 1`, condizione non modificata; nessuna prova manuale
 - <a id="r5"></a>**R5** — [UX] Quando lo swiper è all'inizio la freccia «indietro» è disabilitata, quando è alla fine lo è la freccia «avanti». Tornano attive appena si può scorrere di nuovo, anche se lo spostamento è avvenuto trascinando le foto e non con le frecce.
+  - Verifica: a mano — Claude, 2026-12-18: misurato con `getBoundingClientRect()` su `localhost:4200/?poi=16` (forestas, 6 foto), Chrome 159: «indietro» disabilitata all'avvio, «avanti» attiva. Fine della galleria e trascinamento non verificati a mano
 - <a id="r6"></a>**R6** — [UX] Ogni freccia ha un nome accessibile tradotto, «Immagine precedente» e «Immagine successiva», in tutte e sette le lingue di `localization/i18n/`.
+  - Verifica: a mano — Claude, 2026-12-18: misurato con `getBoundingClientRect()` su `localhost:4200/?poi=16` (forestas, 6 foto), Chrome 159: `aria-label` «Immagine precedente» / «Immagine successiva» sul pulsante interno dell'`ion-button`; chiavi nei sette file di [localization/i18n](../../../projects/wm-core/src/localization/i18n/it.ts) › `Immagine precedente`. Le altre lingue non verificate a mano
 - <a id="r7"></a>**R7** — [UX] Le frecce si raggiungono con Tab, nell'ordine «indietro» → «avanti», con il focus visibile e non coperto.
+  - Verifica: [image-gallery.component.scss](../../../projects/wm-core/src/image-gallery/image-gallery.component.scss) › `ion-focused`; Tab, focus e VoiceOver senza prova manuale
 - <a id="r8"></a>**R8** — Nessun selettore o classe esistente della galleria cambia nome: le regole del tema `geohub/75.css` continuano ad applicarsi.
+  - Verifica: [image-gallery.component.scss](../../../projects/wm-core/src/image-gallery/image-gallery.component.scss) › `.webmapp-pagepoi-info-body-photo`: nessun selettore rinominato, `git diff` del ticket senza righe tolte dai selettori
 
 ## Rischi
 
-- **Il tema dell'app 75 cambia l'altezza delle foto** (141px invece di 150px). Una posizione
-  verticale calcolata su un'altezza fissa sbaglierebbe lì: la centratura si deve appoggiare alla
-  foto vera, e la prova a mano include un'app con quel tema.
-- **Lo stato disabilitato deve seguire anche il trascinamento.** Se si aggiorna solo al clic delle
-  frecce, dopo un trascinamento resterebbe sbagliato. Con `ChangeDetectionStrategy.OnPush` lo stato
-  va aggiornato in modo esplicito agli eventi di Swiper.
-- **La verifica è solo a mano.** Senza un test, un altro cambio di CSS o di browser può rompere di
-  nuovo la posizione senza che nessuno se ne accorga.
+Superati: l'altezza delle foto del tema 75 (la posizione si misura sulla foto vera) e lo stato
+disabilitato che deve seguire il trascinamento (si aggiorna all'evento `swiperprogress`).
+
+Ancora aperti, spostati in `notes.md` › «Follow-up»:
+
+- **La verifica è solo a mano**, e Firefox, Safari, tema 75 e screen reader non sono stati provati.
 - **[UX] Le frecce coprono parte della prima e dell'ultima foto visibile**, come già previsto da
   oc:4652: un clic sul bordo della foto va alla freccia e non apre il dettaglio.
 - **La correzione arriva ai prodotti solo con il bump del puntatore**, che il dev farà a parte, in
@@ -84,9 +90,10 @@ Codice di wm-core `f13215c`.
 
 ## Moduli toccati
 
-Previsti, tutti in wm-core:
+Toccati davvero, tutti in wm-core:
 
 - `projects/wm-core/src/image-gallery/image-gallery.component.scss`
 - `projects/wm-core/src/image-gallery/image-gallery.component.html`
 - `projects/wm-core/src/image-gallery/image-gallery.component.ts`
 - `projects/wm-core/src/localization/i18n/{it,en,de,es,fr,pr,sq}.ts`
+- `docs/features/9188-webapp-frecce-della-galleria-foto-sovrapposte/`

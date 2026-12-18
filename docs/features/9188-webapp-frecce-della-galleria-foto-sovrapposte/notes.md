@@ -58,4 +58,9 @@ su richiesta del dev: dopo la correzione frecce e foto hanno il centro alla stes
 ## Follow-up
 
 - Spec Karma sullo stato disabilitato delle frecce e test Cypress sulla loro posizione.
+- Prova a mano non ancora fatta: Firefox e Safari, nome dell'immagine sotto la foto, tema
+  dell'app 75, fine della galleria e trascinamento, una sola foto ed emulazione mobile, altre
+  lingue, Tab e VoiceOver. Viene dai rischi dell'overview, insieme ai due che seguono.
+- Le frecce coprono il bordo della prima e dell'ultima foto visibile: un clic lì va alla freccia.
+- La correzione arriva a wm-webapp e webmapp-app solo con il bump del puntatore, che fa il dev.
 - Ricerca nelle call fallita per tutta la sessione: sotto Google Meet nessuna cartella con `scr-umwe-bmapp` nel titolo. Va controllato se la serie dello scrum ha cambiato nome.

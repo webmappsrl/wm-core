@@ -1,4 +1,5 @@
 > Ticket: oc:9188
+> Stato: seguito, con 1 divergenza annotata in notes.md
 
 # Frecce della galleria foto — piano di implementazione
 
