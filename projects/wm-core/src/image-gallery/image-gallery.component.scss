@@ -1,4 +1,8 @@
 wm-image-gallery {
+  // Senza `display` l'host è in linea con dentro un blocco (`wm-swiper`): come riferimento per
+  // le frecce `position: absolute` ogni browser ne misura una parte diversa, e le frecce finivano
+  // una sopra l'altra in alto a sinistra (oc:9188).
+  display: block;
   position: relative;
   .webmapp-pagepoi-info-body-photoslider {
     padding: 10px 0;
@@ -25,8 +29,14 @@ wm-image-gallery {
   }
   ion-button {
     position: absolute;
-    top: 50%;
+    // Centro della prima foto, misurato da `updateArrowTop()`: il nome dell'immagine sotto la
+    // foto e i temi che ne cambiano l'altezza spostano la metà dell'host, non quella della foto.
+    // 85px = padding 10px + metà della foto da 150px, finché la misura non arriva.
+    top: var(--wm-image-gallery-arrow-top, 85px);
     transform: translateY(-50%);
+    // Il margine verticale di default di `ion-button` (4px) sposterebbe il centro sotto la foto.
+    margin-top: 0;
+    margin-bottom: 0;
     z-index: 99;
     width: 45px;
     height: 45px;
@@ -35,11 +45,17 @@ wm-image-gallery {
     --color: black;
 
     &.left {
+      left: 0;
       margin-left: 15px;
     }
     &.right {
       right: 0;
       margin-right: 15px;
+    }
+    // `ion-focused` Ionic lo mette solo con il focus da tastiera.
+    &.ion-focused {
+      outline: 2px solid var(--ion-color-primary);
+      outline-offset: 2px;
     }
   }
 }

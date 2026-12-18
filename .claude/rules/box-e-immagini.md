@@ -3,6 +3,7 @@ paths:
   - "projects/wm-core/src/box/**"
   - "projects/wm-core/src/home/home-layer/**"
   - "projects/wm-core/src/shared/img/**"
+  - "projects/wm-core/src/image-gallery/**"
 ---
 
 # Trappole: box, overlay e `wm-img`
@@ -29,3 +30,6 @@ Contesto e perché delle scelte: [docs/knowledge/layer-box-e-home-layer.md](../.
   sull'altezza.
 - **`logo_image` è sempre una stringa URL o assente**, mai un oggetto `WmImage` come
   `feature_image`. Non trattarlo con lo stesso pattern per abitudine.
+- **Un elemento personalizzato senza `display` è in linea**: se contiene un blocco, i suoi figli
+  `position: absolute` finiscono in un punto diverso in ogni browser, senza errori. Per questo
+  `wm-image-gallery` è `display: block` e non va tolto (oc:9188).

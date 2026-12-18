@@ -477,4 +477,6 @@ export const wmEN = {
   'Serve la connessione per questa azione.': 'This action needs a connection.',
   'Non è stato possibile aggiornare il diario.': "Your diary couldn't be updated.",
   'Il diario non è disponibile senza connessione.': "The diary isn't available without a connection.",
+  'Immagine precedente': 'Previous image',
+  'Immagine successiva': 'Next image',
 };

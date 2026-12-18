@@ -468,4 +468,6 @@ export const wmES = {
   'Serve la connessione per questa azione.': 'Esta acción necesita conexión.',
   'Non è stato possibile aggiornare il diario.': 'No se ha podido actualizar el diario.',
   'Il diario non è disponibile senza connessione.': 'El diario no está disponible sin conexión.',
+  'Immagine precedente': 'Imagen anterior',
+  'Immagine successiva': 'Imagen siguiente',
 };

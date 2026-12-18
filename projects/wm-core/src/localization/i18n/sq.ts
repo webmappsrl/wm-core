@@ -476,4 +476,6 @@ export const wmSQ = {
   'Serve la connessione per questa azione.': 'Ky veprim kërkon lidhje.',
   'Non è stato possibile aggiornare il diario.': 'Ditari nuk u përditësua dot.',
   'Il diario non è disponibile senza connessione.': 'Ditari nuk është i disponueshëm pa lidhje.',
+  'Immagine precedente': 'Imazhi i mëparshëm',
+  'Immagine successiva': 'Imazhi tjetër',
 };

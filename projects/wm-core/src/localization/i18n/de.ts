@@ -472,4 +472,6 @@ export const wmDE = {
   'Serve la connessione per questa azione.': 'Für diese Aktion ist eine Verbindung nötig.',
   'Non è stato possibile aggiornare il diario.': 'Das Tagebuch konnte nicht aktualisiert werden.',
   'Il diario non è disponibile senza connessione.': 'Das Tagebuch ist ohne Verbindung nicht verfügbar.',
+  'Immagine precedente': 'Vorheriges Bild',
+  'Immagine successiva': 'Nächstes Bild',
 };

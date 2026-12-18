@@ -16,10 +16,20 @@
   }
 </wm-swiper>
 @if (!(isMobile$|async) && imageGallery.length > 1) {
-<ion-button class="left" (click)="prev()">
-  <ion-icon name="arrow-back-outline"></ion-icon>
+<ion-button
+  class="left"
+  [disabled]="isAtStart$ | async"
+  [attr.aria-label]="'Immagine precedente' | wmtrans"
+  (click)="prev()"
+>
+  <ion-icon name="arrow-back-outline" aria-hidden="true"></ion-icon>
 </ion-button>
-<ion-button class="right" (click)="next()">
-  <ion-icon name="arrow-forward-outline"></ion-icon>
+<ion-button
+  class="right"
+  [disabled]="isAtEnd$ | async"
+  [attr.aria-label]="'Immagine successiva' | wmtrans"
+  (click)="next()"
+>
+  <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
 </ion-button>
 } }

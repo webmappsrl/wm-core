@@ -471,4 +471,6 @@ export const wmFR = {
   'Serve la connessione per questa azione.': 'Cette action nécessite une connexion.',
   'Non è stato possibile aggiornare il diario.': 'Impossible de mettre à jour le journal.',
   'Il diario non è disponibile senza connessione.': "Le journal n'est pas disponible sans connexion.",
+  'Immagine precedente': 'Image précédente',
+  'Immagine successiva': 'Image suivante',
 };
