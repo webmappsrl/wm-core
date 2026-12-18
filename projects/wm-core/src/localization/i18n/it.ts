@@ -476,4 +476,6 @@ export const wmIT = {
   'Serve la connessione per questa azione.': 'Serve la connessione per questa azione.',
   'Non è stato possibile aggiornare il diario.': 'Non è stato possibile aggiornare il diario.',
   'Il diario non è disponibile senza connessione.': 'Il diario non è disponibile senza connessione.',
+  'Immagine precedente': 'Immagine precedente',
+  'Immagine successiva': 'Immagine successiva',
 };

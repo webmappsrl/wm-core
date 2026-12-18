@@ -468,4 +468,6 @@ export const wmPR = {
   'Serve la connessione per questa azione.': 'Esta ação precisa de conexão.',
   'Non è stato possibile aggiornare il diario.': 'Não foi possível atualizar o diário.',
   'Il diario non è disponibile senza connessione.': 'O diário não está disponível sem conexão.',
+  'Immagine precedente': 'Imagem anterior',
+  'Immagine successiva': 'Próxima imagem',
 };
