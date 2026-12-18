@@ -8,7 +8,7 @@ risultati diversi fra webapp e app.
 | Componente | Ruolo |
 |---|---|
 | `wm-tab-image-gallery` | Sezione "Galleria": titolo + `wm-image-gallery`, con guardia interna su `imageGallery?.length > 0`. Lo montano sia il dettaglio della traccia sia quello del POI, così la sezione si chiama allo stesso modo nelle due schermate |
-| `wm-image-gallery` | Lo swiper delle miniature. Il tap su una foto chiama `showPhoto(idx)` |
+| `wm-image-gallery` | Lo swiper delle miniature, con le due frecce su desktop. Il tap su una foto chiama `showPhoto(idx)` |
 | `wm-image-detail` | La foto a schermo intero, con swipe fra le immagini e contatore. Store-driven: legge `currentEcImageGallery` e `currentEcImageGalleryIndex`, nessun `@Input` |
 | `ModalImageComponent` | Un guscio: `ion-content fullscreen` + pulsante di chiusura, **con dentro `wm-image-detail`** |
 
@@ -88,6 +88,36 @@ fullscreen sotto i 768px e **quadrato, 700×700, sopra**:
 Con `cover`, una foto verticale dentro un quadrato perde sopra e sotto; dentro un fullscreen
 verticale le proporzioni quasi coincidono e il ritaglio è impercettibile. Stesso CSS, due forme di
 contenitore, due risultati — non una divergenza di codice fra i prodotti.
+
+## Le frecce della galleria (oc:9188)
+
+Le due frecce di `wm-image-gallery` compaiono solo con `confIsMobile` falso e almeno due foto.
+`confIsMobile` è lo user agent (`isAndroid || isIos`), non la larghezza dello schermo: nell'app
+nativa non si vedono mai.
+
+**L'host è `display: block`, ed è portante.** Le frecce sono `position: absolute` dentro
+`wm-image-gallery`. Un elemento personalizzato senza `display` è in linea, e qui conteneva un
+blocco (`wm-swiper`): come riferimento per i figli assoluti ogni browser ne misura una parte
+diversa, e il vecchio CSS 2.1 non diceva quale. Il ticket ha osservato le frecce al posto giusto
+su Chrome 156-157 e una sopra l'altra, sopra il titolo «Galleria», su Chrome 159, Firefox 158 e
+WebKit. Che Chromium abbia cambiato la misura proprio dalla 159 è una supposizione, dedotta dalla
+coincidenza con una sua modifica su quel punto, non da una release note.
+
+**La posizione verticale si misura, non si calcola.** `top` è
+`var(--wm-image-gallery-arrow-top, 85px)`, e la variabile la scrive `updateArrowTop()` sull'host
+con il centro della prima foto, agli eventi `swiperafterinit` e `swiperresize`. `top: 50%`
+sull'host non basta: il nome dell'immagine sotto la foto allunga l'host, e il tema dell'app 75 porta
+la foto a 141px. Il valore scritto nel CSS serve solo prima della prima misura, e al pulsante va
+tolto il margine verticale di Ionic, che con il `translateY(-50%)` abbasserebbe il centro.
+
+**Disabilitate ai bordi.** `isAtStart$` e `isAtEnd$` leggono `isBeginning`/`isEnd` di Swiper
+all'evento `swiperprogress`, che scatta anche trascinando, non solo con le frecce. Gli eventi di
+`swiper-container` risalgono fino all'host (`bubbles: true`), per questo bastano gli
+`@HostListener` del componente senza passare da `wm-swiper`. Se tutte le foto sono già visibili,
+Swiper è sia all'inizio sia alla fine, e le frecce sono entrambe disabilitate.
+
+**Scartati:** un `top` fisso in CSS, che con il tema 75 sbaglia di 4,5px; una variabile aggiunta
+al tema 75, che vuol dire toccare il CSS di un cliente per un difetto nostro.
 
 ## Deep link a una singola immagine: asimmetria nota
 
