@@ -97,3 +97,4 @@ Toccati davvero, tutti in wm-core:
 - `projects/wm-core/src/image-gallery/image-gallery.component.ts`
 - `projects/wm-core/src/localization/i18n/{it,en,de,es,fr,pr,sq}.ts`
 - `docs/features/9188-webapp-frecce-della-galleria-foto-sovrapposte/`
+- `docs/knowledge/immagini-e-galleria.md`, `CLAUDE.md` (indice della conoscenza), `.claude/rules/box-e-immagini.md`
