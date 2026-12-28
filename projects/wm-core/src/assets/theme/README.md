@@ -62,7 +62,8 @@ a vista, e nessuno strumento la tiene allineata.
 
 | md5 | File | Cliente |
 |---|---|---|
-| `3a957539` | `forestas/1.css`, `forestasdev/1.css`, `forestasuat/1.css`, `geohub/32.css` | Forestas sui tre shard, più Sardegna Sentieri |
+| `f575692b` | `forestasdev/1.css`, `forestasuat/1.css`, `geohub/32.css` | Forestas dev e UAT, più Sardegna Sentieri |
+| `4c3e0f26` | `forestas/1.css` | Forestas in produzione: come sopra, più una regola di oc:9176 |
 | `d0bb0542` | `camminiditalia/1.css`, `camminiditaliadev/1.css` | Cammini d'Italia, produzione e dev |
 | `dd6ed824` | `geohub/29.css` | Federazione Italiana Escursionismo |
 | `99198ac4` | `geohub/33.css` | Sentieri CAI Parma |
