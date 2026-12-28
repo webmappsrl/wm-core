@@ -104,12 +104,3 @@ wm-features-in-viewport {
     }
   }
 }
-
-// Quando details-container ha la classe details-container-visible,
-// wm-features-in-viewport si adatta per desktop
-@media (min-width: 768px) {
-  .details-container.details-container-visible ~ wm-geobox-map wm-features-in-viewport {
-    left: 400px;
-    width: calc(100% - 400px);
-  }
-}

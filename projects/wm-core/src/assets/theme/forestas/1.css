@@ -405,6 +405,12 @@ wm-home-result wm-poi-box ion-card {
 
 /* start webmapp-map-page component */
 
+/* Larghezza del pannello della home: la leggono il pannello, il suo pulsante e la mappa, che con la
+   home aperta occupa lo spazio restante (`map.page.scss` di wm-webapp, oc:9245). */
+webmapp-map-page {
+  --wm-home-panel-width: 521px;
+}
+
 webmapp-map-page .webmapp-menubtn.webmapp-menubtn {
   width: 37px;
   height: 44px;
@@ -412,25 +418,13 @@ webmapp-map-page .webmapp-menubtn.webmapp-menubtn {
   box-shadow: 0px 6px 14px rgba(0, 0, 0, 0.2);
 }
 webmapp-map-page .webmapp-menubtn.webmapp-menubtn-opened {
-  left: 521px !important;
   width: 37px;
   height: 44px;
   border-radius: 0px 4px 4px 0px;
   box-shadow: 0px 6px 14px rgba(0, 0, 0, 0.2);
 }
-webmapp-map-page .details-container.details-container-visible,
-webmapp-map-page .details-container wm-track-properties {
-  width: 521px !important;
-}
 /* end webmapp-map-page component */
-
-/* start wm-features-in-viewport component */
-.details-container.details-container-visible ~ wm-geobox-map wm-features-in-viewport {
-  left: 521px !important;
-  width: calc(100% - 521px) !important;
-}
 
 wm-layer-box .wm-box .color {
   border-radius: 0px !important;
 }
-/* end wm-features-in-viewport component */
