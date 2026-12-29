@@ -1,0 +1,55 @@
+// Stili della sola variante forestas (oc:9244): il foglio è negli `styleUrls` di
+// `track-properties.component.forestas.ts`, quindi gli altri shard non lo caricano.
+wm-track-properties {
+  .wm-track-details-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  // Il titolo va a capo, la bandierina accanto resta intera.
+  .wm-track-details-title .wm-track-details-header {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+}
+
+// Titolo fermo mentre il dettaglio scorre (oc:9254). `.details-container` è il pannello della
+// webapp: nell'app non esiste, e lì il titolo lo rende `map.page.html`.
+.details-container wm-track-properties > ion-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--wm-color-light);
+}
+
+// Le frecce della galleria hanno `z-index: 99` e passerebbero sopra il titolo fermo, coprendo il
+// pulsante di chiusura. Isolata, la galleria tiene quel valore al proprio interno.
+.details-container wm-track-properties wm-image-gallery {
+  isolation: isolate;
+}
+
+// I link di `related_url` allineati alle altre righe di «Link utili»: stesso spazio per l'icona, che
+// lì è una `ion-icon` e qui un `i` del font, e stesso testo. Solo nel dettaglio traccia: nei POI
+// `wm-related-urls` resta com'è.
+wm-track-properties wm-feature-useful-urls wm-related-urls ion-item {
+  // Ionic prende da qui il font di `ion-label`: nell'app vale `AppFont`.
+  --ion-font-family: var(--wm-font-family-content);
+
+  > i[slot='start'] {
+    width: 24px;
+    margin-inline-end: 32px;
+    font-size: 20px;
+    text-align: center;
+  }
+
+  &.ios > i[slot='start'] {
+    width: 1.6rem;
+    margin-inline-end: 16px;
+  }
+
+  > ion-label {
+    // Il 600 sta negli stili incapsulati del componente, più specifici di questa regola.
+    font-weight: 400 !important;
+  }
+}

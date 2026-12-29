@@ -1,0 +1,39 @@
+wm-trail-flag {
+  flex: none;
+
+  .wm-trail-flag {
+    // Colori della segnaletica, gli stessi del sito: non seguono il tema dell'istanza.
+    --wm-trail-flag-red: #c8102e;
+    --wm-trail-flag-ink: #1a1a1a;
+
+    position: relative;
+    display: inline-block;
+    padding: 0.55em 1.2em;
+    font-size: var(--wm-font-sm, 12px);
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: var(--wm-trail-flag-ink);
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+    background: linear-gradient(
+      to right,
+      var(--wm-trail-flag-red) 0,
+      var(--wm-trail-flag-red) 0.55em,
+      #fff 0.55em,
+      #fff calc(100% - 0.55em),
+      var(--wm-trail-flag-red) calc(100% - 0.55em)
+    );
+  }
+
+  // Solo per gli screen reader: `display: none` la toglierebbe anche a loro.
+  .wm-trail-flag-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

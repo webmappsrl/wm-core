@@ -42,6 +42,8 @@ export const wmDE = {
   'Punto di partenza': 'Startpunkt',
   'Punto di arrivo': 'Zielpunkt',
   'Dettagli tecnici': 'Technische Details',
+  'Codice catastale': 'Katastercode',
+  'Numero del sentiero': 'Wegnummer',
   'Attività': 'Aktivitäten',
   'Come arrivare': 'Anreise',
   'Bici muscolari': 'Muskelräder',

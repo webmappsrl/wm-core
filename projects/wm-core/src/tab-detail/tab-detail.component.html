@@ -2,7 +2,9 @@
 <span class="webmapp-title">{{'Dettagli tecnici'|wmtrans}}</span>
 @if (properties) {
 <ion-list>
-  @if (trackLiveDistanceVm$ | async; as liveDistanceVm) { @if (properties?.from || (showLiveDistance
+  @if (showRegistryCode && properties?.forestas?.registry_code; as registryCode) {
+  <wm-detail-row icon="icon-outline-flag" label="Codice catastale">{{ registryCode }}</wm-detail-row>
+  } @if (trackLiveDistanceVm$ | async; as liveDistanceVm) { @if (properties?.from || (showLiveDistance
   && liveDistanceVm.distanceCovered != null)) {
   <ion-item
     [class.webmapp-pageroute-tabdetail-item-live]="showLiveDistance && liveDistanceVm.distanceCovered != null"

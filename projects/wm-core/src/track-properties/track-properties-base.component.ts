@@ -48,6 +48,11 @@ export abstract class TrackPropertiesBaseComponent {
   /** Mostra la sezione delle esperienze (oc:8169): accesa solo dalla variante camminiditalia. */
   readonly showDiaries: boolean = false;
   /**
+   * Mostra il codice del sentiero (oc:9244): la bandierina accanto al titolo e la riga «Codice
+   * catastale» nei dettagli tecnici. Accesa solo dalla variante forestas.
+   */
+  readonly showRegistryCode: boolean = false;
+  /**
    * Pulsante per scrivere il diario della tappa (oc:8169, ciclo 2): sempre nel default, solo vicino
    * al cammino nella variante camminiditalia.
    */

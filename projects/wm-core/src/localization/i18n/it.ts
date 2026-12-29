@@ -48,6 +48,8 @@ export const wmIT = {
   'Punto di partenza': 'Punto di partenza',
   'Punto di arrivo': 'Punto di arrivo',
   'Dettagli tecnici': 'Dettagli tecnici',
+  'Codice catastale': 'Codice catastale',
+  'Numero del sentiero': 'Numero del sentiero',
   'Attività': 'Attività',
   'Come arrivare': 'Come arrivare',
   'Bici muscolari': 'Bici muscolari',
