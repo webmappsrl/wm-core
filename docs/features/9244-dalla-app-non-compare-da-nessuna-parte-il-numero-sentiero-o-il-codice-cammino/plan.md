@@ -1,5 +1,5 @@
 > Ticket: oc:9244 (comprende la parte sullo scorrimento di oc:9254)
-> Stato: approvato il 2026-12-29
+> Stato: seguito senza divergenze
 
 # Bandierina e codice catastale in `wm-core` — piano
 

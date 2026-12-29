@@ -5,6 +5,15 @@
 
 ## Modifiche ai requisiti
 
+### 2026-12-29 — I `related_url` allineati alle altre righe di «Link utili»
+- **Requisito:** [R12](overview.md#r12)
+- **Effetto:** aggiunto
+- **Decide:** dev
+- **Perché:** «Scheda completa» aveva icona e margine più stretti e il testo a 600; nell'app anche un altro font, perché Ionic lo prende da `--ion-font-family`.
+- **Scartato:** cambiare `wm-related-urls`, condiviso con i POI e con tutti i clienti.
+- **Testo nuovo:**
+  > Con la variante `.forestas`, nel dettaglio traccia i link di `related_url` hanno icona, inizio del testo, font, dimensione e peso delle altre righe di «Link utili». Nel dettaglio POI e per gli altri clienti restano come sono.
+
 ## Divergenze dal piano, task per task
 
 ## Bug trovati
@@ -14,11 +23,6 @@ Hanno `z-index: 99`, il titolo fermo 10: scorrendo, nella webapp la freccia dest
 - **Scartato:** alzare lo `z-index` del titolo, che dipenderebbe dal valore più alto usato altrove.
 
 ## Decisioni
-
-### 2026-12-29 — I `related_url` allineati alle altre righe di «Link utili»
-Chiesto dal dev durante la prova, non era nei requisiti. «Scheda completa» aveva icona e margine più stretti e il testo a 600; nell'app anche un altro font. Corretto nel foglio della variante forestas, solo nel dettaglio traccia.
-- **Decide:** dev
-- **Scartato:** cambiare `wm-related-urls`, condiviso con i POI e con tutti i clienti.
 
 ## Follow-up
 
