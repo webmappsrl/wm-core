@@ -3,10 +3,15 @@
 <ion-header class="ion-no-border">
   <ion-toolbar class="webmapp-track-details-toolbar">
     @if (ecTrackProperties?.name) {
-    <span
-      [innerHtml]="$safeNavigationMigration(ecTrackProperties?.name) | wmtrans"
-      class="wm-track-details-header"
-    ></span>
+    <div class="wm-track-details-title">
+      <span
+        [innerHtml]="$safeNavigationMigration(ecTrackProperties?.name) | wmtrans"
+        class="wm-track-details-header"
+      ></span>
+      @if (showRegistryCode && ecTrackProperties?.ref; as trailCode) {
+      <wm-trail-flag [code]="trailCode"></wm-trail-flag>
+      }
+    </div>
     }
     <ion-buttons slot="end">
       <ion-button class="webmapp-track-details-dismiss" (click)="close()">
@@ -40,7 +45,11 @@
 >
 </wm-slope-chart>
 <wm-get-directions></wm-get-directions>
-<wm-tab-detail class="webmapp-route-tab" [properties]="ecTrackProperties"></wm-tab-detail>
+<wm-tab-detail
+  class="webmapp-route-tab"
+  [properties]="ecTrackProperties"
+  [showRegistryCode]="showRegistryCode"
+></wm-tab-detail>
 @if (ecTrackProperties?.taxonomies?.where?.length) {
 <wm-txn-where [wheres]="ecTrackProperties.taxonomies.where"></wm-txn-where>
 } @if (ecTrackProperties?.taxonomies?.activity?.length) {

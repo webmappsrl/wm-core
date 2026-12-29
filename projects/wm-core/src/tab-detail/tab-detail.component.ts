@@ -36,6 +36,12 @@ export class WmTabDetailComponent {
    */
   @Input()
   showLiveDistance = true;
+  /**
+   * Mostra come prima riga il codice catastale completo, `properties.forestas.registry_code`
+   * (oc:9244). Lo accende solo la variante forestas di `wm-track-properties`.
+   */
+  @Input()
+  showRegistryCode = false;
   @Output('slopeChartHover')
   slopeChartHover: EventEmitter<ISlopeChartHoverElements> =
     new EventEmitter<ISlopeChartHoverElements>();

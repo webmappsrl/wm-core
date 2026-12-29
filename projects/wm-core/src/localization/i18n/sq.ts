@@ -47,6 +47,8 @@ export const wmSQ = {
   'Punto di partenza': 'Pika e nisjes',
   'Punto di arrivo': 'Pika e mbërritjes',
   'Dettagli tecnici': 'Detajet teknike',
+  'Codice catastale': 'Kodi kadastral',
+  'Numero del sentiero': 'Numri i shtegut',
   'Attività': 'Aktivitetet',
   'Come arrivare': 'Si të arrini',
   'Bici muscolari': 'Biçikleta normale',

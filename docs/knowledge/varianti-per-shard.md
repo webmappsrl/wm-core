@@ -6,6 +6,8 @@ Una variante di shard è un file `.ts` **gemello** del componente di default, in
 
 Otto varianti `.camminiditalia` oggi, tutte con una classe base condivisa: `wm-home-layer` (oc:8391, `WmHomeLayerBaseComponent`), `wm-searchbar` (oc:8414, `SearchBarBaseComponent`), `wm-layer-box` e `wm-search-box` (oc:8701, `LayerBoxBaseComponent`, `SearchBoxBaseComponent`), `wm-ugc-box` (oc:8764, `UgcBoxBaseComponent`), `wm-track-properties` e `wm-ugc-track-properties` (oc:8169, `TrackPropertiesBaseComponent`, `UgcTrackPropertiesBaseComponent`). Le prime quattro hanno un template proprio; i template di `wm-home-layer`, `wm-layer-box` e `wm-search-box` sono copie di quelli di default più lo stato del passaporto (oc:8166, oc:8701): le correzioni al template di default vanno riportate anche lì, e nessuno strumento lo segnala. Per `wm-layer-box` e `wm-search-box` copia e template di default hanno in testa un commento che rimanda all'altro file. `wm-ugc-box` invece usa il template di default: la variante sovrascrive solo `showUgcUploaderButton$ = of(false)` e toglie così il bottone di import da file. Anche `wm-track-properties` e `wm-ugc-track-properties` usano il template di default: la variante accende soltanto `showExperiences = true`, che monta il blocco delle esperienze ([8169-esperienze-utente-cammino-foto-descrizione.md](8169-esperienze-utente-cammino-foto-descrizione.md)). Lo stesso fa `wm-layer-features-counter-badge` (oc:8918, `LayerFeaturesCounterBadgeBaseComponent`): la variante sovrascrive solo `stageCount$`, che legge `attributes.stage_count` del layer da `confMAPLayers`; quando è maggiore di zero il template lo mostra al posto del conteggio delle tracce di Elastic, altrimenti resta il conteggio di prima, che è anche il comportamento del default (`stageCount$` vale `null`).
 
+**La variante `.forestas` è una sola** (oc:9244): `wm-track-properties`, sulla stessa base e con lo stesso template del default. Accende `showRegistryCode`, che mostra accanto al titolo la bandierina `wm-trail-flag` con `properties.ref` e, come prima riga di `wm-tab-detail`, il «Codice catastale» da `properties.forestas.registry_code`. Il suo foglio tiene fermo il titolo mentre `.details-container` scorre — quindi solo nella webapp: nell'app il titolo è della pagina mappa — e allinea i link di `related_url` alle altre righe di «Link utili».
+
 Ogni prodotto che monta wm-core registra le varianti nel proprio `angular.json`: una variante non registrata in un prodotto lì semplicemente non esiste, e nessuno lo segnala.
 
 Le basi di `wm-layer-box` e `wm-search-box` sono `@Directive()` astratte, non `@Injectable()`: estendono `BaseBoxComponent`, che è già una `@Directive`, e `wm-layer-box` dichiara degli `@Input`.
@@ -43,9 +45,9 @@ un'altra cosa, non confonderle con i fogli per app.
 ### Perché a runtime e non compilati dentro
 
 Il bundle della webapp è **uno solo e multi-tenant**: `app.geohub.webmapp.it` serve tutti gli shard
-e tutte le app, con lo shard deciso a runtime dall'hostname. Una personalizzazione per app non può
+senza una variante, con lo shard deciso a runtime dall'hostname. Una personalizzazione per app non può
 quindi essere compilata nel bundle. L'unica alternativa sarebbe un bundle per cliente, che è ciò che
-si fa solo per `camminiditalia`, e solo perché lì servono i `fileReplacements`.
+si fa solo per `camminiditalia` e `forestas`, e solo perché lì servono i `fileReplacements`.
 
 ### Quali sono, oggi
 
@@ -145,6 +147,7 @@ La policy generale del repo principale è **non** estrarre una classe base: è s
 - **`SearchBarBaseComponent`** (oc:8414): non è l'intero componente identico con stile diverso, è un sottoinsieme di logica genuinamente condiviso al 100% (form di ricerca, debounce, dispatch `inputTyped`), e la sottoclasse camminiditalia **aggiunge** funzionalità invece di duplicarla con modifiche.
 - **`LayerBoxBaseComponent`, `SearchBoxBaseComponent`** (oc:8701): stesso criterio. La logica del componente di default (preferiti, click, evento PostHog; le icone) è passata intera nella base, e la variante aggiunge solo lo stato del passaporto (`ring$`, `chip$`).
 - **`UgcBoxBaseComponent`** (oc:8764): tutta la logica del box sta nella base, e la variante spegne un solo observable. Il template resta unico perché la struttura DOM non cambia.
+- **La bandierina è un componente, non una variante** (oc:9244): `wm-trail-flag` serve sia a `wm-track-properties` sia al titolo dell'app, così la grafica sta in un posto solo. Resta nel bundle di tutti, ma nessuno la rende finché una variante non accende il suo flag.
 
 Il criterio che distingue i casi accettati da quelli scartati è questo, non la comodità.
 
@@ -157,6 +160,10 @@ dove si caricano toccando un file gemello o una classe base: il decorator obblig
 (`@Injectable()` o `@Directive()`) e l'errore `NG0202` che compare solo a runtime, il template da non duplicare, e lo split di uno SCSS
 che può lasciare senza stile tutti gli shard tranne quello della variante. Qui resta il perché.
 
+
+## Debito noto
+
+- **Nessun test e nessun controllo sulle PR costruisce la variante `.forestas`** (oc:9244): se si rinominano o spostano i suoi file, lo si scopre solo al deploy su `main`.
 
 ## Come ci siamo arrivati
 

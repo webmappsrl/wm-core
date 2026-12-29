@@ -41,6 +41,8 @@ export const wmPR = {
   'Punto di partenza': 'Ponto de partida',
   'Punto di arrivo': 'Ponto de chegada',
   'Dettagli tecnici': 'Detalhes técnicos',
+  'Codice catastale': 'Código cadastral',
+  'Numero del sentiero': 'Número do trilho',
   'Attività': 'Atividades',
   'Come arrivare': 'Como chegar',
   'Bici muscolari': 'Bicicletas comuns',

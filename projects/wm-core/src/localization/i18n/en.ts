@@ -44,6 +44,8 @@ export const wmEN = {
   'Punto di partenza': 'Start Point',
   'Punto di arrivo': 'Arrival Point',
   'Dettagli tecnici': 'Technical Details',
+  'Codice catastale': 'Register code',
+  'Numero del sentiero': 'Trail number',
   'Attività': 'Activities',
   'Come arrivare': 'How to Get',
   'Bici muscolari': 'Muscle Bikes',
