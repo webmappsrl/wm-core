@@ -1,6 +1,7 @@
 ---
 paths:
   - "projects/wm-core/src/**/*.camminiditalia.ts"
+  - "projects/wm-core/src/**/*.forestas.ts"
   - "projects/wm-core/src/**/*base.component.ts"
   - "projects/wm-core/src/**/*-shared.scss"
   - "projects/wm-core/src/home/home-layer/**"
